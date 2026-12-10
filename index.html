@@ -3,7 +3,7 @@
   Rando'Nett Hautes Vosges — Gestion de l'association
   VERSION 2.8 (2026-12-10)
   Historique :
-   - 2.8 (2026-12-10) : Parcours : import de la fiche PDF Visorando (distance, durée, dénivelés, points haut/bas, commune, description, points de passage, carte) et du GPX (tracé sur carte + profil) ; Espace adhérent (adherent.html) : un lien personnel chiffré par adhérent avec sorties et parcours, inscription en un clic, ses sorties et kilos, carte d'adhérent QR, cotisation, RIB, goodies à commander, documents, messages au bureau ; partie Bureau pour les membres du bureau (réunions, tâches, équipe) ; page publique : détail et parcours des prochaines sorties ; adhésion gratuite pour le bureau ; alertes quand adherent.html / public.html ne sont pas à jour
+   - 2.8 (2026-12-10) : Parcours : import de la fiche PDF Visorando (distance, durée, dénivelés, points haut/bas, commune, description, points de passage, carte) et du GPX (tracé sur carte + profil) ; Espace adhérent (adherent.html) : un lien personnel chiffré par adhérent avec sorties et parcours, inscription en un clic, ses sorties et kilos, carte d'adhérent QR, cotisation, RIB, goodies à commander, documents, messages au bureau ; partie Bureau pour les membres du bureau (réunions, tâches, équipe) ; page publique : détail et parcours des prochaines sorties ; adhésion gratuite pour le bureau ; alertes de mise à jour ; pointage QR, bilan aux participants, rappel la veille, annulation, liste d'attente, messages, adhésion en ligne, AG en ligne, photos, espace installable
    - 2.7 (2026-11-21) : Subventions : courrier de demande tout fait (e-mail ou lettre à imprimer / PDF), avec relance, remerciement et envoi du compte rendu
    - 2.6 (2026-11-21) : Liste des sorties : colonne Facebook avec la photo de la publication et un bouton Voir ; photo affichée sur la fiche de la sortie et sur la page publique (miniatures dans le dossier photos/fb du dépôt)
    - 2.5 (2026-11-21) : Lien de la publication Facebook pour chaque sortie : saisie dans la fiche et le formulaire, bouton Ouvrir, icône dans la liste, lien dans le compte rendu, l'annonce, le calendrier imprimable et la page publique
@@ -2685,7 +2685,7 @@ var qrcode = function() {
 /* ---- VERSION : à augmenter à CHAQUE modification, avec une ligne dans CHANGELOG (la plus récente en premier).
    Le même numéro est recopié dans le commentaire en tête du fichier et dans <meta name="app-version">. ---- */
 const CHANGELOG = [
-  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
+  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Espace adhérent installable sur le téléphone comme une appli", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
   ['2.7', '2026-11-21', ["Subventions : bouton « Courrier » sur chaque dossier, qui rédige tout seul la demande de subvention avec les infos de l'association, le projet, le montant et les chiffres clés de l'année (sorties, déchets ramassés, adhérents, bénévolat)", "4 modèles : demande, relance, remerciement, envoi du compte rendu (CERFA 15059)", "Texte modifiable avant envoi, puis au choix : e-mail au financeur (Gmail de l'asso ou messagerie) ou lettre mise en page à imprimer / enregistrer en PDF", "Liste des pièces à joindre (statuts, PV d'AG, comptes, budget, RIB, CERFA 12156) à cocher"]],
   ['2.6', '2026-11-21', ["Sorties & inscriptions : nouvelle colonne Facebook avec la photo de la publication et un bouton « Voir » pour l'ouvrir", "Fiche de la sortie : la photo de la publication Facebook s'affiche sous le lien (un clic l'ouvre)", "Page publique : les sorties passées sans photo de couverture affichent la photo de leur publication Facebook"]],
   ['2.5', '2026-11-21', ["Lien de la publication Facebook pour chaque sortie : à coller dans la fiche de la sortie ou dans le formulaire Modifier, avec un bouton pour l'ouvrir", "Icône Facebook dans la liste des sorties pour retrouver la publication en un clic", "Le lien Facebook apparaît dans le compte rendu imprimable, l'annonce, le calendrier imprimable et la page publique (« Voir sur Facebook »)"]],
@@ -7562,12 +7562,12 @@ function espacePerso(a) {
     cmd: (db.commandes || []).filter(c => c.adherentId === a.id).sort((p, q) => (q.date || '').localeCompare(p.date || '')).map(c => ({ date: c.date, art: gdArt(c.articleId).nom || '?', taille: c.taille || '', couleur: c.couleur || '', q: +c.quantite || 1, dos: c.perso === GD_PERSO[1] ? c.texteDos || '' : '', prix: gdN(c.prix), paye: !!c.paye, statut: c.statut || GD_STATUTS[0] }))
   };
 }
-let esPushBusy = false, esPushT = null;
+let esPushBusy = false, esPushT = null, esPushAgain = false;
 async function espacePush(manual) {
   const E = ES();
   if (!E.on || DEMO) { if (manual) toast('Activez d\'abord l\'espace adhérent', 'w'); return false; }
   if (!ghToken()) { if (manual) toast('La sauvegarde GitHub doit être active sur ce poste', 'w'); return false; }
-  if (esPushBusy) return false; esPushBusy = true;
+  if (esPushBusy) { esPushAgain = esPushAgain || manual || 'auto'; return false; } esPushBusy = true;
   try {
     let first = false;
     if (!E.kc) { E.kc = b64e(crypto.getRandomValues(new Uint8Array(32))); first = true; }
@@ -7591,7 +7591,7 @@ async function espacePush(manual) {
     if (curView === 'espace') refresh();
     return true;
   } catch (e) { E.err = { at: new Date().toISOString(), msg: e.message }; if (manual) toast(e.message, 'e'); else console.warn(e); deployBanner(); return false; }
-  finally { esPushBusy = false; }
+  finally { esPushBusy = false; if (esPushAgain) { const m = esPushAgain === true; esPushAgain = false; setTimeout(() => espacePush(m), 800); } }
 }
 { const _gp = ghPush; ghPush = async function (auto) { const r = await _gp(auto); if (r === 'ok' && ES().on) { clearTimeout(esPushT); esPushT = setTimeout(() => espacePush(false), 2500); } return r; }; }
 
@@ -7685,9 +7685,11 @@ async function esFetch(quiet) {
       if (E.seen.includes(resp.responseId)) continue; E.seen.push(resp.responseId);
       const code = val(resp, 'code'), action = val(resp, 'action'), sortie = val(resp, 'sortie') || '-', detail = val(resp, 'detail') || '-';
       if (action === 'test') { test = true; E.testOk = new Date().toISOString(); continue; }
+      if (action === 'adhesion' && code === 'public') { let o = {}; try { o = JSON.parse(detail); } catch (e) { } if (E.adhesionPublique === false) { jr(null, 'adhésion', 'Formulaire d\'adhésion désactivé : demande ignorée', false); continue; } jr(null, 'adhésion en ligne', esAdhesionPublique(o, resp)); n++; continue; }
       const [lid, sig] = code.split('.'), a = map[lid];
       if (!a || !sig || (await sha256('rn-espace-sig|' + a.espaceKey + '|' + action + '|' + sortie + '|' + detail)).slice(0, 24) !== sig) { jr(a, action, 'Demande ignorée : lien inconnu ou signature incorrecte (' + (val(resp, 'nom') || '?') + ')', false); continue; }
       let o = {}; try { o = JSON.parse(detail); } catch (e) { o = { t: detail === '-' ? '' : detail }; }
+      if (await esFetchExtra(action, a, sortie, o, resp, jr)) { n++; continue; }
       const s = sortie !== '-' ? byId('sorties', sortie) : null; n++;
       if (action === 'inscription') {
         if (!s) { jr(a, action, 'Sortie introuvable (supprimée ?)', false); continue; }
@@ -7936,7 +7938,37 @@ function pubEnhance() {
     h += '<p style="margin-top:10px;font-size:12px;color:#777">Pinces, sacs et gants fournis. Prévoyez de bonnes chaussures, de l\'eau et une tenue adaptée à la météo.</p>';
     return h;
   }
+
+  function adhForm(p) {
+    var A = p.adhesion, box = document.getElementById('adh'); if (!A || !box || box.getAttribute('data-adh')) return; box.setAttribute('data-adh', '1');
+    var b = document.createElement('div'); b.style.marginTop = '12px';
+    b.innerHTML = '<button type="button" class="b" id="adh-go" style="border:0;cursor:pointer;font:inherit">📝 Adhérer en ligne</button><div id="adh-f" class="pdx" hidden style="margin-top:12px"></div>';
+    box.appendChild(b);
+    var f = b.querySelector('#adh-f'), inp = function (id, l, t, ph, req) { return '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">' + l + (req ? ' *' : '') + '</label><input id="' + id + '" type="' + (t || 'text') + '"' + (ph ? ' placeholder="' + es(ph) + '"' : '') + ' style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box">'; };
+    f.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">' + inp('af-p', 'Prénom', '', '', 1) + inp('af-n', 'Nom', '', '', 1) + '</div>' + inp('af-e', 'E-mail', 'email', 'pour recevoir votre espace adhérent', 1) + inp('af-t', 'Téléphone', 'tel', '', 1) + inp('af-a', 'Adresse') + '<div style="display:grid;grid-template-columns:1fr 2fr;gap:0 10px">' + inp('af-cp', 'Code postal') + inp('af-c', 'Commune') + '</div>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Formule *</label><select id="af-f" style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit">' + (p.tarifs || []).map(function (t) { return '<option value="' + es(t.nom) + '">' + es(t.nom) + ' — ' + nf.format(t.montant) + ' €' + (t.desc ? ' (' + es(t.desc) + ')' : '') + '</option>'; }).join('') + '</select>' +
+      inp('af-fo', 'Nombre de personnes (formule famille)', 'number', '1') + '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="af-m"> C\'est pour un(e) mineur(e)</label><div id="af-mr" hidden>' + inp('af-r', 'Nom et téléphone du responsable légal', '', '', 1) + '</div>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Un mot (facultatif)</label><textarea id="af-x" rows="2" style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box"></textarea>' +
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px"><input type="checkbox" id="af-g"> <span>J\'accepte que mes données servent uniquement à la gestion de l\'association *</span></label><label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px"><input type="checkbox" id="af-ph"> J\'accepte d\'être pris(e) en photo pendant les sorties</label><label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px"><input type="checkbox" id="af-nl" checked> Je veux recevoir les infos par e-mail</label>' +
+      '<div class="plk"><button type="button" id="af-ok" style="background:#d0743c;color:#fff;border:0">Envoyer ma demande d\'adhésion</button></div><p id="af-msg" style="font-size:13px;color:#777;margin-top:8px">Le trésorier vous contacte pour le règlement' + (p.helloasso ? ' (ou payez directement en ligne avec le bouton « Adhérer en ligne » ci-dessus)' : '') + '. Dès réception, vous recevez par e-mail le lien de votre espace adhérent.</p>';
+    b.querySelector('#adh-go').onclick = function () { f.hidden = !f.hidden; };
+    f.querySelector('#af-m').onchange = function () { f.querySelector('#af-mr').hidden = !this.checked; };
+    f.querySelector('#af-ok').onclick = function () {
+      var v = function (id) { var e = f.querySelector('#' + id); return e ? (e.type === 'checkbox' ? e.checked : e.value.trim()) : ''; };
+      var o = { prenom: v('af-p'), nom: v('af-n'), email: v('af-e'), tel: v('af-t'), adresse: v('af-a'), cp: v('af-cp'), commune: v('af-c'), tarif: v('af-f'), foyer: +v('af-fo') || 1, mineur: v('af-m'), responsable: v('af-r'), t: v('af-x'), rgpd: v('af-g'), photo: v('af-ph'), newsletter: v('af-nl') };
+      var msg = f.querySelector('#af-msg');
+      if (!o.prenom || !o.nom || !o.email || !o.tel) { msg.style.color = '#b3261e'; msg.textContent = 'Merci de remplir prénom, nom, e-mail et téléphone.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) { msg.style.color = '#b3261e'; msg.textContent = 'L\'adresse e-mail ne semble pas valide.'; return; }
+      if (o.mineur && !o.responsable) { msg.style.color = '#b3261e'; msg.textContent = 'Indiquez le responsable légal du mineur.'; return; }
+      if (!o.rgpd) { msg.style.color = '#b3261e'; msg.textContent = 'Merci de cocher l\'accord sur l\'utilisation des données.'; return; }
+      var fd = new URLSearchParams(); fd.append('entry.' + A.e.code, 'public'); fd.append('entry.' + A.e.action, 'adhesion'); fd.append('entry.' + A.e.sortie, '-'); fd.append('entry.' + A.e.detail, JSON.stringify(o)); fd.append('entry.' + A.e.nom, o.prenom + ' ' + o.nom);
+      this.disabled = true;
+      fetch(A.url, { method: 'POST', mode: 'no-cors', body: fd }).then(function () { f.innerHTML = '<p style="font-size:16px"><b>✅ Merci ' + es(o.prenom) + ', votre demande est envoyée !</b></p><p>Le trésorier vous contacte pour le règlement de la cotisation. Dès réception, vous recevez par e-mail le lien de votre espace adhérent personnel (sorties, inscriptions, carte d\'adhérent…).</p>'; })
+        .catch(function () { msg.style.color = '#b3261e'; msg.textContent = 'Envoi impossible : vérifiez la connexion internet.'; f.querySelector('#af-ok').disabled = false; });
+    };
+  }
   function enhance(p) {
+    try { adhForm(p); } catch (e) { }
     var pr = document.getElementById('pr'); if (!pr || !p || !p.prochaines) return;
     var cards = pr.querySelectorAll(':scope > .s');
     p.prochaines.forEach(function (s, i) {
@@ -7956,6 +7988,375 @@ function pubEnhance() {
   var orig = window.show;
   if (typeof orig === 'function') window.show = function (p) { orig(p); enhance(p); };
   try { enhance(INIT); } catch (e) { }
+}
+
+
+/* ===================== v2.8 (suite) : terrain, rappels, annulation, liste d'attente, messages, adhésion en ligne, AG, photos ===================== */
+const esMe = () => (gUser.match(/\(([^)]+)\)/) || [])[1] || S().email || '';
+const shortName = a => a ? ((a.prenom || '') + ' ' + (a.nom || '').charAt(0).toUpperCase() + (a.nom ? '.' : '')).trim() : '';
+const qrAdhText = a => 'RNHV|' + (a.numero || '') + '|' + (a.nom || '').toUpperCase() + '|' + (a.prenom || '') + '|' + cotisYearDefault() + '|' + (cotisOf(a, cotisYearDefault()) ? 'OK' : 'NON');
+
+/* ---------- 1. Pointage par QR code (mode terrain) ---------- */
+let qrScan = null;
+function loadJsQR() { return new Promise((res, rej) => { if (window.jsQR) return res(); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; s.onload = res; s.onerror = () => rej(new Error('Lecteur de QR indisponible (connexion nécessaire)')); document.head.appendChild(s); }); }
+async function qrStart(sid) {
+  const s = byId('sorties', sid); if (!s || !guardW('sorties')) return;
+  modal('Pointage : ' + s.titre, '<div style="position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:420px;margin:0 auto"><video id="qr-v" playsinline muted style="width:100%;height:100%;object-fit:cover"></video><div style="position:absolute;inset:18%;border:3px solid #a3e635;border-radius:14px;box-shadow:0 0 0 999px #0006"></div></div><div id="qr-r" class="mt" style="min-height:64px"><p class="small muted" style="text-align:center">Présentez la carte d\'adhérent (papier ou téléphone) devant la caméra.</p></div><div id="qr-n" class="small muted" style="text-align:center"></div>',
+    '<button class="btn" onclick="qrStop();closeModal();refresh()">Terminer</button>', { icon: 'fa-qrcode', nofocus: true });
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    const v = $('#qr-v'); v.srcObject = st; await v.play();
+    let det = null; if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
+    if (!det) await loadJsQR();
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    qrScan = { st, sid, last: '', lastAt: 0, n: 0 };
+    const loop = async () => {
+      if (!qrScan || !document.getElementById('qr-v')) return qrStop();
+      try {
+        let txt = '';
+        if (v.readyState >= 2) {
+          if (det) { const r = await det.detect(v); if (r[0]) txt = r[0].rawValue; }
+          else { cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0); const d = cx.getImageData(0, 0, cv.width, cv.height), r = jsQR(d.data, d.width, d.height); if (r) txt = r.data; }
+        }
+        if (txt && (txt !== qrScan.last || Date.now() - qrScan.lastAt > 4000)) { qrScan.last = txt; qrScan.lastAt = Date.now(); qrHit(sid, txt); }
+      } catch (e) { }
+      qrScan && (qrScan.raf = setTimeout(loop, 180));
+    };
+    loop();
+  } catch (e) { $('#qr-r').innerHTML = '<div class="alert e"><i class="fa-solid fa-camera"></i><div>Caméra indisponible : ' + esc(e.message || e.name) + '. Autorisez l\'accès à la caméra, ou cochez les présents à la main.</div></div>'; }
+}
+function qrStop() { if (!qrScan) return; clearTimeout(qrScan.raf); try { qrScan.st.getTracks().forEach(t => t.stop()); } catch (e) { } qrScan = null; }
+function qrHit(sid, txt) {
+  const s = byId('sorties', sid), p = String(txt).split('|'), box = $('#qr-r'); if (!s || !box) return;
+  if (p[0] !== 'RNHV') { box.innerHTML = '<div class="alert w"><i class="fa-solid fa-circle-question"></i><div>Ce QR code n\'est pas une carte d\'adhérent ' + esc(S().name) + '.</div></div>'; return; }
+  const a = db.adherents.find(x => p[1] && String(x.numero || '') === p[1]) || db.adherents.find(x => norm(x.nom) === norm(p[2]) && norm(x.prenom) === norm(p[3]));
+  if (!a) { box.innerHTML = '<div class="alert e"><i class="fa-solid fa-user-xmark"></i><div>Adhérent introuvable : ' + esc(p[3] + ' ' + p[2]) + ' (n° ' + esc(p[1]) + ').</div></div>'; return; }
+  s.inscrits = s.inscrits || [];
+  let i = s.inscrits.find(x => x.adherentId === a.id), was = i && i.present;
+  if (!i) { const w = (s.attente || []).findIndex(x => x.adherentId === a.id); const base = w >= 0 ? s.attente.splice(w, 1)[0] : {}; i = Object.assign({ id: uid() }, base, { adherentId: a.id, note: ((base.note || '') + ' Pointé(e) par QR sans inscription').trim() }); s.inscrits.push(i); }
+  i.present = true; i.pointeAt = new Date().toISOString();
+  const y = yearOf(s.date), ok = cotisOf(a, y) || cotisOf(a, y - 1) && s.date.slice(5) < '03-01';
+  if (navigator.vibrate) navigator.vibrate(ok ? 60 : [60, 80, 60]);
+  qrScan && qrScan.n++;
+  box.innerHTML = '<div class="alert ' + (ok ? 's' : 'w') + '" style="font-size:16px"><i class="fa-solid ' + (ok ? 'fa-circle-check' : 'fa-triangle-exclamation') + '"></i><div><b>' + esc(adhName(a)) + '</b>' + (was ? ' — déjà pointé(e)' : ' — présent(e) ✔') + '<br>' + (ok ? 'Adhésion à jour : assuré(e) pendant la sortie' + (cotisOf(a, y) && cotisOf(a, y).gratuit ? ' (bureau)' : '') : '<b>Cotisation ' + y + ' non réglée</b> : à régulariser (assurance)') + (a.mineur ? '<br>⚠️ Mineur : autorisation parentale et adulte responsable' : '') + (i.acc ? '<br>+ ' + i.acc + ' accompagnant(s)' : '') + '</div></div>';
+  $('#qr-n').textContent = sortiePart(s) + ' présent(s) au total';
+  log('Pointage', adhName(a) + ' → ' + s.titre + ' (QR)', 'sorties:' + sid); save();
+}
+// Le QR sur la carte d'adhérent imprimée
+{ const _ca = carteAdh; carteAdh = function (id) { _ca(id); const a = byId('adherents', id), d = document.querySelector('#docview .doc > div'); if (a && d) d.insertAdjacentHTML('beforeend', '<div style="margin-left:auto">' + qrImg(qrAdhText(a), 92) + '</div>'); }; }
+
+/* ---------- 2. Pesée sur le terrain : bilan envoyé aux participants ---------- */
+function bilanTexte(s, a) {
+  const part = Math.max(1, sortiePart(s)), tot = sortieKg(s);
+  return 'Bonjour' + (a ? ' ' + (a.prenom || '') : '') + ',\n\nMerci pour la sortie « ' + s.titre + ' » du ' + fdl(s.date) + ' !\n\nEnsemble, nous avons ramassé ' + kg(tot) + ' de déchets à ' + part + ' participant(s)' + (s.sacs ? ' (' + s.sacs + ' sacs)' : '') + '.\n' + Object.entries(s.pesees || {}).filter(x => x[1]).map(([t, v]) => '• ' + t + ' : ' + kg(v)).join('\n') + '\n\n' + (a ? 'Votre part : environ ' + kg(tot / part) + '. Votre bilan, vos badges et votre attestation sont à jour dans votre espace adhérent' + (esLink(a) ? ' :\n' + esLink(a) : '.') + '\n\n' : '') + 'À bientôt sur les sentiers !\n' + S().name;
+}
+async function bilanEnvoyer(sid) {
+  const s = byId('sorties', sid); if (!s || !guardW('sorties')) return;
+  if (!sortieKg(s)) return toast('Saisissez d\'abord la pesée', 'w');
+  if (s.statut !== 'Réalisée') { s.statut = 'Réalisée'; log('Sortie', 'Marquée réalisée : ' + s.titre, 'sorties:' + sid); }
+  save(); espacePush(true);
+  const pres = (s.inscrits || []).filter(i => i.present).map(i => byId('adherents', i.adherentId)).filter(a => a && a.email);
+  if (!pres.length) return toast('Bilan publié dans les espaces adhérents', 's');
+  if (!S().googleClientId) { mailCompose({ titre: 'Bilan aux participants', dest: pres.map(a => a.email), sans: [], sujet: 'Bilan : ' + s.titre, texte: bilanTexte(s), ctx: 'sorties:' + sid }); return; }
+  if (!driveConnected()) { if (!(await driveConnect())) return; }
+  if (!(await uiConfirm('Bilan publié dans les espaces. Envoyer aussi à chacun des ' + pres.length + ' participant(s) un e-mail personnel avec sa part et le lien de son espace ?', { ok: 'Envoyer' }))) return;
+  let n = 0; for (const a of pres) { try { await gmailSend(a.email, null, 'Bilan : ' + s.titre + ' — ' + kg(sortieKg(s)) + ' ramassés', bilanTexte(s, a)); n++; } catch (e) { toast(e.message, 'e'); break; } }
+  s.bilanEnvoye = new Date().toISOString(); log('E-mail', 'Bilan de la sortie envoyé à ' + n + ' participant(s)', 'sorties:' + sid); save(); toast(n + ' bilan(s) envoyé(s)', 's');
+}
+{
+  const _r = VIEWS.terrain.r;
+  VIEWS.terrain.r = function (id) {
+    let h = _r.apply(this, arguments); const s = id && byId('sorties', id); if (!s) return h;
+    const w = can('sorties', true), att = (s.attente || []).length;
+    const k = h.indexOf('<h3>Présents');
+    if (k >= 0 && w) h = h.slice(0, k) + '<button class="btn p" style="width:100%;justify-content:center;padding:16px;font-size:17px;margin:8px 0" onclick="qrStart(\'' + s.id + '\')"><i class="fa-solid fa-qrcode"></i> Scanner les cartes d\'adhérent</button>' + (att ? '<p class="small muted">' + att + ' personne(s) en liste d\'attente : elles apparaissent si vous les scannez.</p>' : '') + h.slice(k);
+    const e = h.lastIndexOf('<p class="small muted">');
+    if (e >= 0 && w) h = h.slice(0, e) + '<button class="btn a" style="width:100%;justify-content:center;padding:14px;font-size:16px;margin:10px 0" onclick="bilanEnvoyer(\'' + s.id + '\')"><i class="fa-solid fa-flag-checkered"></i> Terminer : publier le bilan' + (S().googleClientId ? ' et l\'envoyer aux participants' : '') + '</button>' + (s.bilanEnvoye ? '<p class="small muted">Bilan envoyé le ' + fdt(s.bilanEnvoye) + '.</p>' : '') + h.slice(e);
+    return h;
+  };
+}
+
+/* ---------- 3. Rappel la veille (automatique) et annulation ---------- */
+function rappelTexte(s, a) {
+  const P = s.parcours || {}, g = parseGps(s.gps), dest = g ? g.join(',') : [s.rdv, s.commune].filter(Boolean).join(', ');
+  const cov = esCovoit(s), enc = byId('members', s.encadrant);
+  return 'Bonjour' + (a ? ' ' + (a.prenom || '') : '') + ',\n\nPetit rappel : la sortie « ' + s.titre + ' » c\'est demain, ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + '.\n\n📍 Rendez-vous : ' + (s.rdv || s.commune) + (dest ? '\n🚗 Itinéraire : https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) : '') +
+    (pcLine(s) ? '\n🥾 Parcours : ' + pcLine(s) : '') + (g ? '\n🌦️ Météo : https://www.meteoblue.com/fr/meteo/semaine/' + g[0].toFixed(3) + 'N' + g[1].toFixed(3) + 'E' : '') +
+    (cov.length ? '\n🚘 Covoiturage : ' + cov.map(c => c.n + (c.t === 'propose' ? ' propose ' + (c.p || 1) + ' place(s)' : ' cherche une place') + (c.de ? ' depuis ' + c.de : '')).join(' ; ') : '') +
+    (enc ? '\n🧑 Encadrant : ' + memberName(enc) + (enc.tel ? ' — ' + enc.tel : '') : '') +
+    '\n\nPinces, sacs et gants sont fournis. Prévoyez de bonnes chaussures, de l\'eau et une tenue adaptée à la météo.' + (a && esLink(a) ? '\n\nTout le détail (carte, tracé, covoiturage) dans votre espace : ' + esLink(a) : '') + '\n\nÀ demain !\n' + S().name;
+}
+{ const _mr = mailRappelSortie; mailRappelSortie = function (id) { _mr(id); const s = byId('sorties', id), t = document.getElementById('ml-t'); if (s && t) t.value = rappelTexte(s); }; }
+let rappelBusy = false;
+async function rappelsAuto() {
+  if (rappelBusy || DEMO || !S().rappelAuto || !driveConnected() || (db.users.length && !session)) return;
+  const dem = addDays(today(), 1), L = db.sorties.filter(s => s.statut === 'Prévue' && s.date === dem && !s.rappelAt && (s.inscrits || []).length);
+  if (!L.length) return; rappelBusy = true;
+  try {
+    for (const s of L) {
+      const ads = (s.inscrits || []).map(i => i.adherentId ? byId('adherents', i.adherentId) : { prenom: '', email: i.email }).filter(a => a && a.email);
+      let n = 0; for (const a of ads) { try { await gmailSend(a.email, null, 'Demain : ' + s.titre + (s.heure ? ' à ' + s.heure : ''), rappelTexte(s, a.id ? a : null)); n++; } catch (e) { console.warn(e); break; } }
+      s.rappelAt = new Date().toISOString(); log('E-mail', 'Rappel automatique de la veille envoyé à ' + n + ' inscrit(s) : ' + s.titre, 'sorties:' + s.id);
+    }
+    save();
+  } finally { rappelBusy = false; }
+}
+setInterval(rappelsAuto, 10 * 60000); setTimeout(rappelsAuto, 40000);
+async function sortieAnnuler(id) {
+  const s = byId('sorties', id); if (!s || !guardW('sorties')) return;
+  const motif = await uiPrompt('Motif de l\'annulation (il sera affiché dans l\'espace des adhérents et envoyé aux inscrits) :', { value: 'Alerte météo', title: 'Annuler la sortie' });
+  if (motif == null) return;
+  s.statut = 'Annulée'; s.motifAnnul = motif; s.annuleAt = new Date().toISOString();
+  log('Sortie', 'Annulée : ' + s.titre + ' — ' + motif, 'sorties:' + id); save(); refresh(); espacePush(true);
+  const ppl = (s.inscrits || []).concat(s.attente || []).map(i => i.adherentId ? byId('adherents', i.adherentId) : { email: i.email }).filter(a => a && a.email);
+  mailCompose({ titre: 'Prévenir les inscrits de l\'annulation', dest: ppl.map(a => a.email), sans: [], sujet: 'ANNULÉE : ' + s.titre + ' du ' + fd(s.date), texte: 'Bonjour,\n\nLa sortie « ' + s.titre + ' » prévue le ' + fdl(s.date) + ' est annulée.\nMotif : ' + motif + '\n\nDésolés pour ce contretemps, nous vous tiendrons informés de la prochaine date dans votre espace adhérent.\n\n' + S().name, ctx: 'sorties:' + id });
+}
+function sortieRetablir(id) { const s = byId('sorties', id); if (!s || !guardW('sorties')) return; s.statut = 'Prévue'; delete s.motifAnnul; log('Sortie', 'Rétablie : ' + s.titre, 'sorties:' + id); save(); refresh(); espacePush(false); }
+
+/* ---------- 4. Liste d'attente ---------- */
+function attentePromouvoir(s, aid) {
+  s.attente = s.attente || []; s.inscrits = s.inscrits || [];
+  const k = aid ? s.attente.findIndex(x => x.adherentId === aid) : 0; if (k < 0 || !s.attente.length) return null;
+  const w = s.attente.splice(k, 1)[0]; w.note = ((w.note || '') + ' — passé(e) de la liste d\'attente le ' + fd(today())).trim(); delete w.rang;
+  s.inscrits.push(w); const a = byId('adherents', w.adherentId);
+  const E = ES(); E.messages = E.messages || [];
+  if (a) E.messages.unshift({ id: uid(), at: new Date().toISOString(), adherentId: a.id, nom: adhName(a), from: 'bureau', sujet: 'Place libérée', txt: 'Bonne nouvelle : une place s\'est libérée pour « ' + s.titre + ' » du ' + fdl(s.date) + '. Vous êtes inscrit(e) ! Si vous ne pouvez plus venir, désinscrivez-vous depuis votre espace.', done: true });
+  log('Inscription', (a ? adhName(a) : '?') + ' passe de la liste d\'attente → ' + s.titre, 'sorties:' + s.id);
+  if (a && a.email && driveConnected() && S().googleClientId) gmailSend(a.email, null, 'Une place s\'est libérée : ' + s.titre, 'Bonjour ' + (a.prenom || '') + ',\n\nBonne nouvelle : une place s\'est libérée pour la sortie « ' + s.titre + ' » du ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + '. Vous êtes inscrit(e) !\n\nSi vous ne pouvez plus venir, prévenez-nous ou désinscrivez-vous depuis votre espace' + (esLink(a) ? ' : ' + esLink(a) : '.') + '\n\n' + S().name).catch(e => console.warn(e));
+  return w;
+}
+function attenteAuto(s) { let n = 0; while (s && s.statut === 'Prévue' && (s.attente || []).length && (!s.max || (s.inscrits || []).length < +s.max)) { attentePromouvoir(s); n++; } return n; }
+{ const _d = insDel; insDel = function (id, iid) { _d(id, iid); const s = byId('sorties', id); if (s && attenteAuto(s)) { save(); refresh(); espacePush(false); } }; }
+function attenteRetirer(sid, aid) { const s = byId('sorties', sid); if (!s || !guardW('sorties')) return; s.attente = (s.attente || []).filter(x => x.adherentId !== aid); save(); refresh(); espacePush(false); }
+function attentePasser(sid, aid) { const s = byId('sorties', sid); if (!s || !guardW('sorties')) return; attentePromouvoir(s, aid); save(); refresh(); espacePush(false); }
+
+/* ---------- 8. Photos des participants : dossier Drive partagé ---------- */
+async function photosDepotCreer(sid) {
+  const s = byId('sorties', sid); if (!s || !guardW('sorties')) return;
+  if (!S().googleClientId) return toast('Activez d\'abord la connexion Google (Documents → Réglages Drive)', 'w');
+  if (!driveConnected()) { if (!(await driveConnect())) return; }
+  try {
+    const root = driveFolderId(); if (!root) throw new Error('Indiquez d\'abord le dossier Drive de l\'association (Documents)');
+    toast('Création du dossier…');
+    const par = await driveFolder('Photos des participants', root), f = await driveFolder(s.date + ' — ' + s.titre.replace(/[\/\\]/g, '-'), par.id);
+    try { await driveApi('files/' + f.id + '/permissions?supportsAllDrives=true', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'writer', type: 'anyone' }) }); }
+    catch (e) { toast('Dossier créé, mais le partage « tout le monde avec le lien » est refusé par Google : partagez-le à la main dans Drive', 'w'); }
+    const meta = await driveApi('files/' + f.id + '?fields=id,webViewLink&supportsAllDrives=true');
+    s.photosDepot = meta.webViewLink || ('https://drive.google.com/drive/folders/' + f.id); s.photosDepotId = f.id;
+    log('Sortie', 'Dossier de dépôt des photos créé : ' + s.titre, 'sorties:' + sid); save(); refresh(); espacePush(false); toast('Dossier créé : le bouton « Déposer mes photos » apparaît dans l\'espace des adhérents', 's');
+  } catch (e) { toast(e.message, 'e'); }
+}
+function sortieExtraCards(s, w) {
+  let h = '';
+  const att = s.attente || [];
+  if (att.length) h += '<div class="card mt"><h3><i class="fa-solid fa-hourglass-half"></i>Liste d\'attente <span class="small muted">· ' + att.length + ' personne(s)</span></h3><p class="small muted">Quand une place se libère, la première personne passe automatiquement dans les inscrits et elle est prévenue dans son espace' + (S().googleClientId ? ' et par e-mail' : '') + '.</p>' +
+    att.map((x, i) => { const a = byId('adherents', x.adherentId); return '<div class="list-li"><b style="min-width:22px">' + (i + 1) + '.</b><span style="flex:1"><b>' + esc(a ? adhName(a) : x.nom || '?') + '</b>' + (x.acc ? ' + ' + x.acc : '') + ' <span class="small muted">' + (x.at ? fdt(x.at) : '') + '</span></span>' + (w ? '<button class="btn s" onclick="attentePasser(\'' + s.id + '\',\'' + x.adherentId + '\')">Inscrire</button><button class="ib" title="Retirer" onclick="attenteRetirer(\'' + s.id + '\',\'' + x.adherentId + '\')"><i class="fa-solid fa-xmark"></i></button>' : '') + '</div>'; }).join('') + '</div>';
+  h += '<div class="card mt"><h3><i class="fa-solid fa-images"></i>Photos des participants</h3>' + (s.photosDepot ? '<p class="small">Les adhérents ont un bouton « Déposer mes photos » dans leur espace (un compte Google est demandé par Drive pour déposer).</p><div class="row wrap" style="gap:6px"><a class="btn" href="' + esc(s.photosDepot) + '" target="_blank" rel="noopener"><i class="fa-brands fa-google-drive"></i> Ouvrir le dossier</a><button class="btn" onclick="copyText(\'' + jsq(s.photosDepot) + '\',\'Lien\')"><i class="fa-solid fa-copy"></i> Copier le lien</button></div>' :
+    '<p class="small">Créez un dossier Drive partagé : chaque participant pourra y déposer ses photos depuis son espace adhérent. Pratique pour Facebook et le bilan annuel.</p>' + (w ? '<button class="btn" onclick="photosDepotCreer(\'' + s.id + '\')"><i class="fa-solid fa-folder-plus"></i> Créer le dossier de dépôt</button>' : '')) + '</div>';
+  return h;
+}
+{
+  const _r = VIEWS.sortie.r;
+  VIEWS.sortie.r = function (id) {
+    let h = _r.call(this, id); const s = byId('sorties', id); if (!s) return h;
+    const w = can('sorties', true) && !isLocked(s.date);
+    const mk = '<button class="btn" onclick="dupSortie(', k = h.indexOf(mk);
+    if (k >= 0 && w) h = h.slice(0, k) + (s.statut === 'Prévue' ? '<button class="btn" onclick="sortieAnnuler(\'' + id + '\')"><i class="fa-solid fa-ban"></i> Annuler la sortie</button>' : s.statut === 'Annulée' && s.date >= today() ? '<button class="btn" onclick="sortieRetablir(\'' + id + '\')"><i class="fa-solid fa-rotate-left"></i> Rétablir</button>' : '') + h.slice(k);
+    if (s.statut === 'Annulée' && s.motifAnnul) h = '<div class="alert e"><i class="fa-solid fa-ban"></i><div>Sortie annulée' + (s.annuleAt ? ' le ' + fdt(s.annuleAt) : '') + ' — ' + esc(s.motifAnnul) + '</div></div>' + h;
+    const g = h.indexOf('<div class="grid g2 mt">');
+    const extra = sortieExtraCards(s, w);
+    return g < 0 ? h + extra : h.slice(0, g) + extra + h.slice(g);
+  };
+}
+
+/* ---------- 5. Fil de messages adhérent ↔ bureau ---------- */
+function esRepondre(mid) {
+  const m = (ES().messages || []).find(x => x.id === mid); if (!m) return; const a = byId('adherents', m.adherentId);
+  modal('Répondre à ' + (m.nom || ''), '<div class="small muted mb" style="white-space:pre-line;background:var(--panel2);padding:8px 10px;border-radius:9px"><b>' + esc(m.sujet || '') + '</b><br>' + esc(m.txt || '') + '</div><label class="f">Votre réponse (visible dans son espace)<textarea id="rp-t" rows="6"></textarea></label>' + (a && a.email && S().googleClientId ? '<label class="row small" style="gap:8px"><input type="checkbox" id="rp-m" checked> Envoyer aussi par e-mail à ' + esc(a.email) + '</label>' : ''),
+    '<button class="btn" onclick="closeModal()">Annuler</button><button class="btn p" onclick="esRepondreOk(\'' + mid + '\')"><i class="fa-solid fa-paper-plane"></i> Répondre</button>', { icon: 'fa-reply' });
+}
+async function esRepondreOk(mid) {
+  const m = (ES().messages || []).find(x => x.id === mid), t = $('#rp-t').value.trim(); if (!m || !t) return toast('Écrivez la réponse', 'w');
+  const mail = $('#rp-m') && $('#rp-m').checked, a = byId('adherents', m.adherentId);
+  (m.rep = m.rep || []).push({ at: new Date().toISOString(), de: session ? session.nom : 'Le bureau', t }); m.done = true;
+  log('Espace adhérent', 'Réponse à ' + (m.nom || '') + ' : ' + t.slice(0, 60)); save(); closeModal(); refresh(); espacePush(false);
+  if (mail && a && a.email) { try { if (!driveConnected() && !(await driveConnect())) return; await gmailSend(a.email, null, 'Re : ' + (m.sujet || 'votre message'), t + '\n\n— ' + (session ? session.nom + ', ' : '') + S().name + (esLink(a) ? '\nVotre espace : ' + esLink(a) : '')); toast('Réponse envoyée', 's'); } catch (e) { toast(e.message, 'e'); } }
+  else toast('Réponse visible dans son espace', 's');
+}
+function esEcrire() {
+  const L = db.adherents.filter(a => a.espaceKey).sort(ENT.adherents.sort);
+  if (!L.length) return toast('Aucun adhérent n\'a encore de lien', 'w');
+  modal('Écrire à un adhérent', '<label class="f">Adhérent<select id="ew-a">' + L.map(a => '<option value="' + a.id + '">' + esc(adhName(a)) + '</option>').join('') + '</select></label><label class="f mt">Sujet<input id="ew-s" value="Message du bureau"></label><label class="f mt">Message (visible dans son espace)<textarea id="ew-t" rows="6"></textarea></label>',
+    '<button class="btn" onclick="closeModal()">Annuler</button><button class="btn p" onclick="esEcrireOk()"><i class="fa-solid fa-paper-plane"></i> Envoyer</button>', { icon: 'fa-envelope' });
+}
+function esEcrireOk() {
+  const a = byId('adherents', $('#ew-a').value), t = $('#ew-t').value.trim(); if (!a || !t) return toast('Écrivez le message', 'w');
+  const E = ES(); (E.messages = E.messages || []).unshift({ id: uid(), at: new Date().toISOString(), adherentId: a.id, nom: adhName(a), from: 'bureau', sujet: $('#ew-s').value || 'Message du bureau', txt: t, done: true, de: session ? session.nom : '' });
+  log('Espace adhérent', 'Message à ' + adhName(a)); save(); closeModal(); refresh(); espacePush(false); toast('Message visible dans son espace', 's');
+}
+function esFil(a) {
+  const out = [];
+  (ES().messages || []).filter(m => m.adherentId === a.id).forEach(m => {
+    out.push({ at: m.at, de: m.from === 'bureau' ? 'bureau' : 'moi', sujet: m.sujet || '', t: m.txt || '', nom: m.from === 'bureau' ? (m.de || 'Le bureau') : '' });
+    (m.rep || []).forEach(r => out.push({ at: r.at, de: 'bureau', t: r.t, nom: r.de || 'Le bureau' }));
+  });
+  return out.sort((p, q) => (p.at || '').localeCompare(q.at || '')).slice(-40);
+}
+
+/* ---------- 6. Adhésion en ligne (page publique) ---------- */
+function esAdhesionPublique(o, resp) {
+  const E = ES(); E.nouveaux = E.nouveaux || [];
+  const nom = String(o.nom || '').trim().slice(0, 60), prenom = String(o.prenom || '').trim().slice(0, 60), email = String(o.email || '').trim().slice(0, 120);
+  if (!nom || !prenom) return 'Demande d\'adhésion incomplète (nom ou prénom manquant)';
+  let a = db.adherents.find(x => (email && norm(x.email) === norm(email)) || (norm(x.nom) === norm(nom) && norm(x.prenom) === norm(prenom)));
+  const exist = !!a;
+  if (!a) {
+    a = { id: uid(), createdAt: new Date().toISOString(), nom: nom.toUpperCase(), prenom, premiere: today(), rgpd: !!o.rgpd, photo: !!o.photo, newsletter: !!o.newsletter, benevole: true };
+    try { a.numero = String(Math.max(0, ...db.adherents.map(x => +x.numero || 0)) + 1); } catch (e) { }
+    db.adherents.push(a);
+  }
+  ['email', 'tel', 'adresse', 'cp', 'commune', 'naissance'].forEach(k => { if (o[k] && !a[k]) a[k] = String(o[k]).slice(0, 160); });
+  if (o.tarif) a.type = String(o.tarif).slice(0, 60); if (+o.foyer > 1) a.foyer = Math.min(12, +o.foyer); if (o.mineur) { a.mineur = false; a.notes = ((a.notes || '') + '\nMineur : autorisation parentale à recevoir. Responsable légal : ' + String(o.responsable || '').slice(0, 160)).trim(); }
+  a.notes = ((a.notes || '') + '\nAdhésion en ligne le ' + fd(today()) + (o.t ? ' — « ' + String(o.t).slice(0, 300) + ' »' : '') + ' — cotisation à encaisser').trim(); a.enLigne = true;
+  E.nouveaux = E.nouveaux.filter(x => x.aid !== a.id); E.nouveaux.unshift({ aid: a.id, at: (resp && resp.createTime) || new Date().toISOString(), tarif: a.type || '', exist });
+  log('Adhésion', 'Demande d\'adhésion en ligne : ' + adhName(a) + (exist ? ' (déjà dans la liste)' : ' (fiche créée)'), 'adherents:' + a.id);
+  return (exist ? 'Déjà adhérent(e), fiche complétée : ' : 'Nouvelle fiche créée : ') + adhName(a);
+}
+async function esNouveauLien(aid) {
+  const a = byId('adherents', aid); if (!a) return;
+  if (!a.espaceKey) esKeyMake(aid, true);
+  ES().nouveaux = (ES().nouveaux || []).map(x => x.aid === aid ? Object.assign(x, { lien: new Date().toISOString() }) : x);
+  save(); await espacePush(true); esMail(aid);
+}
+function esNouveauRetirer(aid) { ES().nouveaux = (ES().nouveaux || []).filter(x => x.aid !== aid); save(); refresh(); }
+function esNouveauxCard(w) {
+  const L = (ES().nouveaux || []).map(x => Object.assign({}, x, { a: byId('adherents', x.aid) })).filter(x => x.a);
+  const on = ES().adhesionPublique !== false;
+  return '<div class="card mt"><h3><i class="fa-solid fa-user-plus"></i>Adhésions en ligne <span class="small muted">· formulaire de la page publique</span></h3><label class="row small" style="gap:8px;margin-bottom:6px"><input type="checkbox"' + (on ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="ES().adhesionPublique=this.checked;save();publicPush(true)"> Proposer le formulaire « Adhérer en ligne » sur la page publique <span class="muted">(il utilise le formulaire Google des demandes : il faut qu\'il soit créé)</span></label>' +
+    (L.length ? '<div class="tw"><table class="t"><thead><tr><th>Demande</th><th>Formule</th><th>Cotisation ' + cotisYearDefault() + '</th><th></th></tr></thead><tbody>' + L.map(x => { const c = cotisOf(x.a, cotisYearDefault()) || cotisOf(x.a, curYear());
+      return '<tr><td><b>' + esc(adhName(x.a)) + '</b><br><span class="small muted">' + fdt(x.at) + ' · ' + esc([x.a.email, x.a.tel, x.a.commune].filter(Boolean).join(' · ')) + (x.exist ? ' · déjà connu(e)' : '') + '</span></td><td class="small">' + esc(x.tarif || '') + '</td><td>' + (c ? tag('<i class="fa-solid fa-check"></i> reçue') : '<button class="btn s" onclick="encCotis(\'' + x.aid + '\')"><i class="fa-solid fa-euro-sign"></i> Encaisser</button>') + '</td><td style="white-space:nowrap">' +
+        (c ? (x.lien ? tag('lien envoyé', 'b') + ' ' : '') + '<button class="btn s p" onclick="esNouveauLien(\'' + x.aid + '\')"><i class="fa-solid fa-paper-plane"></i> ' + (x.lien ? 'Renvoyer' : 'Envoyer') + ' son lien</button>' : '<span class="small muted">le lien part une fois la cotisation reçue</span>') + ' <button class="ib" title="Retirer de la liste" onclick="esNouveauRetirer(\'' + x.aid + '\')"><i class="fa-solid fa-xmark"></i></button></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="small muted">Aucune demande pour l\'instant.</p>') + '</div>';
+}
+
+/* ---------- 7. AG en ligne ---------- */
+const esNextAG = () => db.reunions.filter(r => isAG(r) && r.statut !== 'Annulée' && r.date >= addDays(today(), -1)).sort((p, q) => p.date.localeCompare(q.date))[0];
+const esDroitVote = (a, r) => { const y = yearOf(r.date); return !!(cotisOf(a, y) || cotisOf(a, y - 1)); };
+function esAgCommon() {
+  const r = esNextAG(); if (!r) return null; const G = ES().ag || {}, mine = G.rid === r.id;
+  const opts = mine ? (G.opts || []) : [], votes = mine ? Object.values(G.votes || {}) : [], rep = Object.values(r.reponsesAdh || {});
+  return { id: r.id, date: r.date, heure: r.heure || '', type: r.type, lieu: r.lieu || '', odj: (r.odj || []).map(o => o.titre), docs: mine ? (G.docs || []) : [], q: mine ? G.q || '' : '', opts, res: opts.map((o, i) => votes.filter(v => v === i).length), nv: votes.length, voteOn: !!(mine && G.q && opts.length && !G.clos), presents: rep.filter(x => x.rep === 'present').length, pouvoirs: rep.filter(x => x.rep === 'pouvoir').length };
+}
+function esAgPerso(a) {
+  const r = esNextAG(); if (!r) return null; const G = ES().ag || {}, x = (r.reponsesAdh || {})[a.id] || {};
+  return { rep: x.rep || '', pouvoir: x.pouvoir || '', vote: G.rid === r.id && G.votes && a.id in G.votes ? G.votes[a.id] : null, droit: esDroitVote(a, r) };
+}
+function esAgSave() {
+  const r = esNextAG(); if (!r || !guardW('reunions')) return;
+  const G = ES().ag = ES().ag && ES().ag.rid === r.id ? ES().ag : { rid: r.id, votes: {} };
+  G.docs = $('#ag-d').value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(x => x[0] && /^https?:\/\//.test(x[1] || x[0])).map(x => x[1] ? { t: x[0], u: x[1] } : { t: 'Document', u: x[0] });
+  const q = $('#ag-q').value.trim(), opts = $('#ag-o').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (q !== (G.q || '') || JSON.stringify(opts) !== JSON.stringify(G.opts || [])) { if (Object.keys(G.votes || {}).length && !confirm('Changer la question efface les votes déjà reçus. Continuer ?')) return; G.votes = {}; }
+  G.q = q; G.opts = opts; G.clos = $('#ag-c').checked;
+  log('Réunion', 'AG en ligne mise à jour (documents, sondage)'); save(); refresh(); espacePush(true);
+}
+function esAgCard(w) {
+  const r = esNextAG(); if (!r) return '<div class="card mt"><h3><i class="fa-solid fa-landmark"></i>AG en ligne</h3><p class="small muted">Programmez l\'assemblée générale dans Réunions &amp; AG : elle apparaîtra ici et dans l\'espace des adhérents (présence, pouvoir, documents, vote).</p></div>';
+  const G = ES().ag && ES().ag.rid === r.id ? ES().ag : {}, rep = r.reponsesAdh || {}, ent = Object.entries(rep);
+  const nm = id => { const a = byId('adherents', id); return a ? adhName(a) : '?'; };
+  const ins = db.adherents.filter(a => esDroitVote(a, r)).length, pres = ent.filter(x => x[1].rep === 'present').length, pv = ent.filter(x => x[1].rep === 'pouvoir').length;
+  const votes = Object.values(G.votes || {});
+  return '<div class="card mt"><h3><i class="fa-solid fa-landmark"></i>AG en ligne — ' + esc(r.type) + ' du ' + fd(r.date) + '</h3>' +
+    '<div class="grid g3 mb">' + kpi('fa-user-check', pres, 'présents annoncés') + kpi('fa-handshake', pv, 'pouvoirs donnés', null, 1) + kpi('fa-users', ins, 'adhérents à jour (votants)') + '</div>' +
+    '<p class="small">Quorum estimé : <b>' + (pres + pv) + ' / ' + ins + '</b> (' + (ins ? Math.round(100 * (pres + pv) / ins) : 0) + ' %) — les présences réelles se cochent le jour de l\'AG dans Réunions &amp; AG.</p>' +
+    (ent.length ? '<details class="mb"><summary class="small b" style="cursor:pointer">Réponses (' + ent.length + ')</summary>' + ent.map(([id, x]) => '<div class="small" style="padding:3px 0;border-bottom:1px dashed var(--line)"><b>' + esc(nm(id)) + '</b> : ' + ({ present: 'présent(e)', absent: 'absent(e)', pouvoir: 'donne pouvoir à ' + esc(x.pouvoir || '?') }[x.rep] || esc(x.rep)) + (x.t ? ' — « ' + esc(x.t) + ' »' : '') + '</div>').join('') + '</details>' : '') +
+    '<div class="fg"><label class="f full">Documents à lire avant l\'AG (un par ligne : Titre | lien Drive)<textarea id="ag-d" rows="3"' + (w ? '' : ' disabled') + ' placeholder="Rapport moral | https://drive.google.com/…">' + esc((G.docs || []).map(d => d.t + ' | ' + d.u).join('\n')) + '</textarea></label>' +
+    '<label class="f full">Question du sondage / vote consultatif (facultatif)<input id="ag-q" value="' + esc(G.q || '') + '"' + (w ? '' : ' disabled') + ' placeholder="Ex. Quelle sortie phare pour 2027 ?"></label><label class="f full">Réponses possibles (une par ligne)<textarea id="ag-o" rows="3"' + (w ? '' : ' disabled') + '>' + esc((G.opts || []).join('\n')) + '</textarea></label>' +
+    '<label class="row small" style="gap:8px"><input type="checkbox" id="ag-c"' + (G.clos ? ' checked' : '') + (w ? '' : ' disabled') + '> Vote clos (les résultats restent visibles)</label></div>' +
+    ((G.opts || []).length ? '<div class="mt">' + G.opts.map((o, i) => { const n = votes.filter(v => v === i).length; return '<div class="list-li small"><span style="flex:1">' + esc(o) + '</span><b>' + n + '</b><span class="muted" style="width:46px;text-align:right">' + (votes.length ? Math.round(100 * n / votes.length) : 0) + ' %</span></div>'; }).join('') + '<p class="small muted">' + votes.length + ' vote(s) — un vote par adhérent à jour.</p></div>' : '') +
+    (w ? '<button class="btn p mt" onclick="esAgSave()"><i class="fa-solid fa-floppy-disk"></i> Enregistrer et publier</button>' : '') + '</div>';
+}
+
+/* ---------- Données de l'espace : tout ce qui précède ---------- */
+{
+  const _c = espaceCommon;
+  espaceCommon = function () {
+    const c = _c(), t = today();
+    const ann = db.sorties.filter(x => x.statut === 'Annulée' && x.date >= t && x.type !== 'Individuelle (déclarée)').map(x => ({ id: x.id, date: x.date, heure: x.heure || '', titre: x.titre, type: (x.type || '').split(' (')[0], commune: x.commune || '', lieu: x.lieu || '', annule: true, motif: x.motifAnnul || '', n: 0, cov: [], mat: [] }));
+    c.sorties = c.sorties.concat(ann).sort((p, q) => (p.date + (p.heure || '')).localeCompare(q.date + (q.heure || '')));
+    c.sorties.forEach(x => { const s = byId('sorties', x.id); if (s) { x.att = (s.attente || []).length; x.photos = s.photosDepot || ''; } });
+    c.passees.forEach(x => { const s = byId('sorties', x.id); if (s && s.photosDepot) x.photos = s.photosDepot; });
+    c.ag = esAgCommon();
+    return c;
+  };
+  const _p = espacePerso;
+  espacePerso = function (a) {
+    const p = _p(a), t = today();
+    p.att = {}; db.sorties.filter(s => s.statut === 'Prévue' && s.date >= t).forEach(s => { const k = (s.attente || []).findIndex(x => x.adherentId === a.id); if (k >= 0) p.att[s.id] = k + 1; });
+    p.fil = esFil(a); p.ag = esAgPerso(a); p.qr = qrAdhText(a);
+    return p;
+  };
+}
+// Page publique : formulaire d'adhésion
+{ const _pd = publicData; publicData = function () { const p = _pd(), E = ES(); p.adhesion = E.formUrl && E.entries && E.adhesionPublique !== false ? { url: E.formUrl, e: E.entries } : null; return p; }; }
+
+/* ---------- Traitement des nouvelles demandes (avant la vérification de signature) ---------- */
+async function esFetchExtra(action, a, sortie, o, resp, jr) {
+  const s = sortie !== '-' ? byId('sorties', sortie) : null;
+  if (action === 'inscription' && s) {
+    s.inscrits = s.inscrits || []; s.attente = s.attente || [];
+    if (s.statut === 'Annulée') { jr(a, action, s.titre + ' : sortie annulée, inscription ignorée', false); return true; }
+    if (s.inscrits.some(i => i.adherentId === a.id)) return false;                  // déjà inscrit : modification gérée plus loin
+    const w = s.attente.find(i => i.adherentId === a.id);
+    if (w) { Object.assign(w, { acc: Math.max(0, Math.min(10, +o.acc || 0)), cov: o.cov || '', places: +o.places || 0 }); jr(a, action, s.titre + ' : liste d\'attente modifiée'); return true; }
+    if (s.max && s.inscrits.length >= +s.max) {
+      s.attente.push({ id: uid(), adherentId: a.id, present: false, enLigne: true, auto: true, acc: Math.max(0, Math.min(10, +o.acc || 0)), cov: o.cov || '', places: +o.places || 0, at: resp.createTime || new Date().toISOString(), note: 'Liste d\'attente depuis son espace adhérent' + (o.t ? ' — ' + o.t : '') });
+      log('Inscription', adhName(a) + ' → liste d\'attente : ' + s.titre, 'sorties:' + s.id); jr(a, 'liste d\'attente', s.titre + ' (' + fd(s.date) + ') — rang ' + s.attente.length); return true;
+    }
+    return false;
+  }
+  if (action === 'desinscription' && s) {
+    const w = (s.attente || []).findIndex(i => i.adherentId === a.id);
+    if (w >= 0 && !(s.inscrits || []).some(i => i.adherentId === a.id)) { s.attente.splice(w, 1); jr(a, action, s.titre + ' : retiré(e) de la liste d\'attente'); return true; }
+    return false;   // désinscription normale ; la promotion se fait après
+  }
+  if (action === 'ag') {
+    const r = byId('reunions', sortie); if (!r) { jr(a, 'AG', 'Réunion introuvable', false); return true; }
+    if (!esDroitVote(a, r)) { jr(a, 'AG', 'Réponse ignorée : cotisation non à jour', false); return true; }
+    const rep = ['present', 'absent', 'pouvoir'].includes(o.rep) ? o.rep : 'present';
+    (r.reponsesAdh = r.reponsesAdh || {})[a.id] = { rep, pouvoir: rep === 'pouvoir' ? String(o.pouvoir || '').slice(0, 80) : '', t: String(o.t || '').slice(0, 200), at: new Date().toISOString() };
+    log('Réunion', adhName(a) + ' : ' + (rep === 'pouvoir' ? 'pouvoir à ' + o.pouvoir : rep) + ' — ' + r.type + ' du ' + fd(r.date) + ' (espace adhérent)'); jr(a, 'AG', rep === 'pouvoir' ? 'pouvoir donné à ' + o.pouvoir : rep === 'present' ? 'sera présent(e)' : 'absent(e)'); return true;
+  }
+  if (action === 'vote') {
+    const G = ES().ag, r = G && byId('reunions', G.rid);
+    if (!G || G.rid !== sortie || G.clos || !r) { jr(a, 'vote', 'Vote ignoré (sondage clos ou changé)', false); return true; }
+    if (!esDroitVote(a, r)) { jr(a, 'vote', 'Vote ignoré : cotisation non à jour', false); return true; }
+    const i = +o.i; if (!(i >= 0 && i < (G.opts || []).length)) return true;
+    (G.votes = G.votes || {})[a.id] = i; jr(a, 'vote', (G.opts[i] || '')); return true;
+  }
+  return false;
+}
+// Branchement dans esFetch : demandes publiques (adhésion) et nouvelles actions, puis liste d'attente après une désinscription
+{
+  const _ef = esFetch;
+  esFetch = async function (quiet) {
+    const before = {}; db.sorties.forEach(s => before[s.id] = (s.inscrits || []).length);
+    const r = await _ef.call(this, quiet);
+    let n = 0; db.sorties.forEach(s => { if (s.statut === 'Prévue' && (s.inscrits || []).length < (before[s.id] || 0)) n += attenteAuto(s); });
+    if (n) { save(); refresh(); espacePush(false); toast(n + ' personne(s) passée(s) de la liste d\'attente aux inscrits', 's'); }
+    return r;
+  };
+}
+// Carte « Liste d'attente » / AG / adhésions / messages dans l'écran Espace adhérents
+{
+  const _r = VIEWS.espace.r;
+  VIEWS.espace.r = function () {
+    let h = _r.apply(this, arguments); const w = can('adherents', true);
+    h = h.replace('<h3><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3>', '<div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0"><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3><button class="btn s" onclick="esEcrire()"><i class="fa-solid fa-pen"></i> Écrire à un adhérent</button></div>');
+    h = h.replace(/<div class="list-li"( style="opacity:\.55")?><input type="checkbox" title="Traité"([^>]*) onchange="esMsgDone\('([^']+)'\)">/g, (m0, op, ck, id) => { const mm = (ES().messages || []).find(x => x.id === id); return '<div class="list-li"' + (op || '') + '><input type="checkbox" title="Traité"' + ck + ' onchange="esMsgDone(\'' + id + '\')">' + (mm && mm.from === 'bureau' ? '<span class="tag b" style="font-size:10px">bureau →</span>' : '<button class="btn s" style="order:9" onclick="esRepondre(\'' + id + '\')"><i class="fa-solid fa-reply"></i> Répondre' + (mm && mm.rep && mm.rep.length ? ' (' + mm.rep.length + ')' : '') + '</button>') ; });
+    const k = h.indexOf('<div class="card mt"><div class="bar"><h3 style="margin:0"><i class="fa-solid fa-link"></i>Liens personnels');
+    const extra = '<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3><label class="row small" style="gap:8px"><input type="checkbox"' + (S().rappelAuto ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().rappelAuto=this.checked;save();rappelsAuto()"> <b>Envoyer tout seul un e-mail de rappel aux inscrits la veille de chaque sortie</b></label><p class="small muted">Heure, rendez-vous avec l\'itinéraire, parcours, météo, covoiturage, encadrant et lien de l\'espace. Il part depuis le compte Google connecté, dès qu\'un poste de l\'appli est ouvert la veille (une seule fois par sortie).</p></div>' + esNouveauxCard(w) + esAgCard(w);
+    return k < 0 ? h + extra : h.slice(0, k) + extra + h.slice(k);
+  };
 }
 
 try { const vb = document.getElementById('ver-btn'); if (vb) vb.textContent = 'v' + APP_VERSION; } catch (e) { }
