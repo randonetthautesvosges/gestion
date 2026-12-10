@@ -3,7 +3,7 @@
   Rando'Nett Hautes Vosges — Gestion de l'association
   VERSION 2.8 (2026-12-10)
   Historique :
-   - 2.8 (2026-12-10) : Parcours : import de la fiche PDF Visorando (distance, durée, dénivelés, points haut/bas, commune, description, points de passage, carte) et du GPX (tracé sur carte + profil) ; Espace adhérent (adherent.html) : un lien personnel chiffré par adhérent avec sorties et parcours, inscription en un clic, ses sorties et kilos, carte d'adhérent QR, cotisation, RIB, goodies à commander, documents, messages au bureau
+   - 2.8 (2026-12-10) : Parcours : import de la fiche PDF Visorando (distance, durée, dénivelés, points haut/bas, commune, description, points de passage, carte) et du GPX (tracé sur carte + profil) ; Espace adhérent (adherent.html) : un lien personnel chiffré par adhérent avec sorties et parcours, inscription en un clic, ses sorties et kilos, carte d'adhérent QR, cotisation, RIB, goodies à commander, documents, messages au bureau ; partie Bureau pour les membres du bureau (réunions, tâches, équipe) ; page publique : détail et parcours des prochaines sorties
    - 2.7 (2026-11-21) : Subventions : courrier de demande tout fait (e-mail ou lettre à imprimer / PDF), avec relance, remerciement et envoi du compte rendu
    - 2.6 (2026-11-21) : Liste des sorties : colonne Facebook avec la photo de la publication et un bouton Voir ; photo affichée sur la fiche de la sortie et sur la page publique (miniatures dans le dossier photos/fb du dépôt)
    - 2.5 (2026-11-21) : Lien de la publication Facebook pour chaque sortie : saisie dans la fiche et le formulaire, bouton Ouvrir, icône dans la liste, lien dans le compte rendu, l'annonce, le calendrier imprimable et la page publique
@@ -2685,7 +2685,7 @@ var qrcode = function() {
 /* ---- VERSION : à augmenter à CHAQUE modification, avec une ligne dans CHANGELOG (la plus récente en premier).
    Le même numéro est recopié dans le commentaire en tête du fichier et dans <meta name="app-version">. ---- */
 const CHANGELOG = [
-  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
+  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
   ['2.7', '2026-11-21', ["Subventions : bouton « Courrier » sur chaque dossier, qui rédige tout seul la demande de subvention avec les infos de l'association, le projet, le montant et les chiffres clés de l'année (sorties, déchets ramassés, adhérents, bénévolat)", "4 modèles : demande, relance, remerciement, envoi du compte rendu (CERFA 15059)", "Texte modifiable avant envoi, puis au choix : e-mail au financeur (Gmail de l'asso ou messagerie) ou lettre mise en page à imprimer / enregistrer en PDF", "Liste des pièces à joindre (statuts, PV d'AG, comptes, budget, RIB, CERFA 12156) à cocher"]],
   ['2.6', '2026-11-21', ["Sorties & inscriptions : nouvelle colonne Facebook avec la photo de la publication et un bouton « Voir » pour l'ouvrir", "Fiche de la sortie : la photo de la publication Facebook s'affiche sous le lien (un clic l'ouvre)", "Page publique : les sorties passées sans photo de couverture affichent la photo de leur publication Facebook"]],
   ['2.5', '2026-11-21', ["Lien de la publication Facebook pour chaque sortie : à coller dans la fiche de la sortie ou dans le formulaire Modifier, avec un bouton pour l'ouvrir", "Icône Facebook dans la liste des sorties pour retrouver la publication en un clic", "Le lien Facebook apparaît dans le compte rendu imprimable, l'annonce, le calendrier imprimable et la page publique (« Voir sur Facebook »)"]],
@@ -6298,7 +6298,7 @@ function publicData() {
     total: { sorties: done.length, kg: Math.round(sum(done, sortieKg)), heures: Math.round(sum(done, sortieHeures)), participations: sum(done, sortiePart), communes: Object.keys(byC).length, adherents: db.adherents.filter(a => cotisOf(a, y) || cotisOf(a, y + 1)).length },
     annee: { y, sorties: done.filter(x => yearOf(x.date) === y).length, kg: Math.round(sum(done.filter(x => yearOf(x.date) === y), sortieKg)) },
     communes: Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([c, k]) => ({ c, kg: Math.round(k) })),
-    prochaines: db.sorties.filter(x => x.statut === 'Prévue' && x.date >= today() && x.type !== 'Adhérents' && x.type !== 'Individuelle (déclarée)').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10).map(x => ({ date: x.date, heure: x.heure || '', titre: x.titre, commune: x.commune, rdv: x.rdv || '', duree: x.duree || '', difficulte: x.difficulte || '', places: x.max ? Math.max(0, x.max - (x.inscrits || []).length) : null, inscription: x.formClosed ? '' : (x.formUrl || ''), fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '' })),
+    prochaines: db.sorties.filter(x => x.statut === 'Prévue' && x.date >= today() && x.type !== 'Adhérents' && x.type !== 'Individuelle (déclarée)').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10).map(x => ({ date: x.date, heure: x.heure || '', titre: x.titre, commune: x.commune, rdv: x.rdv || '', duree: x.duree || '', difficulte: x.difficulte || '', places: x.max ? Math.max(0, x.max - (x.inscrits || []).length) : null, inscription: x.formClosed ? '' : (x.formUrl || ''), fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '', type: (x.type || '').split(' (')[0], lieu: x.lieu || '', distance: +x.distance || null, desc: x.description || '', gps: parseGps(x.gps), pc: esPc(x.parcours) })),
     dernieres: done.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6).map(x => ({ date: x.date, titre: x.titre, commune: x.commune, kg: Math.round(sortieKg(x)), part: sortiePart(x) })),
     historique: done.filter(x => !x.horsPublic).sort((a, b) => b.date.localeCompare(a.date)).map(x => ({ date: x.date, titre: x.type === 'Individuelle (déclarée)' ? 'Ramassage individuel' : x.titre, commune: x.commune, kg: Math.round(sortieKg(x)), part: sortiePart(x), distance: +x.distance || 0, resume: x.resumePublic || '', album: /^https:\/\//.test(x.albumPublic || '') ? x.albumPublic : '', fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '', img: x.couvId ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.couvId) + '&sz=w1000' : fbThumb(x, true) })) };
 }
@@ -6333,7 +6333,7 @@ function makePublicFile() {
     'const mx=Math.max(1,...p.communes.map(c=>c.kg));co.innerHTML=p.communes.map(c=>"<div class=bar><span style=width:150px>"+e(c.c)+"</span><i><em style=width:"+(100*c.kg/mx)+"%></em></i><b>"+nf.format(c.kg)+" kg</b></div>").join("")||"<p>—</p>";' +
     'window.HS=p.historique||p.dernieres||[];hiAll=false;hiShow();' +
     'ft.textContent="Mis à jour le "+new Date(p.at).toLocaleString("fr-FR")+" — "+p.nom}' +
-    'show(INIT);fetch("https://api.github.com/gists/"+GIST,{cache:"no-store"}).then(r=>r.json()).then(g=>{const f=g.files["randonett-public.json"];if(f&&f.content)show(JSON.parse(f.content))}).catch(()=>{});<\/script></body></html>';
+    'show(INIT);fetch("https://api.github.com/gists/"+GIST,{cache:"no-store"}).then(r=>r.json()).then(g=>{const f=g.files["randonett-public.json"];if(f&&f.content)show(JSON.parse(f.content))}).catch(()=>{});<\/script><script>(' + pubEnhance.toString() + ')();<\/script></body></html>';
   download('public.html', html, 'text/html'); toast('public.html téléchargé : déposez-le dans le dépôt GitHub « gestion »', 's');
 }
 VIEWS.public = {
@@ -7401,7 +7401,7 @@ async function parcoursMap(elId, P) {
   L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM · OpenTopoMap (CC-BY-SA)' }).addTo(m);
   if (hasG) { const ll = P.gpx.map(p => [p[0], p[1]]); L.polyline(ll, { color: '#c0392b', weight: 4, opacity: .9 }).addTo(m); b.push(...ll); L.circleMarker(ll[0], { radius: 8, color: '#1b5e20', weight: 2, fillColor: '#43a047', fillOpacity: 1 }).addTo(m).bindTooltip('Départ'); }
   pts.forEach((p, i) => { L.circleMarker([p.lat, p.lon], { radius: 6, color: '#7a4b00', weight: 2, fillColor: i ? '#f0a500' : '#43a047', fillOpacity: 1 }).addTo(m).bindPopup('<b>' + esc(p.nom) + '</b>' + (p.alt != null ? '<br>' + p.alt + ' m' : '') + (p.km != null ? ' · km ' + nf1.format(p.km) : '')); b.push([p.lat, p.lon]); });
-  if (b.length === 1) m.setView(b[0], 14); else m.fitBounds(b, { padding: [24, 24] });
+  if (b.length === 1) m.setView(b[0], 13); else m.fitBounds(b, { padding: [24, 24], maxZoom: hasG ? 17 : 13 });
   setTimeout(() => m.invalidateSize(), 250);
 }
 function parcoursHtml(s, w) {
@@ -7412,13 +7412,14 @@ function parcoursHtml(s, w) {
     box('fa-mountain', P.altMax ? P.altMax + ' m' : '', 'point haut') + box('fa-water', P.altMin ? P.altMin + ' m' : '', 'point bas') +
     box('fa-gauge', esc(P.difficulte || ''), 'difficulté') + box('fa-rotate-left', esc(P.retour || ''), 'retour au départ') + '</div>';
   h += '<p class="small muted" style="margin:0 0 6px">' + [P.activite, P.commune && esc(P.commune) + (P.cp ? ' (' + esc(P.cp) + ')' : ''), P.region].filter(Boolean).map(esc).join(' · ') + (P.trace ? ' · trace n° ' + esc(P.trace) : '') + '</p>';
-  if (P.gpx || (P.points && P.points.length)) h += '<div class="pc-map" id="pc-map-' + id + '"></div>';
-  if (!P.gpx) h += '<p class="small muted"><i class="fa-solid fa-circle-info"></i> Pour voir le tracé complet sur la carte et le profil, ajoutez le fichier GPX (sur Visorando : page de la randonnée → <b>Télécharger</b> → <b>GPX</b>).</p>';
+  if (!P.gpx && P.carte) h += '<img class="pc-img" src="' + P.carte + '" alt="Carte du parcours" onclick="parcoursZoom(\'' + id + '\')"><p class="small muted" style="margin:0 0 8px">Carte et tracé de la fiche Visorando (© IGN, usage interne). Cliquez pour agrandir.</p>';
+  if (P.gpx || (P.points && P.points.length)) h += '<div class="pc-map" id="pc-map-' + id + '"' + (P.gpx ? '' : ' style="height:240px"') + '></div>';
+  if (!P.gpx) h += '<div class="alert i" style="margin:6px 0"><i class="fa-solid fa-route"></i><div>La fiche PDF ne contient qu\'une <b>image</b> de la carte, pas les coordonnées du chemin : pour avoir le tracé rouge sur la carte interactive, le profil d\'altitude, et le tracé aussi sur l\'espace adhérent et la page publique, ajoutez le <b>fichier GPX</b> (sur Visorando : page de la randonnée → <b>Télécharger</b> → <b>GPX</b>).' + (w ? ' <button class="btn s p" onclick="parcoursImport(\'' + id + '\')"><i class="fa-solid fa-file-import"></i> Ajouter le GPX</button>' : '') + (u ? ' <a class="btn s" href="' + esc(u) + '" target="_blank" rel="noopener">Ouvrir sur Visorando</a>' : '') + '</div></div>';
   else h += profilSvg(P.gpx);
   if (P.description) h += '<h4 style="margin:12px 0 4px">Description</h4><p class="small" style="white-space:pre-line;margin:0">' + esc(P.description) + '</p>';
   if (P.points && P.points.length) h += '<h4 style="margin:12px 0 4px">Points de passage</h4><div class="pc-pts">' + P.points.map(p => '<div><b>' + esc(p.nom) + '</b> — <a href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</a>' + (p.alt != null ? ' · alt. ' + p.alt + ' m' : '') + (p.km != null ? ' · km ' + nf1.format(p.km) : '') + '</div>').join('') + '</div>';
   if (P.infos) h += '<h4 style="margin:12px 0 4px">Informations pratiques</h4><p class="small" style="white-space:pre-line;margin:0">' + esc(P.infos) + '</p>';
-  if (P.carte) h += '<h4 style="margin:12px 0 4px">Carte de la fiche Visorando</h4><img class="pc-img" src="' + P.carte + '" alt="Carte du parcours" onclick="parcoursZoom(\'' + id + '\')"><p class="small muted" style="margin:0">Carte © IGN / Visorando : réservée à l\'usage interne (elle n\'est pas mise sur l\'espace adhérent ; le tracé GPX, lui, y est affiché sur un fond OpenStreetMap).</p>';
+  if (P.carte && P.gpx) h += '<h4 style="margin:12px 0 4px">Carte de la fiche Visorando</h4><img class="pc-img" src="' + P.carte + '" alt="Carte du parcours" onclick="parcoursZoom(\'' + id + '\')"><p class="small muted" style="margin:0">Carte © IGN / Visorando : réservée à l\'usage interne (elle n\'est pas mise sur l\'espace adhérent ; le tracé GPX, lui, y est affiché sur un fond OpenStreetMap).</p>';
   h += '<div class="row wrap mt" style="gap:6px">' + (u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Voir sur Visorando</a>' : '') +
     (P.gpx ? '<button class="btn" onclick="parcoursGpx(\'' + id + '\')"><i class="fa-solid fa-download"></i> GPX</button>' : '') +
     (w ? '<button class="btn" onclick="parcoursImport(\'' + id + '\')"><i class="fa-solid fa-file-import"></i> ' + (P.gpx ? 'Remplacer / ajouter PDF ou GPX' : 'Ajouter le GPX ou une autre fiche') + '</button><button class="btn g" onclick="parcoursDel(\'' + id + '\')"><i class="fa-solid fa-trash"></i></button>' : '') + '</div>';
@@ -7531,6 +7532,7 @@ function espaceCommon() {
     passees: done.slice().sort((a, c) => c.date.localeCompare(a.date)).slice(0, 40).map(x => ({ date: x.date, titre: x.titre, commune: x.commune, kg: Math.round(sortieKg(x) * 10) / 10, part: sortiePart(x), img: fbThumb(x, true) || '', fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '' })),
     goodies: (db.goodies || []).filter(a => a.actif !== false && gdHas(a.prix)).map(a => ({ id: a.id, nom: a.nom, cat: a.categorie || '', prix: gdN(a.prix), dos: !!a.dosOk, sup: gdN(a.supDos), tailles: gdTailles(a), couleurs: String(a.couleurs || '').split(/[,;\/]+/).map(c => c.trim()).filter(Boolean) })),
     docs: esDocs(),
+    bureau: esBureauActifs().map(m => ({ nom: memberName(m), fonction: m.fonction || '', role: m.fonction2 || '' })),
     demandes: E.formUrl && E.entries ? { url: E.formUrl, e: E.entries } : null
   };
 }
@@ -7546,6 +7548,7 @@ function espacePerso(a) {
     st: { n: st.n, kg: r1(st.kg), h: r1(st.h) }, sy: { y: cy, n: sy.n, kg: r1(sy.kg), h: r1(sy.h) }, badges: badgesOf(a.id).b,
     faites: mine.map(s => ({ date: s.date, titre: s.titre, commune: s.commune, kg: r1(sortieKg(s) / Math.max(1, sortiePart(s))), kgTot: Math.round(sortieKg(s)), part: sortiePart(s), h: +s.duree || 0 })),
     ins: db.sorties.filter(s => s.statut === 'Prévue' && s.date >= t && (s.inscrits || []).some(i => i.adherentId === a.id)).map(s => s.id),
+    bureau: esBureauPerso(a),
     cmd: (db.commandes || []).filter(c => c.adherentId === a.id).sort((p, q) => (q.date || '').localeCompare(p.date || '')).map(c => ({ date: c.date, art: gdArt(c.articleId).nom || '?', taille: c.taille || '', couleur: c.couleur || '', q: +c.quantite || 1, dos: c.perso === GD_PERSO[1] ? c.texteDos || '' : '', prix: gdN(c.prix), paye: !!c.paye, statut: c.statut || GD_STATUTS[0] }))
   };
 }
@@ -7596,9 +7599,9 @@ async function esKeyCut(id) {
 }
 async function esKeysAll() {
   if (!guardW('adherents')) return;
-  const y = cotisYearDefault(), list = db.adherents.filter(a => !a.espaceKey && a.rgpd !== false && (cotisOf(a, y) || cotisOf(a, curYear()) || cotisOf(a, curYear() - 1)));
+  const y = cotisYearDefault(), list = db.adherents.filter(a => !a.espaceKey && a.rgpd !== false && (cotisOf(a, y) || cotisOf(a, curYear()) || cotisOf(a, curYear() - 1) || esBureauActifs().some(m => m.adherentId === a.id)));
   if (!list.length) return toast('Tous les adhérents à jour ont déjà leur lien');
-  if (!(await uiConfirm('Créer le lien personnel de ' + list.length + ' adhérent(s) (à jour de cotisation, ' + (curYear() - 1) + ' ou après) ?', { ok: 'Créer les liens' }))) return;
+  if (!(await uiConfirm('Créer le lien personnel de ' + list.length + ' adhérent(s) (membres du bureau et adhérents à jour de cotisation, ' + (curYear() - 1) + ' ou après) ?', { ok: 'Créer les liens' }))) return;
   list.forEach(a => esKeyMake(a.id, true)); log('Espace adhérent', list.length + ' lien(s) personnel(s) créé(s)'); save(); refresh(); espacePush(false);
 }
 const esMailText = a => 'Bonjour ' + (a.prenom || '') + ',\n\nVoici votre espace adhérent personnel ' + S().name + ' :\n' + esLink(a) + '\n\nVous y trouverez :\n• les prochaines sorties avec le parcours (carte, distance, dénivelé) et l\'inscription en un clic ;\n• vos sorties, vos kilos de déchets ramassés et vos badges ;\n• votre carte d\'adhérent et l\'état de votre cotisation ;\n• le RIB, les tarifs, les goodies à commander et les documents utiles.\n\nCe lien est personnel : merci de ne pas le partager. Astuce : ouvrez-le sur votre téléphone puis « Ajouter à l\'écran d\'accueil ».\n\nÀ bientôt sur les sentiers !\n' + S().name;
@@ -7694,6 +7697,21 @@ async function esFetch(quiet) {
         const c = { id: uid(), createdAt: new Date().toISOString(), date: today(), statut: GD_STATUTS[0], adherentId: a.id, contact: [a.tel, a.email].filter(Boolean).join(' · '), articleId: art.id, taille: String(o.taille || ''), couleur: String(o.couleur || ''), quantite: Math.max(1, Math.min(20, +o.quantite || 1)), perso: o.dos && art.dosOk ? GD_PERSO[1] : GD_PERSO[0], texteDos: o.dos && art.dosOk ? String(o.texteDos || '').slice(0, 60) : '', paye: false, mode: '', notes: 'Commandé depuis l\'espace adhérent' + (o.t ? ' — ' + o.t : '') };
         c.prix = gdCalc(c); (db.commandes = db.commandes || []).push(c);
         log('Goodies', 'Commande de ' + adhName(a) + ' : ' + c.quantite + ' × ' + art.nom + ' (espace adhérent)', 'commandes:' + c.id); jr(a, action, c.quantite + ' × ' + art.nom + (c.taille ? ' ' + c.taille : '') + ' — ' + eur(c.prix));
+      } else if (action === 'reunion' || action === 'tache') {
+        const mb = db.members.find(x => x.adherentId === a.id);
+        if (!mb) { jr(a, action, 'Refusé : ' + adhName(a) + ' n\'est pas (ou plus) membre du bureau', false); continue; }
+        if (action === 'reunion') {
+          const re = byId('reunions', sortie); if (!re) { jr(a, action, 'Réunion introuvable', false); continue; }
+          re.reponses = re.reponses || {}; re.excuses = re.excuses || [];
+          const exc = o.rep === 'excuse'; re.reponses[mb.id] = { rep: exc ? 'Excusé(e)' : 'Présent(e)', at: new Date().toISOString(), t: o.t || '' };
+          re.excuses = re.excuses.filter(x => x !== mb.id); if (exc) re.excuses.push(mb.id);
+          log('Réunion', memberName(mb) + ' : ' + (exc ? 'excusé(e)' : 'sera présent(e)') + ' — ' + re.type + ' du ' + fd(re.date) + ' (espace adhérent)'); jr(a, 'réunion', re.type + ' du ' + fd(re.date) + ' : ' + (exc ? 'excusé(e)' : 'présent(e)') + (o.t ? ' — « ' + o.t + ' »' : ''));
+        } else {
+          const td = byId('todos', sortie); if (!td) { jr(a, action, 'Tâche introuvable', false); continue; }
+          const stt = ['À faire', 'En cours', 'Fait'].includes(o.statut) ? o.statut : 'Fait'; td.statut = stt; if (stt === 'Fait') td.faitLe = today();
+          if (o.t) td.detail = ((td.detail || '') + '\n' + fd(today()) + ' ' + memberName(mb) + ' : ' + o.t).trim();
+          log('À faire', td.titre + ' → ' + stt + ' (' + memberName(mb) + ', espace adhérent)'); jr(a, 'tâche', td.titre + ' → ' + stt);
+        }
       } else {
         E.messages.unshift({ id: uid(), at: resp.createTime || new Date().toISOString(), adherentId: a.id, nom: adhName(a), sujet: o.sujet || 'Message', txt: o.t || '' });
         jr(a, 'message', (o.sujet || 'Message') + ' : ' + String(o.t || '').slice(0, 80));
@@ -7743,11 +7761,12 @@ VIEWS.espace = {
       (E.on && E.gistId ? '<p class="small muted">Gist secret : ' + esc(E.gistId) + (E.taille ? ' · ' + Math.round(E.taille / 1024) + ' Ko' : '') + (w ? ' · <a href="#" onclick="esKcRotate();return false">changer la clé commune</a>' : '') + '</p>' : '') + '</div>';
     h += '<div class="card"><h3><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3>' + ((E.messages || []).length ? (E.messages || []).slice(0, 20).map(m => '<div class="list-li"' + (m.done ? ' style="opacity:.55"' : '') + '><input type="checkbox" title="Traité"' + (m.done ? ' checked' : '') + ' onchange="esMsgDone(\'' + m.id + '\')"><div style="flex:1"><b>' + esc(m.nom) + '</b> — ' + esc(m.sujet) + ' <span class="small muted">' + fdt(m.at) + '</span><div class="small" style="white-space:pre-line">' + esc(m.txt) + '</div></div></div>').join('') : '<p class="small muted">Aucun message pour l\'instant.</p>') +
       ((E.journal || []).length ? '<h4 class="mt" style="margin-bottom:4px">Dernières demandes traitées</h4>' + E.journal.slice(0, 12).map(j => '<div class="small" style="padding:3px 0;border-bottom:1px dashed var(--line)">' + (j.ok ? '<i class="fa-solid fa-check pos"></i> ' : '<i class="fa-solid fa-triangle-exclamation neg"></i> ') + '<b>' + esc(j.nom) + '</b> · ' + esc(j.action) + ' · ' + esc(j.txt) + ' <span class="muted">' + fdt(j.at) + '</span></div>').join('') : '') + '</div></div>';
-    const L = db.adherents.slice().filter(a => esFilt === 'tous' || (esFilt === 'avec' ? a.espaceKey : esFilt === 'sans' ? !a.espaceKey : (cotisOf(a, y) || cotisOf(a, curYear())))).sort(ENT.adherents.sort);
-    h += '<div class="card mt"><div class="bar"><h3 style="margin:0"><i class="fa-solid fa-link"></i>Liens personnels</h3><span class="grow"></span><select onchange="esFilt=this.value;refresh()">' + [['tous', 'Tous les adhérents'], ['ajour', 'À jour de cotisation'], ['avec', 'Avec un lien'], ['sans', 'Sans lien']].map(o => '<option value="' + o[0] + '"' + (esFilt === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
+    h += esBureauCard(w);
+    const L = db.adherents.slice().filter(a => esFilt === 'tous' || (esFilt === 'avec' ? a.espaceKey : esFilt === 'sans' ? !a.espaceKey : esFilt === 'bureau' ? esBureauActifs().some(m => m.adherentId === a.id) : (cotisOf(a, y) || cotisOf(a, curYear())))).sort(ENT.adherents.sort);
+    h += '<div class="card mt"><div class="bar"><h3 style="margin:0"><i class="fa-solid fa-link"></i>Liens personnels</h3><span class="grow"></span><select onchange="esFilt=this.value;refresh()">' + [['tous', 'Tous les adhérents'], ['bureau', 'Membres du bureau'], ['ajour', 'À jour de cotisation'], ['avec', 'Avec un lien'], ['sans', 'Sans lien']].map(o => '<option value="' + o[0] + '"' + (esFilt === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
       (w ? '<button class="btn" onclick="esKeysAll()"><i class="fa-solid fa-wand-magic-sparkles"></i> Créer les liens manquants</button><button class="btn" onclick="esMailAll()"><i class="fa-solid fa-paper-plane"></i> Envoyer les liens par e-mail</button>' : '') + '<button class="btn" onclick="esCsv()"><i class="fa-solid fa-file-csv"></i> Liste des liens</button></div>' +
       (!E.on ? '<div class="alert w"><i class="fa-solid fa-circle-exclamation"></i><div>L\'espace n\'est pas encore activé : les liens créés fonctionneront dès l\'activation.</div></div>' : '') +
-      '<div class="tw"><table class="t"><thead><tr><th>Adhérent</th><th>Cotisation ' + y + '</th><th>E-mail</th><th>Lien</th><th></th></tr></thead><tbody>' + L.map(a => '<tr><td><b>' + esc(adhName(a)) + '</b>' + (a.numero ? ' <span class="small muted">n° ' + esc(a.numero) + '</span>' : '') + '</td><td>' + cotisTag(a, y) + '</td><td class="small">' + esc(a.email || '—') + '</td><td>' +
+      '<div class="tw"><table class="t"><thead><tr><th>Adhérent</th><th>Cotisation ' + y + '</th><th>E-mail</th><th>Lien</th><th></th></tr></thead><tbody>' + L.map(a => '<tr><td><b>' + esc(adhName(a)) + '</b>' + (a.numero ? ' <span class="small muted">n° ' + esc(a.numero) + '</span>' : '') + (esBureauActifs().some(m => m.adherentId === a.id) ? ' ' + tag('bureau', 'b') : '') + '</td><td>' + cotisTag(a, y) + '</td><td class="small">' + esc(a.email || '—') + '</td><td>' +
         (a.espaceKey ? tag('<i class="fa-solid fa-link"></i> créé ' + fd((a.espaceAt || '').slice(0, 10)), '') + (a.espaceSent ? ' ' + tag('envoyé', 'b') : '') : '<span class="small muted">—</span>') + '</td><td style="white-space:nowrap">' +
         (a.espaceKey ? (E.gistId ? '<button class="ib" title="Copier le lien" onclick="copyText(\'' + jsq(esLink(a)) + '\',\'Lien\')"><i class="fa-solid fa-copy"></i></button><button class="ib" title="QR code à imprimer" onclick="esQr(\'' + a.id + '\')"><i class="fa-solid fa-qrcode"></i></button><button class="ib" title="Envoyer par e-mail" onclick="esMail(\'' + a.id + '\')"><i class="fa-solid fa-envelope"></i></button><button class="ib" title="Ouvrir son espace (aperçu)" onclick="esOpen(\'' + a.id + '\')"><i class="fa-solid fa-eye"></i></button>' : '') +
           (w ? '<button class="ib" title="Nouveau lien (l\'ancien ne marchera plus)" onclick="esKeyNew(\'' + a.id + '\')"><i class="fa-solid fa-rotate"></i></button><button class="ib" title="Couper l\'accès" onclick="esKeyCut(\'' + a.id + '\')"><i class="fa-solid fa-link-slash"></i></button>' : '') :
@@ -7757,6 +7776,130 @@ VIEWS.espace = {
 };
 // Bouton « espace » dans la liste des adhérents
 { const _ra = ENT.adherents.rowActions; if (_ra) ENT.adherents.rowActions = a => _ra(a) + '<button class="ib" title="Espace adhérent (lien personnel)" onclick="go(\'espace\')"><i class="fa-solid fa-house-user"></i></button>'; }
+
+
+/* ---- v2.8 : partie « Bureau » de l'espace pour les membres du bureau ---- */
+const esBureauActifs = () => db.members.filter(m => !m.fin || m.fin >= today()).sort((p, q) => fonctionRank(p.fonction) - fonctionRank(q.fonction));
+function esBureauPerso(a) {
+  const m = db.members.find(x => x.adherentId === a.id && (!x.fin || x.fin >= today())); if (!m) return null;
+  const t = today(), u = db.users.find(x => x.memberId === m.id || (x.adherentId && x.adherentId === a.id));
+  const odj = r => (r.odj || []).map(o => o.titre);
+  const reps = r => Object.entries(r.reponses || {}).map(([id, v]) => { const mm = byId('members', id); return mm ? { nom: memberName(mm), rep: v.rep } : null; }).filter(Boolean);
+  const mine = r => isAG(r) || !(r.convoques && r.convoques.length) || r.convoques.includes(m.id);
+  return {
+    fonction: m.fonction || '', role: m.fonction2 || '', debut: m.debut || '', fin: m.fin || '', signataire: !!m.signature, appli: u ? esBase().replace(/adherent\.html$/, '') : '',
+    reunions: db.reunions.filter(r => r.date >= t && r.statut !== 'Annulée' && mine(r)).sort((p, q) => (p.date + (p.heure || '')).localeCompare(q.date + (q.heure || ''))).slice(0, 8).map(r => ({ id: r.id, date: r.date, heure: r.heure || '', type: r.type, lieu: r.lieu || '', odj: odj(r), rep: (r.reponses || {})[m.id] ? r.reponses[m.id].rep : '', reps: reps(r) })),
+    passees: db.reunions.filter(r => r.date < t && r.statut !== 'Annulée' && mine(r)).sort((p, q) => q.date.localeCompare(p.date)).slice(0, 6).map(r => ({ date: r.date, type: r.type, pv: /^https:\/\//.test(r.pvUrl || '') ? r.pvUrl : '' })),
+    taches: db.todos.filter(x => x.qui === m.id && x.statut !== 'Fait').sort((p, q) => (p.echeance || '9999').localeCompare(q.echeance || '9999')).slice(0, 30).map(x => ({ id: x.id, titre: x.titre, echeance: x.echeance || '', priorite: x.priorite || '', statut: x.statut || 'À faire', cat: x.categorie || '', detail: x.detail || '' })),
+    equipe: esBureauActifs().map(x => ({ nom: memberName(x), fonction: x.fonction || '', role: x.fonction2 || '', tel: x.tel || '', email: x.email || '', moi: x.id === m.id })),
+    aValider: { sorties: db.sorties.filter(s => s.statut === 'Prévue' && s.date < t).length, commandes: (db.commandes || []).filter(c => c.statut === GD_STATUTS[0]).length, messages: (ES().messages || []).filter(x => !x.done).length }
+  };
+}
+async function esBureauFiche(mid) {
+  const m = byId('members', mid); if (!m || !guardW('adherents')) return;
+  let a = m.adherentId ? byId('adherents', m.adherentId) : null;
+  if (!a) {
+    a = db.adherents.find(x => norm(x.nom) === norm(m.nom) && norm(x.prenom) === norm(m.prenom));
+    if (a && !(await uiConfirm('Relier ' + memberName(m) + ' à la fiche adhérent existante « ' + adhName(a) + ' » ?', { ok: 'Relier' }))) a = null;
+    if (!a) { a = { id: uid(), createdAt: new Date().toISOString(), nom: m.nom || '', prenom: m.prenom || '', email: m.email || '', tel: m.tel || '', premiere: today(), rgpd: true, newsletter: true, benevole: true, type: (S().tarifs[0] || {}).nom || '', notes: 'Fiche créée pour l\'espace du membre du bureau' }; try { const nums = db.adherents.map(x => +x.numero || 0); a.numero = String(Math.max(0, ...nums) + 1); } catch (e) { } db.adherents.push(a); }
+    m.adherentId = a.id;
+  }
+  if (!a.espaceKey) esKeyMake(a.id, true);
+  log('Espace adhérent', 'Espace créé pour ' + memberName(m) + ' (' + (m.fonction || 'bureau') + ')', 'members:' + mid); save(); refresh(); espacePush(false);
+  toast('Espace de ' + memberName(m) + ' créé : envoyez-lui son lien', 's');
+}
+function esBureauCard(w) {
+  const ms = esBureauActifs(); if (!ms.length) return '';
+  return '<div class="card mt"><h3><i class="fa-solid fa-user-tie"></i>Membres du bureau</h3><p class="small muted">Leur espace contient en plus une partie <b>Bureau</b> : leur fonction et leur mandat, les prochaines réunions avec l\'ordre du jour (réponse « présent » ou « excusé » en un clic), leurs tâches de la liste « À faire » (bouton « C\'est fait »), les coordonnées des autres membres du bureau et le lien de l\'appli de gestion s\'ils ont un compte.</p>' +
+    '<div class="tw"><table class="t"><thead><tr><th>Membre</th><th>Fonction</th><th>Fiche adhérent</th><th>Espace</th><th></th></tr></thead><tbody>' + ms.map(m => {
+      const a = m.adherentId ? byId('adherents', m.adherentId) : null, l = a && esLink(a);
+      return '<tr><td><b>' + esc(memberName(m)) + '</b></td><td class="small">' + esc(m.fonction || '') + (m.fonction2 ? ' · ' + esc(m.fonction2) : '') + '</td><td class="small">' + (a ? esc(adhName(a)) : '<span class="neg">pas reliée</span>') + '</td><td>' + (a && a.espaceKey ? tag('<i class="fa-solid fa-link"></i> créé') + (a.espaceSent ? ' ' + tag('envoyé', 'b') : '') : '<span class="small muted">—</span>') + '</td><td style="white-space:nowrap">' +
+        (a && a.espaceKey ? (l ? '<button class="ib" title="Copier le lien" onclick="copyText(\'' + jsq(l) + '\',\'Lien\')"><i class="fa-solid fa-copy"></i></button><button class="ib" title="QR code" onclick="esQr(\'' + a.id + '\')"><i class="fa-solid fa-qrcode"></i></button><button class="ib" title="Envoyer par e-mail" onclick="esMail(\'' + a.id + '\')"><i class="fa-solid fa-envelope"></i></button><button class="ib" title="Aperçu" onclick="esOpen(\'' + a.id + '\')"><i class="fa-solid fa-eye"></i></button>' : '') : w ? '<button class="btn s" onclick="esBureauFiche(\'' + m.id + '\')"><i class="fa-solid fa-plus"></i> ' + (a ? 'Créer son espace' : 'Créer sa fiche et son espace') + '</button>' : '') + '</td></tr>';
+    }).join('') + '</tbody></table></div></div>';
+}
+/* ---- v2.8 : page publique, détail et parcours des prochaines sorties (recopié dans public.html) ---- */
+function pubEnhance() {
+  /* v2.8 — page publique : détail et parcours de chaque prochaine sortie */
+  var css = document.createElement('style');
+  css.textContent = '.pdx{margin:0 0 10px;padding:12px;background:#f7f5ec;border-radius:12px;font-size:14px}.pdx[hidden]{display:none}.pdb{margin-top:6px;border:1px solid #cfc9b0;background:#fff;color:#3b4d1d;border-radius:9px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}' +
+    '.pst{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;margin:4px 0 10px}.pst div{background:#fff;border-radius:10px;padding:7px 9px;border:1px solid #e3dfcf}.pst b{display:block;font-size:16px;color:#2f3b1a}.pst span{font-size:12px;color:#777}' +
+    '.pmap{height:320px;border-radius:12px;overflow:hidden;border:1px solid #e3dfcf;margin:8px 0;background:#e8e6da}.pdx h4{margin:12px 0 4px;color:#3b4d1d}.pdx p{margin:0;white-space:pre-line}.ppt div{padding:3px 0;border-bottom:1px dashed #ddd}.plk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.plk a,.plk button{border:1px solid #cfc9b0;background:#fff;color:#3b4d1d;border-radius:9px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}';
+  document.head.appendChild(css);
+  var es = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+  var dur = function (m) { return m ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : ''; };
+  var LP = null;
+  function leaflet() {
+    if (LP) return LP;
+    LP = new Promise(function (res, rej) { if (window.L) return res(); var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(c); var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    return LP;
+  }
+  function profil(G) {
+    var pts = (G || []).filter(function (p) { return p[2] != null; }); if (pts.length < 3) return '';
+    var W = 640, H = 200, L = 64, R = 14, T = 12, B = 30, km = pts[pts.length - 1][3] || 1;
+    var lo = Math.min.apply(null, pts.map(function (p) { return p[2]; })), hi = Math.max.apply(null, pts.map(function (p) { return p[2]; })), pad = Math.max(10, (hi - lo) * .12);
+    lo = Math.floor((lo - pad) / 10) * 10; hi = Math.ceil((hi + pad) / 10) * 10;
+    var X = function (k) { return (L + (W - L - R) * k / km).toFixed(1); }, Y = function (v) { return (T + (H - T - B) * (1 - (v - lo) / (hi - lo))).toFixed(1); };
+    var line = pts.map(function (p) { return X(p[3]) + ',' + Y(p[2]); }).join(' ');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid #e3dfcf">' +
+      [lo, Math.round((lo + hi) / 20) * 10, hi].map(function (v) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#ddd" stroke-dasharray="3 3"/><text x="' + (L - 5) + '" y="' + (+Y(v) + 5) + '" font-size="15" text-anchor="end" fill="#777">' + v + ' m</text>'; }).join('') +
+      [0, km / 2, km].map(function (v, i) { return '<text x="' + X(v) + '" y="' + (H - 7) + '" font-size="15" text-anchor="' + ['start', 'middle', 'end'][i] + '" fill="#777">' + nf.format(v) + ' km</text>'; }).join('') +
+      '<polygon points="' + line + ' ' + X(km) + ',' + (H - B) + ' ' + L + ',' + (H - B) + '" fill="#56702c" fill-opacity=".18"/><polyline points="' + line + '" fill="none" stroke="#56702c" stroke-width="2.5"/></svg>';
+  }
+  function drawMap(el, s) {
+    var P = s.pc || {}, hasG = P.gpx && P.gpx.length > 1, pts = (P.points || []).filter(function (p) { return isFinite(p.lat) && isFinite(p.lon); });
+    if (!hasG && !pts.length && !s.gps) { el.remove(); return; }
+    leaflet().then(function () {
+      var m = L.map(el, { scrollWheelZoom: false }), b = [];
+      L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenStreetMap, SRTM · OpenTopoMap' }).addTo(m);
+      if (hasG) { var ll = P.gpx.map(function (p) { return [p[0], p[1]]; }); L.polyline(ll, { color: '#c0392b', weight: 4 }).addTo(m); b = b.concat(ll); L.circleMarker(ll[0], { radius: 8, color: '#1b5e20', weight: 2, fillColor: '#43a047', fillOpacity: 1 }).addTo(m).bindTooltip('Départ'); }
+      pts.forEach(function (p, i) { L.circleMarker([p.lat, p.lon], { radius: 6, color: '#7a4b00', weight: 2, fillColor: i ? '#f0a500' : '#43a047', fillOpacity: 1 }).addTo(m).bindPopup('<b>' + es(p.nom) + '</b>' + (p.alt != null ? '<br>' + p.alt + ' m' : '')); b.push([p.lat, p.lon]); });
+      if (s.gps) { L.circleMarker(s.gps, { radius: 7, color: '#1f4f7a', weight: 2, fillColor: '#3d85c6', fillOpacity: 1 }).addTo(m).bindPopup('Rendez-vous'); b.push(s.gps); }
+      if (hasG) m.fitBounds(b, { padding: [24, 24] }); else { m.fitBounds(b, { padding: [24, 24], maxZoom: 13 }); }
+      setTimeout(function () { m.invalidateSize(); }, 200);
+    }).catch(function () { el.innerHTML = '<p style="padding:10px;color:#777">Carte indisponible.</p>'; });
+  }
+  function gpxDl(s) {
+    var P = s.pc, x = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Rando\'Nett Hautes Vosges" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>' + es(s.titre) + '</name><trkseg>' + P.gpx.map(function (p) { return '<trkpt lat="' + p[0] + '" lon="' + p[1] + '">' + (p[2] != null ? '<ele>' + p[2] + '</ele>' : '') + '</trkpt>'; }).join('') + '</trkseg></trk></gpx>';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([x], { type: 'application/gpx+xml' })); a.download = s.date + '-rando-nett.gpx'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function panel(s) {
+    var P = s.pc || {}, box = function (v, l) { return v || v === 0 ? '<div><b>' + v + '</b><span>' + l + '</span></div>' : ''; };
+    var h = '';
+    var st = box(P.distance || s.distance ? nf.format(P.distance || s.distance) + ' km' : '', 'distance') + box(dur(P.dureeMin), 'de marche') + box(P.dplus ? P.dplus + ' m' : '', 'dénivelé +') + box(P.dmoins ? P.dmoins + ' m' : '', 'dénivelé −') + box(P.altMax ? P.altMax + ' m' : '', 'point haut') + box(P.altMin ? P.altMin + ' m' : '', 'point bas') + box(es(P.difficulte || s.difficulte || ''), 'difficulté') + box(es(P.retour || ''), 'boucle');
+    if (st) h += '<div class="pst">' + st + '</div>';
+    if (s.type || s.lieu || s.rdv || s.duree) h += '<p>' + [s.type && '👥 ' + es(s.type), s.lieu && '🌲 ' + es(s.lieu), s.rdv && '📍 Rendez-vous : ' + es(s.rdv), s.duree && '⏱️ Environ ' + nf.format(s.duree) + ' h'].filter(Boolean).join('<br>') + '</p>';
+    h += '<div class="pmap"></div>' + profil(P.gpx);
+    if (s.desc) h += '<h4>Infos pratiques</h4><p>' + es(s.desc) + '</p>';
+    if (P.desc) h += '<h4>Le parcours</h4><p>' + es(P.desc) + '</p>';
+    if (P.points && P.points.length) h += '<h4>Points de passage</h4><div class="ppt">' + P.points.map(function (p) { return '<div><b>' + es(p.nom) + '</b> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</a>' + (p.alt != null ? ' · ' + p.alt + ' m' : '') + '</div>'; }).join('') + '</div>';
+    if (P.infos) h += '<h4>À savoir</h4><p>' + es(P.infos) + '</p>';
+    var dest = s.gps ? s.gps.join(',') : [s.rdv, s.commune].filter(Boolean).join(', ');
+    h += '<div class="plk">' + (dest ? '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + '">🚗 Itinéraire</a>' : '') + (P.url ? '<a target="_blank" rel="noopener" href="' + es(P.url) + '">🗺️ Voir sur Visorando</a>' : '') + (P.gpx ? '<button type="button" class="pgx">⬇️ Fichier GPX</button>' : '') + '</div>';
+    h += '<p style="margin-top:10px;font-size:12px;color:#777">Pinces, sacs et gants fournis. Prévoyez de bonnes chaussures, de l\'eau et une tenue adaptée à la météo.</p>';
+    return h;
+  }
+  function enhance(p) {
+    var pr = document.getElementById('pr'); if (!pr || !p || !p.prochaines) return;
+    var cards = pr.querySelectorAll(':scope > .s');
+    p.prochaines.forEach(function (s, i) {
+      var c = cards[i]; if (!c || c.getAttribute('data-px')) return; c.setAttribute('data-px', '1');
+      var has = s.pc || s.desc || s.lieu || s.rdv || s.gps; if (!has) return;
+      var info = c.children[1] || c, line = s.pc ? [s.pc.distance && nf.format(s.pc.distance) + ' km', s.pc.dplus && s.pc.dplus + ' m D+', dur(s.pc.dureeMin), s.pc.difficulte].filter(Boolean).join(' · ') : '';
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pdb'; btn.textContent = (s.pc ? '🥾 ' + (line ? line + ' — ' : '') + 'voir le parcours' : 'ℹ️ Voir le détail');
+      var br = document.createElement('br'); info.appendChild(br); info.appendChild(btn);
+      var pn = document.createElement('div'); pn.className = 'pdx'; pn.hidden = true; c.insertAdjacentElement('afterend', pn);
+      btn.onclick = function () {
+        if (!pn.innerHTML) { pn.innerHTML = panel(s); var g = pn.querySelector('.pgx'); if (g) g.onclick = function () { gpxDl(s); }; }
+        pn.hidden = !pn.hidden; btn.textContent = pn.hidden ? (s.pc ? '🥾 ' + (line ? line + ' — ' : '') + 'voir le parcours' : 'ℹ️ Voir le détail') : '▲ Masquer le détail';
+        var mp = pn.querySelector('.pmap'); if (!pn.hidden && mp && !mp.getAttribute('data-ok')) { mp.setAttribute('data-ok', '1'); drawMap(mp, s); }
+      };
+    });
+  }
+  var orig = window.show;
+  if (typeof orig === 'function') window.show = function (p) { orig(p); enhance(p); };
+  try { enhance(INIT); } catch (e) { }
+}
 
 try { const vb = document.getElementById('ver-btn'); if (vb) vb.textContent = 'v' + APP_VERSION; } catch (e) { }
 boot();</script></body></html>

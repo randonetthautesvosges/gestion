@@ -33,7 +33,7 @@ main{max-width:760px;margin:0 auto;padding:12px}
 .so{display:flex;gap:12px}.dt{flex:none;width:54px;text-align:center;background:var(--d);color:#fff;border-radius:12px;padding:6px 0;line-height:1.1;align-self:flex-start}.dt b{display:block;font-size:22px}.dt small{font-size:12px;text-transform:uppercase}
 .list>div{padding:8px 0;border-bottom:1px solid var(--l)}.list>div:last-child{border:0}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:11px;color:var(--m);cursor:pointer}nav button i{display:block;font-style:normal;font-size:21px;line-height:1.2}nav button.on{color:var(--d);font-weight:700}
+nav button{flex:1;min-width:0;border:0;background:none;padding:8px 1px 7px;font-size:10.5px;color:var(--m);cursor:pointer}nav button i{display:block;font-style:normal;font-size:21px;line-height:1.2}nav button.on{color:var(--d);font-weight:700}
 .sheet{position:fixed;inset:0;background:rgba(20,25,10,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet>div{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
 .sheet .top{display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--bg);padding:6px 0 8px;z-index:2}.sheet .top h2{flex:1;margin:0;font-size:18px;color:var(--d)}
 .x{border:0;background:var(--p2);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
@@ -52,7 +52,7 @@ label.f{display:block;font-size:13px;color:var(--m);margin:8px 0 3px}input,selec
 <header><img src="icon-192.png" alt=""><div><h1 id="hn">Rando'Nett Hautes Vosges</h1><p id="hs">Mon espace adhérent</p></div></header>
 <main id="v"><div class="wait">Ouverture de votre espace…</div></main>
 <nav id="nav" style="display:none">
-<button data-t="accueil" class="on"><i>🏠</i>Accueil</button><button data-t="sorties"><i>🥾</i>Sorties</button><button data-t="moi"><i>🏅</i>Mes sorties</button><button data-t="boutique"><i>👕</i>Goodies</button><button data-t="infos"><i>🪪</i>Adhésion</button>
+<button data-t="accueil" class="on"><i>🏠</i>Accueil</button><button data-t="sorties"><i>🥾</i>Sorties</button><button data-t="moi"><i>🏅</i>Mes sorties</button><button data-t="boutique"><i>👕</i>Goodies</button><button data-t="bureau" id="nb-bureau" style="display:none"><i>🗂️</i>Bureau</button><button data-t="infos"><i>🪪</i>Adhésion</button>
 </nav>
 <script id="qrcode-inline">//---------------------------------------------------------------------
 //
@@ -2405,8 +2405,9 @@ async function load(again) {
     C = await dec(ck, D.c); at = D.at;
   } catch (x) { console.error(x); return fatal('Ce lien n\'ouvre pas les données.', 'Demandez un nouveau lien au bureau de l\'association.'); }
   // demandes en attente déjà prises en compte
-  setPend(pend().filter(p => p.a === 'inscription' ? !M.ins.includes(p.s) : p.a === 'desinscription' ? M.ins.includes(p.s) : p.a === 'commande' ? M.cmd.length <= (p.n || 0) && Date.now() - p.t < 86400000 : false));
+  setPend(pend().filter(p => p.a === 'inscription' ? !M.ins.includes(p.s) : p.a === 'desinscription' ? M.ins.includes(p.s) : p.a === 'commande' ? M.cmd.length <= (p.n || 0) && Date.now() - p.t < 86400000 : p.a === 'reunion' ? !!(M.bureau && M.bureau.reunions.some(r => r.id === p.s && (r.rep || '') !== (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)'))) : p.a === 'tache' ? !!(M.bureau && M.bureau.taches.some(x => x.id === p.s && x.statut !== (p.d && p.d.statut))) : false));
   document.title = 'Mon espace — ' + C.nom; $('#hn').textContent = C.nom; $('#hs').textContent = 'Bonjour ' + (M.prenom || '') + ' 👋';
+  $('#nb-bureau').style.display = M.bureau ? '' : 'none'; if (!M.bureau && tab === 'bureau') tab = 'accueil';
   $('#nav').style.display = ''; if (!live) toast('Hors connexion : dernières données enregistrées');
   render();
 }
@@ -2485,7 +2486,7 @@ async function drawMap(s) {
   if (hasG) { const ll = P.gpx.map(p => [p[0], p[1]]); L.polyline(ll, { color: '#c0392b', weight: 4 }).addTo(map); b.push(...ll); L.circleMarker(ll[0], { radius: 8, color: '#1b5e20', weight: 2, fillColor: '#43a047', fillOpacity: 1 }).addTo(map).bindTooltip('Départ'); }
   pts.forEach((p, i) => { L.circleMarker([p.lat, p.lon], { radius: 6, color: '#7a4b00', weight: 2, fillColor: i ? '#f0a500' : '#43a047', fillOpacity: 1 }).addTo(map).bindPopup('<b>' + e(p.nom) + '</b>' + (p.alt != null ? '<br>' + p.alt + ' m' : '')); b.push([p.lat, p.lon]); });
   if (s.gps) { L.circleMarker(s.gps, { radius: 7, color: '#1f4f7a', weight: 2, fillColor: '#3d85c6', fillOpacity: 1 }).addTo(map).bindPopup('Rendez-vous'); b.push(s.gps); }
-  if (b.length === 1) map.setView(b[0], 14); else map.fitBounds(b, { padding: [24, 24] });
+  if (b.length === 1) map.setView(b[0], 13); else map.fitBounds(b, { padding: [24, 24], maxZoom: hasG ? 17 : 13 });
   setTimeout(() => map.invalidateSize(), 250);
 }
 RN.detail = id => {
@@ -2520,6 +2521,8 @@ RN.close = closeSheet;
 function vAccueil() {
   const mine = C.sorties.filter(s => isIns(s.id)), y = M.sy.y, co = M.cotis;
   let h = '<div class="card"><h2>' + (co.ok ? '✅ Adhésion ' + co.y + ' à jour' : '⚠️ Adhésion ' + co.y + ' à renouveler') + '</h2>' + (co.ok ? '<p class="small muted" style="margin:0">Merci pour votre soutien' + (co.date ? ' (réglée le ' + fd(co.date) + ')' : '') + ' !</p>' : '<p class="small" style="margin:0 0 8px">Votre cotisation permet d\'acheter le matériel et d\'organiser les sorties.</p><button class="btn p s" onclick="RN.go(\'infos\')">Renouveler mon adhésion</button>') + '</div>';
+  const B = M.bureau;
+  if (B) { const r = B.reunions[0], nt = B.taches.length; h += '<div class="card"><h2>🗂️ ' + e(B.fonction || 'Membre du bureau') + '</h2><p class="small" style="margin:0 0 8px">' + (r ? '📅 Prochaine réunion : <b>' + e(r.type) + '</b> le ' + e(fdl(r.date)) + (r.heure ? ' à ' + e(r.heure) : '') + (r.rep ? ' · <span class="tag">' + e(r.rep) + '</span>' : ' · <span class="tag o">réponse à donner</span>') : 'Pas de réunion programmée.') + '<br>✅ ' + (nt ? nt + ' tâche(s) à faire' : 'Aucune tâche en cours') + '</p><button class="btn s p" onclick="RN.go(\'bureau\')">Mon espace bureau</button></div>'; }
   h += '<div class="card"><h2>🏅 Mon année ' + y + '</h2><div class="k"><div><b>' + M.sy.n + '</b><span>sortie(s)</span></div><div><b>' + nf.format(M.sy.kg) + '</b><span>kg ramassés*</span></div><div><b>' + nf.format(M.sy.h) + '</b><span>heures données</span></div><div><b>' + M.st.n + '</b><span>sorties au total</span></div><div><b>' + nf.format(M.st.kg) + '</b><span>kg au total*</span></div><div><b>' + nf.format(M.st.h) + '</b><span>h au total</span></div></div>' +
     (M.badges.length ? '<div style="margin-top:10px">' + M.badges.map(b => '<span class="tag o" style="font-size:13px">' + b[0] + ' ' + e(b[1]) + '</span>').join('') + '</div>' : '') + '<p class="small muted" style="margin:8px 0 0">* votre part des déchets pesés à chaque sortie.</p></div>';
   h += mine.length ? '<h3 style="margin:16px 4px 8px;color:var(--d)">Mes prochaines sorties</h3>' + mine.map(s => sortieCard(s)).join('') : '';
@@ -2573,10 +2576,41 @@ function vInfos() {
   if (C.rib) h += '<div class="card"><h2>🏦 RIB de l\'association</h2><div class="rib"><span class="small muted">Titulaire</span><br><b>' + e(C.rib.titulaire) + '</b><br><span class="small muted">IBAN</span><br><b>' + e(C.rib.iban) + '</b>' + (C.rib.bic ? '<br><span class="small muted">BIC</span><br><b>' + e(C.rib.bic) + '</b>' : '') + (C.rib.banque ? '<br><span class="small muted">' + e(C.rib.banque) + '</span>' : '') + '</div><div class="row" style="margin-top:8px"><button class="btn s" onclick="RN.copy(\'' + e(C.rib.iban.replace(/\s/g, '')) + '\',\'IBAN\')">📋 Copier l\'IBAN</button></div><p class="small muted">Indiquez en libellé : « Adhésion ' + C.annee + ' ' + e(M.nom.toUpperCase()) + ' » ou « Goodies ' + e(M.nom.toUpperCase()) + ' ».</p></div>';
   if (C.docs && C.docs.length) h += '<div class="card"><h2>📄 Documents utiles</h2><div class="row">' + C.docs.map((d, i) => '<button class="btn s" onclick="RN.doc(' + i + ')">' + e(d.t) + '</button>').join('') + '</div></div>';
   h += '<div class="card"><h2>👤 Mes coordonnées</h2><div class="list small">' + [['E-mail', M.email], ['Téléphone', M.tel], ['Adresse', [M.adresse, (M.cp + ' ' + M.commune).trim()].filter(Boolean).join(', ')], ['Photos', M.photo ? 'j\'accepte d\'être pris(e) en photo' : 'pas de photo publiée'], ['Infos par e-mail', M.newsletter ? 'oui' : 'non']].map(x => '<div><span class="muted">' + x[0] + ' : </span>' + (x[1] ? e(x[1]) : '<span class="muted">—</span>') + '</div>').join('') + '</div><button class="btn s" style="margin-top:8px" onclick="RN.msg(\'Changement de coordonnées\')">Signaler un changement</button></div>';
+  if (C.bureau && C.bureau.length) h += '<div class="card"><h2>🤝 Le bureau de l\'association</h2><div class="list small">' + C.bureau.map(b => '<div><b>' + e(b.fonction) + '</b> : ' + e(b.nom) + (b.role ? ' <span class="muted">(' + e(b.role) + ')</span>' : '') + '</div>').join('') + '</div></div>';
   h += '<div class="card"><h2>✉️ Contacter le bureau</h2><p class="small">' + (C.email ? '<a href="mailto:' + e(C.email) + '">' + e(C.email) + '</a>' : '') + (C.tel ? ' · <a href="tel:' + e(C.tel.replace(/\s/g, '')) + '">' + e(C.tel) + '</a>' : '') + (C.web ? '<br><a target="_blank" rel="noopener" href="' + e(C.web) + '">' + e(C.web) + '</a>' : '') + '</p><button class="btn p s" onclick="RN.msg(\'Message\')">Écrire un message</button></div>';
   h += '<div class="card small muted">📱 <b>Astuce</b> : pour retrouver votre espace en un geste, ajoutez cette page à l\'écran d\'accueil (Safari : bouton Partager → « Sur l\'écran d\'accueil » ; Chrome : menu ⋮ → « Ajouter à l\'écran d\'accueil »).<br>🔒 Ce lien est personnel : ne le partagez pas.</div>';
   return h;
 }
+function vBureau() {
+  const B = M.bureau; if (!B) return '<div class="card empty">Réservé aux membres du bureau.</div>';
+  const P = pend();
+  let h = '<div class="card"><h2>🗂️ Ma fonction</h2><p style="margin:0"><b>' + e(B.fonction) + '</b>' + (B.role ? ' · ' + e(B.role) : '') + '</p><p class="small muted" style="margin:4px 0 0">Mandat : ' + (B.debut ? 'depuis le ' + fd(B.debut) : 'début non noté') + (B.fin ? ' · jusqu\'au ' + fd(B.fin) : '') + (B.signataire ? ' · signataire à la banque' : '') + '</p>' +
+    (B.appli ? '<a class="btn s p" style="margin-top:8px" href="' + e(B.appli) + '" target="_blank" rel="noopener">🖥️ Ouvrir l\'appli de gestion</a>' : '') + '</div>';
+  const av = B.aValider || {};
+  if (av.sorties || av.commandes || av.messages) h += '<div class="card"><h2>🔔 Dans l\'appli</h2><div class="list small">' + (av.sorties ? '<div>' + av.sorties + ' sortie(s) passée(s) dont le bilan est à saisir</div>' : '') + (av.commandes ? '<div>' + av.commandes + ' commande(s) de goodies à passer</div>' : '') + (av.messages ? '<div>' + av.messages + ' message(s) d\'adhérents à traiter</div>' : '') + '</div></div>';
+  h += '<div class="card"><h2>📅 Prochaines réunions</h2>' + (B.reunions.length ? '<div class="list">' + B.reunions.map(r => { const p = P.find(x => x.a === 'reunion' && x.s === r.id), rep = p ? (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)') + ' ⏳' : r.rep;
+    return '<div><b>' + e(r.type) + '</b> — ' + e(fdl(r.date)) + (r.heure ? ' à ' + e(r.heure) : '') + (r.lieu ? '<br><span class="small muted">📍 ' + e(r.lieu) + '</span>' : '') +
+      (r.odj.length ? '<ol class="small" style="margin:6px 0;padding-left:20px">' + r.odj.map(o => '<li>' + e(o) + '</li>').join('') + '</ol>' : '') +
+      '<div class="row">' + (rep ? '<span class="tag">' + e(rep) + '</span>' : '<span class="tag o">réponse à donner</span>') + '<button class="btn s p" onclick="RN.reu(\'' + r.id + '\',\'present\')">Je serai présent(e)</button><button class="btn s" onclick="RN.reu(\'' + r.id + '\',\'excuse\')">Excusé(e)</button></div>' +
+      (r.reps.length ? '<div class="small muted" style="margin-top:4px">' + r.reps.map(x => e(x.nom) + ' : ' + e(x.rep)).join(' · ') + '</div>' : '') + '</div>'; }).join('') + '</div>' : '<p class="empty">Aucune réunion programmée.</p>') +
+    (B.passees.length ? '<h3>Réunions passées</h3><div class="list small">' + B.passees.map(r => '<div>' + fd(r.date) + ' — ' + e(r.type) + (r.pv ? ' · <a target="_blank" rel="noopener" href="' + e(r.pv) + '">PV</a>' : '') + '</div>').join('') + '</div>' : '') + '</div>';
+  h += '<div class="card"><h2>✅ Mes tâches</h2>' + (B.taches.length ? '<div class="list">' + B.taches.map(x => { const p = P.find(y => y.a === 'tache' && y.s === x.id);
+    return '<div><b>' + e(x.titre) + '</b><br><span class="small muted">' + [x.echeance ? 'pour le ' + fd(x.echeance) : '', x.cat, x.priorite === 'Haute' ? '⚠️ priorité haute' : ''].filter(Boolean).map(e).join(' · ') + '</span> ' + (x.echeance && x.echeance < today() ? '<span class="tag r">en retard</span>' : '') + '<span class="tag g">' + e(x.statut) + '</span>' +
+      (x.detail ? '<div class="small" style="white-space:pre-line;margin-top:3px">' + e(x.detail) + '</div>' : '') +
+      '<div class="row" style="margin-top:6px">' + (p ? '<span class="tag o">⏳ ' + e(p.d && p.d.statut || 'envoyé') + '</span>' : (x.statut === 'À faire' ? '<button class="btn s" onclick="RN.tache(\'' + x.id + '\',\'En cours\')">En cours</button>' : '') + '<button class="btn s p" onclick="RN.tache(\'' + x.id + '\',\'Fait\')">✔ C\'est fait</button>') + '</div></div>'; }).join('') + '</div>' : '<p class="empty">Rien à faire pour l\'instant 🎉</p>') + '</div>';
+  h += '<div class="card"><h2>🤝 L\'équipe du bureau</h2><div class="list small">' + B.equipe.map(x => '<div><b>' + e(x.nom) + '</b>' + (x.moi ? ' <span class="tag g">moi</span>' : '') + '<br><span class="muted">' + e(x.fonction) + (x.role ? ' · ' + e(x.role) : '') + '</span>' + (!x.moi && (x.tel || x.email) ? '<div class="row" style="margin-top:4px">' + (x.tel ? '<a class="btn s" href="tel:' + e(x.tel.replace(/\s/g, '')) + '">📞 ' + e(x.tel) + '</a>' : '') + (x.email ? '<a class="btn s" href="mailto:' + e(x.email) + '">✉️ E-mail</a>' : '') + '</div>' : '') + '</div>').join('') + '</div></div>';
+  return h;
+}
+RN.reu = (id, rep) => {
+  const r = M.bureau && M.bureau.reunions.find(x => x.id === id); if (!r) return;
+  sheet(rep === 'excuse' ? 'Je suis excusé(e)' : 'Je serai présent(e)', '<p><b>' + e(r.type) + '</b> — ' + e(fdl(r.date)) + (r.heure ? ' à ' + e(r.heure) : '') + '</p><label class="f">Un mot (facultatif)</label><input id="r-t" maxlength="140" placeholder="' + (rep === 'excuse' ? 'Ex. je donne pouvoir à…' : 'Ex. j\'apporte les comptes') + '"><button class="btn p" style="width:100%;justify-content:center;margin-top:10px" id="r-ok">Envoyer ma réponse</button>');
+  $('#r-ok').onclick = async () => { $('#r-ok').disabled = true; const o = { rep, t: $('#r-t').value.trim() }; const x = await send('reunion', id, o, r.type + ' du ' + fd(r.date) + ' : ' + (rep === 'excuse' ? 'excusé(e)' : 'présent(e)'), (rep === 'excuse' ? 'Je serai excusé(e)' : 'Je serai présent(e)') + ' à la ' + r.type.toLowerCase() + ' du ' + fdl(r.date) + '.' + (o.t ? '\n' + o.t : '')); if (x) { closeSheet(); toast(x === 'mail' ? 'Envoyez l\'e-mail' : 'Réponse envoyée, merci !'); render(); } else $('#r-ok').disabled = false; };
+};
+RN.tache = async (id, st) => {
+  const x = M.bureau && M.bureau.taches.find(y => y.id === id); if (!x) return;
+  const r = await send('tache', id, { statut: st }, 'Tâche : ' + x.titre + ' → ' + st, 'La tâche « ' + x.titre + ' » est maintenant : ' + st + '.');
+  if (r) { toast(r === 'mail' ? 'Envoyez l\'e-mail' : st === 'Fait' ? 'Bravo, c\'est noté ! ✔' : 'C\'est noté'); render(); }
+};
 RN.copy = async (t, w) => { try { await navigator.clipboard.writeText(t); toast((w || 'Texte') + ' copié'); } catch (x) { prompt('Copiez :', t); } };
 RN.doc = i => { const d = C.docs[i]; if (!d) return; sheet(d.t, '<div class="doc">' + d.h + '</div><div class="row" style="margin-top:10px"><button class="btn" onclick="RN.print(' + i + ')">🖨️ Imprimer / PDF</button></div>'); };
 RN.print = i => { const d = C.docs[i], w = window.open('', '_blank'); if (!w) return toast('Autorisez les fenêtres pour imprimer'); w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>' + e(d.t) + '</title><base href="' + location.href.replace(/[^/]*$/, '') + '"><style>' + [...document.styleSheets[0].cssRules].filter(r => /^\.doc/.test(r.selectorText || '')).map(r => r.cssText).join('') + 'body{font-family:Arial,sans-serif;margin:20px}</style></head><body><div class="doc">' + d.h + '</div><script>setTimeout(function(){print()},400)<\/script></body></html>'); w.document.close(); };
@@ -2590,7 +2624,7 @@ RN.paye = () => {
 };
 function render() {
   if (!C || !M) return;
-  const V = { accueil: vAccueil, sorties: vSorties, moi: vMoi, boutique: vBoutique, infos: vInfos }[tab] || vAccueil;
+  const V = { accueil: vAccueil, sorties: vSorties, moi: vMoi, boutique: vBoutique, bureau: vBureau, infos: vInfos }[tab] || vAccueil;
   $('#v').innerHTML = V() + '<p class="small muted" style="text-align:center;margin:18px 0 4px">Mis à jour le ' + e(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a></p>';
 }
 RN.reload = () => { $('#v').innerHTML = '<div class="wait">Actualisation…</div>'; load(true); };
