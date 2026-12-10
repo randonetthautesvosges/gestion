@@ -7930,6 +7930,7 @@ function pubEnhance() {
     var st = box(P.distance || s.distance ? nf.format(P.distance || s.distance) + ' km' : '', 'distance') + box(dur(P.dureeMin), 'de marche') + box(P.dplus ? P.dplus + ' m' : '', 'dénivelé +') + box(P.dmoins ? P.dmoins + ' m' : '', 'dénivelé −') + box(P.altMax ? P.altMax + ' m' : '', 'point haut') + box(P.altMin ? P.altMin + ' m' : '', 'point bas') + box(es(P.difficulte || s.difficulte || ''), 'difficulté') + box(es(P.retour || ''), 'boucle');
     if (st) h += '<div class="pst">' + st + '</div>';
     if (s.type || s.lieu || s.rdv || s.duree) h += '<p>' + [s.type && '👥 ' + es(s.type), s.lieu && '🌲 ' + es(s.lieu), s.rdv && '📍 Rendez-vous : ' + es(s.rdv), s.duree && '⏱️ Environ ' + nf.format(s.duree) + ' h'].filter(Boolean).join('<br>') + '</p>';
+    if (!P.gpx && P.url) h += '<a class="pvis" target="_blank" rel="noopener" href="' + es(P.url) + '" style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3dfcf;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;color:#2f3b1a;font-weight:700"><span style="font-size:28px">🗺️</span><span style="flex:1">Voir la carte avec le tracé du parcours<br><small style="font-weight:400;color:#777">sur Visorando (carte IGN, profil, fiche à imprimer)</small></span><span style="font-size:22px">›</span></a>';
     h += '<div class="pmap"></div>' + profil(P.gpx);
     if (s.desc) h += '<h4>Infos pratiques</h4><p>' + es(s.desc) + '</p>';
     if (P.desc) h += '<h4>Le parcours</h4><p>' + es(P.desc) + '</p>';
