@@ -1,16 +1,16 @@
 {
- "name": "Mon espace Rando'Nett",
- "short_name": "Rando'Nett",
- "description": "Mon espace adhérent Rando'Nett Hautes Vosges : sorties, inscriptions, carte d'adhérent, bilan",
  "id": "./adherent.html",
+ "name": "Mon espace Rando'Nett",
+ "short_name": "Mon espace",
+ "description": "Mon espace adhérent Rando'Nett Hautes Vosges : sorties, inscriptions, carte d'adhérent, bilan",
  "start_url": "./adherent.html",
  "scope": "./adherent.html",
  "display": "standalone",
  "background_color": "#f5f3ea",
- "theme_color": "#2f3b1a",
+ "theme_color": "#8a4214",
  "lang": "fr",
  "icons": [
-  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  { "src": "espace-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+  { "src": "espace-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
  ]
 }

@@ -1,24 +1,16 @@
 {
- "name": "Rando'Nett Hautes Vosges — Gestion",
- "short_name": "Rando'Nett",
- "start_url": "./",
- "scope": "./",
+ "id": "./index.html",
+ "name": "Rando'Nett — Gestion de l'association",
+ "short_name": "RN Gestion",
+ "description": "Appli de gestion du bureau de Rando'Nett Hautes Vosges",
+ "start_url": "./index.html",
+ "scope": "./index.html",
  "display": "standalone",
  "background_color": "#f5f3ea",
  "theme_color": "#2f3b1a",
  "lang": "fr",
  "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any maskable"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
  ]
 }

@@ -1,8 +1,8 @@
 // Rando'Nett — service worker : appli de gestion et espace adhérent installables, utilisables hors connexion.
-// v3 : ajoute l'espace adhérent (adherent.html + espace.webmanifest). Les pages sont toujours redemandées au serveur
+// v4 : deux applis séparées (gestion = index.html, espace = adherent.html, icônes espace-*.png). v3 : ajoute l'espace adhérent (adherent.html + espace.webmanifest). Les pages sont toujours redemandées au serveur
 // sans cache du navigateur, pour recevoir les mises à jour dès leur dépôt sur GitHub ; la copie locale sert hors réseau.
-const CACHE = 'randonett-v3';
-const FILES = ['./', './index.html', './adherent.html', './manifest.webmanifest', './espace.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'randonett-v4';
+const FILES = ['./', './index.html', './adherent.html', './manifest.webmanifest', './espace.webmanifest', './icon-192.png', './icon-512.png', './espace-192.png', './espace-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {}))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
