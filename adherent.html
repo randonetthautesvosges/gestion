@@ -9,6 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f3b1a">
+<meta name="app-version" content="2.8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2505,6 +2506,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
+const PAGE_V = '2.8';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2573,8 +2575,23 @@ async function load() {
   $('#h-act').hidden = false; $('#nav').hidden = false; $('#h-moi').textContent = ((M.prenom || '?')[0] + (M.nom || '?')[0]).toUpperCase();
   $('#foot').innerHTML = E(C.nom) + ' · association loi 1901 · randonnées & ramassage de déchets<br>Mis à jour le ' + E(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a> · 🔒 lien personnel, ne le partagez pas';
   if (!live) toast('Hors connexion : dernières données enregistrées', 4000);
-  entete(); RN.go(TAB, true);
+  entete(); RN.go(TAB, true); checkMaj();
 }
+/* Nouvelle version de la page disponible ? (numéro envoyé par l'appli, ou fichier plus récent sur le site) */
+const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+let majV = '';
+async function checkMaj() {
+  let v = C && C.pageV && vcmp(C.pageV, PAGE_V) > 0 ? C.pageV : '';
+  try { const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = (await r.text()).slice(0, 4000).match(/name="app-version" content="([\d.]+)"/); if (m && vcmp(m[1], PAGE_V) > 0 && vcmp(m[1], v) > 0) v = m[1]; } } catch (x) { }
+  majV = v; banMaj();
+}
+function banMaj() {
+  let b = document.getElementById('maj'); if (!majV) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'maj'; b.className = 'card ann imp'; b.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap'; }
+  b.innerHTML = '<span style="flex:1;min-width:180px">🔄 <b>Votre espace a une nouvelle version</b> (' + E(majV) + ').</span><button class="btn p s" onclick="RN.maj()">Mettre à jour</button>';
+  const a = document.getElementById('app'); if (a && a.firstChild !== b) a.insertBefore(b, a.firstChild);
+}
+
 function fatal(t, s, retry) { $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">' + E(t) + '</h2><p>' + E(s) + '</p>' + (retry ? '<button class="btn p" onclick="location.reload()">Réessayer</button>' : '') + '</div>'; }
 
 /* ====================== ENVOI DES DEMANDES ====================== */
@@ -2625,6 +2642,7 @@ const NAVS = () => [['accueil', '🏠', 'Accueil'], ['sorties', '🥾', 'Sorties
 const PLUS = ['plus', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots'];
 function nav() { $('#nav').innerHTML = NAVS().map(x => '<button class="' + (x[0] === TAB || (x[0] === 'plus' && PLUS.includes(TAB)) ? 'on' : '') + '" onclick="RN.go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + x[2] + '</button>').join(''); }
 window.RN = {};
+RN.maj = async () => { try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.update().catch(() => { }))); } } catch (x) { } location.replace(location.pathname + '?v=' + Date.now() + location.hash); };
 RN.go = (t, noScroll) => {
   if (t === 'bureau' && !M.bureau) t = 'accueil';
   TAB = t; nav(); const f = PAGES[t] || PAGES.accueil, a = $('#app');
@@ -2636,6 +2654,7 @@ RN.go = (t, noScroll) => {
   if (t === 'carto') setTimeout(cartoMap, 60);
   if (t === 'actus') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } entete(); }
   setTimeout(() => document.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w), 60);
+  banMaj();
 };
 RN.sombre = () => { document.documentElement.classList.toggle('dark'); try { localStorage.setItem('rn_dark', document.documentElement.classList.contains('dark') ? '1' : ''); } catch (x) { } };
 RN.reload = () => { $('#app').innerHTML = '<div class="card wait">Actualisation…</div>'; load(); };
@@ -2701,8 +2720,11 @@ RN.detail = id => {
   let h = '<div class="top"><div>' + (s.type ? '<span class="tag ' + TYPE_CL(s.type) + '">' + TYPE_IC(s.type) + ' ' + E(s.type) + '</span>' : '') + '<h2 style="margin-top:6px">' + E(s.titre) + '</h2><div class="mute">' + E(fdl(s.date)) + (s.heure ? ' · ' + E(s.heure) : '') + ' · ' + E([s.commune, s.lieu].filter(Boolean).join(' — ')) + '</div></div><button class="x" onclick="RN.ferme()">×</button></div>';
   if (isF) {
     h += '<div class="st2">' + box((P.distance || s.distance) ? nf.format(P.distance || s.distance) + ' km' : '', 'distance') + box(dur(P.dureeMin) || (s.duree ? nf.format(s.duree) + ' h' : ''), P.dureeMin ? 'de marche' : 'durée') + box(P.dplus ? '↗ ' + P.dplus + ' m' : '', 'dénivelé +') + box(P.dmoins ? '↘ ' + P.dmoins + ' m' : '', 'dénivelé −') + box(P.altMax ? P.altMax + ' m' : '', 'point haut') + box(P.altMin ? P.altMin + ' m' : '', 'point bas') + box(E(P.difficulte || s.difficulte || ''), 'difficulté') + box(E(P.retour || ''), 'boucle') + '</div>';
-    if (s.pc || s.gps) h += '<div class="map" id="dmap"></div>' + profil(P.gpx);
-    if (s.pc && !P.gpx) h += '<div class="mute">Le tracé détaillé sera affiché dès que l’organisateur aura ajouté le fichier GPX.' + (P.url ? ' En attendant : <a target="_blank" rel="noopener" href="' + E(P.url) + '">voir la carte sur Visorando</a>.' : '') + '</div>';
+    const img = P.carte ? '<img src="' + P.carte + '" alt="Carte du parcours" onclick="RN.zoom(\'' + id + '\')" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in"><div class="mute" style="margin-top:-2px">🗺️ Carte et tracé de la fiche Visorando (© IGN) — touchez pour agrandir.</div>' : '';
+    if (!P.gpx && img) h += img;
+    if (s.pc || s.gps) h += '<div class="map" id="dmap"' + (!P.gpx && img ? ' style="height:220px"' : '') + '></div>' + profil(P.gpx);
+    if (P.gpx && img) h += '<details style="margin:8px 0"><summary class="mute" style="cursor:pointer">🗺️ Voir aussi la carte de la fiche Visorando</summary>' + img + '</details>';
+    if (s.pc && !P.gpx && !img) h += '<div class="mute">Le tracé détaillé sera affiché dès que l’organisateur aura ajouté le fichier GPX.' + (P.url ? ' En attendant : <a target="_blank" rel="noopener" href="' + E(P.url) + '">voir la carte sur Visorando</a>.' : '') + '</div>';
     const dest = s.gps ? s.gps.join(',') : [s.rdv, s.commune].filter(Boolean).join(', ');
     h += '<div class="row"><div class="l">📍 <b>Rendez-vous</b><br>' + E(s.rdv || s.commune) + (s.heure ? ' à ' + E(s.heure) : '') + '</div>' + (dest ? '<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + '">🧭 Itinéraire</a>' : '') + '</div>';
     if (s.enc) h += '<div class="row"><div class="l">🧑‍🦯 <b>Encadrant</b><br>' + E(s.enc) + '</div></div>';
@@ -2730,6 +2752,7 @@ RN.detail = id => {
   }
   feuille(h); if (isF && (s.pc || s.gps)) setTimeout(() => drawMap(s), 80);
 };
+RN.zoom = id => { const s = sortie(id), c = s && s.pc && s.pc.carte; if (!c) return; feuille('<div class="top"><h2>' + E(s.titre) + '</h2><button class="x" onclick="RN.detail(\'' + id + '\')">×</button></div><div style="overflow:auto;border-radius:12px;background:#fff"><img src="' + c + '" alt="Carte du parcours" style="display:block;width:200%;max-width:none;touch-action:pinch-zoom"></div><div class="mute" style="margin-top:6px">Faites glisser pour vous déplacer, pincez pour zoomer. Carte © IGN / Visorando.</div><div class="btns"><a class="btn s" download="carte-' + E(s.date) + '.jpg" href="' + c + '">⬇️ Enregistrer l’image</a><button class="btn s" onclick="RN.detail(\'' + id + '\')">‹ Retour à la sortie</button></div>'); };
 RN.inscrire = (id, modif) => {
   const s = sortie(id); if (!s) return; const i = M.insd[id] || { acc: 0, cov: '', places: 1 };
   let h = '<div class="top"><div><h2>✋ ' + (modif ? 'Modifier mon inscription' : 'Inscription') + '</h2><div class="mute">' + E(s.titre) + ' · ' + E(fds(s.date)) + '</div></div><button class="x" onclick="RN.detail(\'' + id + '\')">×</button></div>';
