@@ -2687,7 +2687,7 @@ var qrcode = function() {
 /* ---- VERSION : à augmenter à CHAQUE modification, avec une ligne dans CHANGELOG (la plus récente en premier).
    Le même numéro est recopié dans le commentaire en tête du fichier et dans <meta name="app-version">. ---- */
 const CHANGELOG = [
-  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Parcours : la carte Visorando peut être tournée (nord en haut) ; le tracé rouge est repéré tout seul sur la carte : vignette de la carte autour du tracé dans les listes de l'espace adhérent, dessin du tracé (sans fond IGN) sur la page publique", "Espace adhérent : les grandes cartes sont rangées à part et chargées seulement à l'ouverture d'une sortie (espace plus rapide)", "Inscriptions par formulaire Google depuis la page publique (formulaire dans la page), comme depuis l'espace adhérent ; chaque nouvelle inscription fait sonner la cloche de l'appli (et une notification sur l'appareil) ; confirmation automatique : e-mail à la personne, message dans son espace, « ✅ inscription confirmée » sur la page publique", "Sorties en préparation : case « Date pas encore fixée » avec période envisagée ; elles apparaissent à part dans l'espace (bouton « Ça m'intéresse ») et sur la page publique, sans inscription", "Inscriptions depuis l'espace adhérent et la page publique envoyées dans le formulaire Google de la sortie (rempli automatiquement avec la fiche de l'adhérent), et bouton « Formulaire Google » dans l'espace", "Dates saisies au format français jj/mm/aaaa partout dans l'appli (le calendrier du téléphone inversait jour et mois)", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
+  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Parcours : la carte Visorando peut être tournée (nord en haut) ; le tracé rouge est repéré tout seul sur la carte : vignette de la carte autour du tracé dans les listes de l'espace adhérent, dessin du tracé (sans fond IGN) sur la page publique", "Espace adhérent : les grandes cartes sont rangées à part et chargées seulement à l'ouverture d'une sortie (espace plus rapide)", "Inscriptions par formulaire Google depuis la page publique (formulaire dans la page), comme depuis l'espace adhérent ; chaque nouvelle inscription fait sonner la cloche de l'appli (et une notification sur l'appareil) ; confirmation automatique : e-mail à la personne, message dans son espace, « ✅ inscription confirmée » sur la page publique", "Sorties en préparation : case « Date pas encore fixée » avec période envisagée ; elles apparaissent à part dans l'espace (bouton « Ça m'intéresse ») et sur la page publique, sans inscription", "Inscriptions depuis l'espace adhérent et la page publique envoyées dans le formulaire Google de la sortie (rempli automatiquement avec la fiche de l'adhérent), et bouton « Formulaire Google » dans l'espace", "Correction : choisir « Autre » dans une liste (ex. commune Bussang) dans un formulaire ne gardait pas la valeur tapée ; plus généralement, une petite fenêtre ouverte par-dessus un formulaire ne fait plus perdre ce qui était déjà saisi", "« Le coin » dans l'espace adhérent : questions, infos, idées, covoiturage, objets perdus, visibles par tous les adhérents, avec réponses du bureau (carte dans Espace adhérents)", "Notifications : la cloche de l'appli sonne pour « Ça m'intéresse », les messages, les commandes, les dépôts signalés et le coin ; les adhérents intéressés sont prévenus quand la date d'une sortie en préparation est fixée", "Espace adhérent : notifications sur le téléphone (réponses, messages du bureau, nouveautés du coin) et actualisation automatique", "Dates saisies au format français jj/mm/aaaa partout dans l'appli (le calendrier du téléphone inversait jour et mois)", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
   ['2.7', '2026-11-21', ["Subventions : bouton « Courrier » sur chaque dossier, qui rédige tout seul la demande de subvention avec les infos de l'association, le projet, le montant et les chiffres clés de l'année (sorties, déchets ramassés, adhérents, bénévolat)", "4 modèles : demande, relance, remerciement, envoi du compte rendu (CERFA 15059)", "Texte modifiable avant envoi, puis au choix : e-mail au financeur (Gmail de l'asso ou messagerie) ou lettre mise en page à imprimer / enregistrer en PDF", "Liste des pièces à joindre (statuts, PV d'AG, comptes, budget, RIB, CERFA 12156) à cocher"]],
   ['2.6', '2026-11-21', ["Sorties & inscriptions : nouvelle colonne Facebook avec la photo de la publication et un bouton « Voir » pour l'ouvrir", "Fiche de la sortie : la photo de la publication Facebook s'affiche sous le lien (un clic l'ouvre)", "Page publique : les sorties passées sans photo de couverture affichent la photo de leur publication Facebook"]],
   ['2.5', '2026-11-21', ["Lien de la publication Facebook pour chaque sortie : à coller dans la fiche de la sortie ou dans le formulaire Modifier, avec un bouton pour l'ouvrir", "Icône Facebook dans la liste des sorties pour retrouver la publication en un clic", "Le lien Facebook apparaît dans le compte rendu imprimable, l'annonce, le calendrier imprimable et la page publique (« Voir sur Facebook »)"]],
@@ -2818,14 +2818,14 @@ let modalStack = [];
 function modal(title, body, foot, opts) {
   opts = opts || {};
   const ov = $('#ovl');
-  if (ov.classList.contains('on') && ov.innerHTML) modalStack.push(ov.innerHTML);
+  if (ov.classList.contains('on') && ov.firstChild) { const fr = document.createDocumentFragment(); while (ov.firstChild) fr.appendChild(ov.firstChild); modalStack.push(fr); }  // on garde la fenêtre du dessous telle quelle (valeurs saisies comprises)
   ov.innerHTML = '<div class="modal ' + (opts.size || '') + '" role="dialog" aria-modal="true"><div class="mh"><h3>' + (opts.icon ? '<i class="fa-solid ' + opts.icon + '"></i>' : '') + esc(title) + '</h3><button class="ib" onclick="closeModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button></div><div class="mb">' + body + '</div>' + (foot === null ? '' : '<div class="mf">' + (foot || '<button class="btn" onclick="closeModal()">Fermer</button>') + '</div>') + '</div>';
   ov.classList.add('on');
   setTimeout(() => { const f = ov.querySelector('input:not([type=hidden]):not([readonly]),select,textarea'); if (f && !opts.nofocus) f.focus(); }, 30);
 }
 function closeModal() {
   const ov = $('#ovl');
-  if (modalStack.length) { ov.innerHTML = modalStack.pop(); return; }
+  if (modalStack.length) { const fr = modalStack.pop(); ov.innerHTML = ''; if (typeof fr === 'string') ov.innerHTML = fr; else ov.appendChild(fr); return; }
   ov.classList.remove('on'); ov.innerHTML = '';
   if (typeof pendingRefresh !== 'undefined' && pendingRefresh) { pendingRefresh = false; refresh(); }
 }
@@ -8820,6 +8820,110 @@ async function formEntriesSync() {
   if (ch) save();
 }
 setTimeout(formEntriesSync, 8000); setInterval(formEntriesSync, 300000);
+
+
+/* ===================== v2.8 : « Le coin » (questions, infos, idées…) entre adhérents et bureau, avec notifications ===================== */
+const COIN_CATS = { question: '❓ Question', info: 'ℹ️ Info / bon plan', idee: '💡 Idée', covoit: '🚗 Covoiturage', objet: '🔎 Perdu / trouvé' };
+const COIN = () => (ES().coin = ES().coin || []);
+const coinAuteur = a => a ? ((a.prenom || '') + ' ' + String(a.nom || '').slice(0, 1).toUpperCase() + '.').trim() : '';
+// Demandes reçues de l'espace
+{
+  const _x = esFetchExtra;
+  esFetchExtra = async function (action, a, sortie, o, resp, jr) {
+    const at = (resp && resp.createTime) || new Date().toISOString();
+    if (action === 'coin') {
+      const t = String(o.t || '').trim().slice(0, 1500); if (!t) { jr(a, 'coin', 'Message vide', false); return true; }
+      const cat = COIN_CATS[o.cat] ? o.cat : 'question';
+      COIN().unshift({ id: uid(), at, adherentId: a.id, auteur: coinAuteur(a), cat, t, rep: [] });
+      notifier('Le coin : ' + COIN_CATS[cat].replace(/^\S+ /, ''), adhName(a) + ' : ' + t.slice(0, 120), 'espace:coin');
+      jr(a, 'coin', COIN_CATS[cat] + ' : ' + t.slice(0, 80)); return true;
+    }
+    if (action === 'coin_rep') {
+      const p = COIN().find(x => x.id === o.pid), t = String(o.t || '').trim().slice(0, 1000);
+      if (!p || !t) { jr(a, 'coin', 'Sujet introuvable', false); return true; }
+      (p.rep = p.rep || []).push({ id: uid(), at, adherentId: a.id, de: coinAuteur(a), t });
+      notifier('Le coin : réponse', adhName(a) + ' → « ' + p.t.slice(0, 50) + ' » : ' + t.slice(0, 100), 'espace:coin');
+      jr(a, 'coin', 'Réponse : ' + t.slice(0, 80)); return true;
+    }
+    if (action === 'message') notifier('Message d\'un adhérent', adhName(a) + ' : ' + String(o.sujet || 'Message') + ' — ' + String(o.t || '').slice(0, 100), 'espace');
+    if (action === 'commande') notifier('Commande de goodies', adhName(a), 'espace');
+    if (action === 'signal' || action === 'depot') notifier('Dépôt sauvage signalé', adhName(a) + (o.commune ? ' — ' + o.commune : ''), 'depots');
+    return _x.apply(this, arguments);
+  };
+}
+// Données envoyées aux espaces
+{
+  const _c = espaceCommon;
+  espaceCommon = function () {
+    const c = _c();
+    c.coin = COIN().filter(p => !p.cache).slice(0, 80).map(p => ({ id: p.id, at: p.at, de: p.bureau ? (p.auteur || 'Le bureau') : p.auteur, bureau: !!p.bureau, cat: p.cat, t: p.t, pin: !!p.pin,
+      rep: (p.rep || []).filter(r => !r.cache).map(r => ({ id: r.id, at: r.at, de: r.de, bureau: !!r.bureau, t: r.t })) }));
+    c.coin.sort((x, y) => (y.pin - x.pin) || ((y.rep.length ? y.rep[y.rep.length - 1].at : y.at) || '').localeCompare((x.rep.length ? x.rep[x.rep.length - 1].at : x.at) || ''));
+    return c;
+  };
+  const _p = espacePerso;
+  espacePerso = function (a) { const p = _p(a); p.coinMoi = COIN().filter(x => x.adherentId === a.id).map(x => x.id).concat(COIN().flatMap(x => (x.rep || []).filter(r => r.adherentId === a.id).map(r => r.id))); return p; };
+}
+// Écran « Espace adhérents » : la carte du coin
+function coinCard(w) {
+  const L = COIN();
+  return '<div class="card mt" id="coin-card"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0"><i class="fa-solid fa-comments"></i>Le coin des adhérents (questions, infos, idées…)</h3>' + (w ? '<button class="btn s p" onclick="coinPublier()"><i class="fa-solid fa-bullhorn"></i> Publier une info</button>' : '') + '</div>' +
+    '<p class="small muted">Visible par tous les adhérents dans leur espace. Chaque nouveau message fait sonner la cloche <i class="fa-solid fa-bell"></i>.</p>' +
+    (L.length ? L.slice(0, 40).map(p => '<div class="list-li" style="align-items:flex-start' + (p.cache ? ';opacity:.5' : '') + '"><div style="flex:1"><div class="small muted">' + (COIN_CATS[p.cat] || '') + ' · ' + esc(p.bureau ? (p.auteur || 'Le bureau') + ' (bureau)' : (p.adherentId && byId('adherents', p.adherentId) ? adhName(byId('adherents', p.adherentId)) : p.auteur)) + ' · ' + fdt(p.at) + (p.pin ? ' · 📌 épinglé' : '') + (p.cache ? ' · masqué' : '') + '</div><div style="white-space:pre-line">' + esc(p.t) + '</div>' +
+      (p.rep || []).map(r => '<div class="small" style="margin:6px 0 0 14px;padding:6px 9px;border-left:3px solid ' + (r.bureau ? 'var(--brand)' : 'var(--line,#ddd)') + (r.cache ? ';opacity:.5' : '') + '"><b>' + esc(r.de || '') + (r.bureau ? ' (bureau)' : '') + '</b> · ' + fdt(r.at) + '<br>' + esc(r.t) + (w ? ' <a href="#" onclick="coinMasquer(\'' + p.id + '\',\'' + r.id + '\');return false">' + (r.cache ? 'réafficher' : 'masquer') + '</a>' : '') + '</div>').join('') + '</div>' +
+      (w ? '<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="btn s" onclick="coinRepondre(\'' + p.id + '\')"><i class="fa-solid fa-reply"></i> Répondre</button><button class="btn s g" title="Épingler en haut" onclick="coinPin(\'' + p.id + '\')"><i class="fa-solid fa-thumbtack"></i></button><button class="btn s g" title="' + (p.cache ? 'Réafficher' : 'Masquer') + '" onclick="coinMasquer(\'' + p.id + '\')"><i class="fa-solid ' + (p.cache ? 'fa-eye' : 'fa-eye-slash') + '"></i></button><button class="btn s g" title="Supprimer" onclick="coinSuppr(\'' + p.id + '\')"><i class="fa-solid fa-trash"></i></button></div>' : '') + '</div>').join('') : '<p class="small muted">Rien pour l\'instant. Les adhérents peuvent poser une question ou partager une info depuis leur espace (rubrique « Le coin »).</p>') + '</div>';
+}
+function coinPublier() {
+  modal('Publier dans le coin des adhérents', '<label class="f">Type<select id="cp-c">' + Object.keys(COIN_CATS).map(k => '<option value="' + k + '"' + (k === 'info' ? ' selected' : '') + '>' + COIN_CATS[k] + '</option>').join('') + '</select></label><label class="f mt">Message<textarea id="cp-t" rows="6" placeholder="Ex. Pensez aux gants : il reste des tailles S au local…"></textarea></label><label class="row small mt" style="gap:8px"><input type="checkbox" id="cp-p"> Épingler en haut</label>',
+    '<button class="btn" onclick="closeModal()">Annuler</button><button class="btn p" onclick="coinPublierOk()"><i class="fa-solid fa-paper-plane"></i> Publier</button>', { icon: 'fa-bullhorn' });
+}
+function coinPublierOk() {
+  const t = $('#cp-t').value.trim(); if (!t) return toast('Écrivez le message', 'w');
+  COIN().unshift({ id: uid(), at: new Date().toISOString(), bureau: true, auteur: session ? session.nom : 'Le bureau', cat: $('#cp-c').value, t, pin: $('#cp-p').checked, rep: [] });
+  log('Espace adhérent', 'Publication dans le coin : ' + t.slice(0, 60)); save(); closeModal(); refresh(); espacePush(false); toast('Publié : visible dans tous les espaces', 's');
+}
+function coinRepondre(pid) {
+  const p = COIN().find(x => x.id === pid); if (!p) return;
+  modal('Répondre', '<div class="small muted mb" style="white-space:pre-line;background:var(--panel2);padding:8px 10px;border-radius:9px">' + esc(p.t) + '</div><label class="f">Réponse du bureau (visible par tous les adhérents)<textarea id="cr-t" rows="5"></textarea></label>',
+    '<button class="btn" onclick="closeModal()">Annuler</button><button class="btn p" onclick="coinRepondreOk(\'' + pid + '\')"><i class="fa-solid fa-paper-plane"></i> Répondre</button>', { icon: 'fa-reply' });
+}
+function coinRepondreOk(pid) {
+  const p = COIN().find(x => x.id === pid), t = $('#cr-t').value.trim(); if (!p || !t) return toast('Écrivez la réponse', 'w');
+  (p.rep = p.rep || []).push({ id: uid(), at: new Date().toISOString(), bureau: true, de: session ? session.nom : 'Le bureau', t });
+  save(); closeModal(); refresh(); espacePush(false); toast('Réponse visible dans les espaces', 's');
+}
+function coinPin(pid) { const p = COIN().find(x => x.id === pid); if (!p) return; p.pin = !p.pin; save(); refresh(); espacePush(false); }
+function coinMasquer(pid, rid) { const p = COIN().find(x => x.id === pid); if (!p) return; const o = rid ? (p.rep || []).find(r => r.id === rid) : p; if (!o) return; o.cache = !o.cache; save(); refresh(); espacePush(false); }
+async function coinSuppr(pid) { if (!(await uiConfirm('Supprimer ce message et ses réponses ?'))) return; ES().coin = COIN().filter(x => x.id !== pid); save(); refresh(); espacePush(false); }
+{
+  const _r = VIEWS.espace.r;
+  VIEWS.espace.r = function () {
+    const h = _r.apply(this, arguments), w = can('adherents', true) || can('sorties', true);
+    const k = h.indexOf('<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3>');
+    return k < 0 ? h + coinCard(w) : h.slice(0, k) + coinCard(w) + h.slice(k);
+  };
+}
+// La cloche : « espace:coin » ouvre l'écran Espace adhérents sur la carte du coin
+{
+  const _o = notifOuvrir;
+  notifOuvrir = function (id) {
+    const n = NOTIFS().find(x => x.id === id);
+    if (n && n.ctx === 'espace:coin') { n.lu = true; save(); closeModal(); notifBadge(); go('espace'); setTimeout(() => { const c = document.getElementById('coin-card'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 300); return; }
+    return _o.apply(this, arguments);
+  };
+}
+// Sortie en préparation : quand la date est fixée, les adhérents intéressés sont prévenus (message dans leur espace + cloche)
+function projetsDateFixee() {
+  if (DEMO || !db || !db.sorties || (db.users.length && !session)) return;
+  let chg = false; const E = ES();
+  db.sorties.filter(s => !s.dateAFixer && (s.interesses || []).length && !s.dateAnnonceAt && s.statut === 'Prévue' && s.date >= today()).forEach(s => {
+    s.dateAnnonceAt = new Date().toISOString(); chg = true;
+    s.interesses.map(x => byId('adherents', x)).filter(Boolean).forEach(a => (E.messages = E.messages || []).unshift({ id: uid(), at: s.dateAnnonceAt, adherentId: a.id, nom: adhName(a), from: 'bureau', sujet: 'Date fixée', txt: '🗓️ La sortie « ' + s.titre + ' » qui vous intéressait aura lieu le ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + '. Les inscriptions sont ouvertes dans votre espace !', done: true }));
+    notifier('Date fixée', s.titre + ' : ' + s.interesses.length + ' adhérent(s) intéressé(s) prévenu(s) dans leur espace', 'sorties:' + s.id);
+  });
+  if (chg) { save(); espacePush(false); }
+}
+setInterval(projetsDateFixee, 60000); setTimeout(projetsDateFixee, 15000);
 
 try { const vb = document.getElementById('ver-btn'); if (vb) vb.textContent = 'v' + APP_VERSION; } catch (e) { }
 boot();</script></body></html>
