@@ -2612,6 +2612,14 @@ async function send(action, sortie, detailObj, mailSubj, mailBody) {
   return true;
 }
 
+/* ---- Formulaire Google de la sortie ---- */
+function gfRem(o) { return ['Inscrit(e) depuis son espace adhérent' + (M.numero ? ' (n° ' + M.numero + ')' : ''), o.acc ? 'avec ' + o.acc + ' personne(s) en plus' : '', o.cov === 'propose' ? 'propose ' + (o.places || 1) + ' place(s) en covoiturage' : o.cov === 'cherche' ? 'cherche un covoiturage' : '', o.t || ''].filter(Boolean).join(' — '); }
+function gfVals(o) { const g = {}; g.nom = M.nom || ''; g.prenom = M.prenom || ''; g.email = M.email || ''; g.tel = M.tel || '-'; g.nb = '0'; g.rem = gfRem(o || {}); return g; }
+async function sendGf(s, o) {
+  if (!s || !s.gf) return false; const v = gfVals(o), f = new URLSearchParams();
+  Object.keys(s.gf.e).forEach(k => { if (v[k] != null && v[k] !== '') f.append('entry.' + s.gf.e[k], v[k]); });
+  try { await fetch(s.gf.url, { method: 'POST', mode: 'no-cors', body: f }); return true; } catch (x) { return false; }
+}
 /* ====================== AIDES SUR LES DONNÉES ====================== */
 const isInsSrv = id => M.ins.includes(id);
 const pIns = id => pend().filter(p => p.s === id && (p.a === 'inscription' || p.a === 'desinscription')).pop();
@@ -2649,6 +2657,11 @@ const NAVS = () => [['accueil', '🏠', 'Accueil'], ['sorties', '🥾', 'Sorties
 const PLUS = ['plus', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
 function nav() { $('#nav').innerHTML = NAVS().map(x => '<button class="' + (x[0] === TAB || (x[0] === 'plus' && PLUS.includes(TAB)) ? 'on' : '') + '" onclick="RN.go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + x[2] + '</button>').join(''); }
 window.RN = {};
+RN.gform = id => {
+  const s = sortie(id); if (!s) return;
+  if (s.gf) { const v = gfVals({}), q = new URLSearchParams({ usp: 'pp_url' }); Object.keys(s.gf.e).forEach(k => { if (v[k]) q.append('entry.' + s.gf.e[k], v[k]); }); window.open(s.gf.voir + '?' + q.toString(), '_blank', 'noopener'); }
+  else if (s.gfv) window.open(s.gfv, '_blank', 'noopener');
+};
 RN.maj = async () => { try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.update().catch(() => { }))); } } catch (x) { } location.replace(location.pathname + '?v=' + Date.now() + location.hash); };
 RN.go = (t, noScroll) => {
   if (t === 'bureau' && !M.bureau) t = 'accueil';
@@ -2765,7 +2778,7 @@ RN.detail = id => {
     else if (p && p.a === 'inscription') h += '<div class="card ann" style="margin-top:14px;box-shadow:none"><b>⏳ Inscription envoyée</b><div class="mute">Elle sera confirmée ici d’ici quelques minutes.</div></div>';
     else if (p && p.a === 'desinscription') h += '<div class="card ann" style="margin-top:14px;box-shadow:none"><b>⏳ Désinscription envoyée</b></div>';
     else if (ins) h += '<div class="card ann" style="margin-top:14px;box-shadow:none"><b>✅ Vous êtes inscrit(e)</b><div class="mute">' + (info.acc ? '+ ' + info.acc + ' accompagnant' + (info.acc > 1 ? 's' : '') + ' · ' : '') + (info.cov === 'propose' ? '🚗 Vous proposez ' + (info.places || 1) + ' place(s) en covoiturage' : info.cov === 'cherche' ? '🙋 Vous cherchez un covoiturage' : 'Pas de covoiturage') + '</div><div class="btns"><button class="btn s" onclick="RN.ics(\'' + id + '\')">📅 Ajouter à mon agenda</button><button class="btn s" onclick="RN.inscrire(\'' + id + '\',1)">✏️ Modifier</button><button class="btn s d" onclick="RN.desins(\'' + id + '\')">Me désinscrire</button></div></div>';
-    else h += '<div class="btns"><button class="btn p" onclick="RN.inscrire(\'' + id + '\')">' + (r === 0 ? '⏳ Liste d’attente' : '✋ Je m’inscris') + '</button><button class="btn" onclick="RN.ics(\'' + id + '\')">📅 Agenda</button></div>';
+    else h += '<div class="btns"><button class="btn p" onclick="RN.inscrire(\'' + id + '\')">' + (r === 0 ? '⏳ Liste d’attente' : '✋ Je m’inscris') + '</button><button class="btn" onclick="RN.ics(\'' + id + '\')">📅 Agenda</button>' + (s.gf || s.gfv ? '<button class="btn" onclick="RN.gform(\'' + id + '\')">📝 Formulaire Google</button>' : '') + '</div>' + (s.gf ? '<div class="mute" style="margin-top:6px">Votre inscription est enregistrée dans le formulaire Google de la sortie, avec votre fiche déjà remplie.</div>' : '');
     const cov = s.cov || [];
     h += '<h3>🚗 Covoiturage</h3><div class="mute">' + (cov.length ? cov.map(c => E(c.n) + (c.t === 'propose' ? ' propose ' + (c.p || 1) + ' place' + ((c.p || 1) > 1 ? 's' : '') : ' cherche une place') + (c.de ? ' depuis ' + E(c.de) : '')).join(' · ') : 'Personne pour l’instant : proposez ou demandez une place en vous inscrivant.') + '</div><div class="mute" style="margin-top:4px;font-size:12px">L’association ne rembourse pas de frais kilométriques : le covoiturage s’organise entre adhérents, contactez-vous à la sortie ou via le bureau.</div>';
     if (s.photos) h += '<div class="btns"><a class="btn o s" target="_blank" rel="noopener" href="' + E(s.photos) + '">📸 Déposer mes photos</a></div>';
@@ -2800,7 +2813,8 @@ RN.inscrire = (id, modif) => {
     if (!$('#i-ok').checked) return toast('☝️ Merci de cocher les consignes de sécurité');
     const c = document.querySelector('input[name=cov]:checked'), o = { acc: +$('#i-acc').value || 0, cov: c ? c.value : '', places: c && c.value === 'propose' ? +$('#i-places').value : 0, t: $('#i-mot').value.trim(), modif: !!modif };
     $('#i-go').disabled = true;
-    const r = await send('inscription', id, o, 'Inscription : ' + s.titre + ' (' + fd(s.date) + ')', 'Bonjour,\n\nJe m’inscris à la sortie « ' + s.titre + ' » du ' + fdl(s.date) + '.' + (o.acc ? '\nJe viens avec ' + o.acc + ' personne(s).' : '') + (o.cov === 'propose' ? '\nJe propose ' + o.places + ' place(s) en covoiturage.' : o.cov === 'cherche' ? '\nJe cherche un covoiturage.' : '') + (o.t ? '\n' + o.t : ''));
+    const g = await sendGf(s, o);
+    const r = (!C.demandes || !C.demandes.url) && g ? (() => { const l = pend(); l.push({ a: 'inscription', s: id, t: Date.now(), d: o, n: M.cmd.length }); setPend(l); return true; })() : await send('inscription', id, o, 'Inscription : ' + s.titre + ' (' + fd(s.date) + ')', 'Bonjour,\n\nJe m’inscris à la sortie « ' + s.titre + ' » du ' + fdl(s.date) + '.' + (o.acc ? '\nJe viens avec ' + o.acc + ' personne(s).' : '') + (o.cov === 'propose' ? '\nJe propose ' + o.places + ' place(s) en covoiturage.' : o.cov === 'cherche' ? '\nJe cherche un covoiturage.' : '') + (o.t ? '\n' + o.t : ''));
     if (r) { if (r !== 'mail' && !modif) confettis(); toast(r === 'mail' ? 'Envoyez l’e-mail pour confirmer' : modif ? '✅ Modification envoyée' : '🎉 Inscription envoyée, merci !', 3500); entete(); RN.go(TAB, true); RN.detail(id); } else $('#i-go').disabled = false;
   };
 };

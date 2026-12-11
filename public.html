@@ -100,7 +100,7 @@
       return '<div style="margin-top:6px;font-size:13px;font-weight:700;border-radius:9px;padding:6px 9px;background:' + (ok ? '#dcefd9;color:#2e7d32' : at ? '#fbefc9;color:#7a5800' : '#eef1e3;color:#4a5530') + '">' + (ok ? '✅ Inscription confirmée' : at ? '⏳ Sur la liste d’attente' : '⏳ Demande envoyée — confirmation sous peu (e-mail)') + ' · ' + es(x.prenom) + '</div>'; }).join('');
   }
   function inscForm(p, s, card) {
-    var F = p.inscForm, old = card.querySelector('.pinsf'); if (old) { old.remove(); return; }
+    var F = p.inscForm, G = s.gf, old = card.querySelector('.pinsf'); if (old) { old.remove(); return; }
     var f = document.createElement('div'); f.className = 'pdx pinsf'; card.insertAdjacentElement('afterend', f);
     var inp = function (id, l, t, req, ph) { return '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">' + l + (req ? ' *' : '') + '</label><input id="' + id + '" type="' + (t || 'text') + '"' + (ph ? ' placeholder="' + es(ph) + '"' : '') + ' style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box">'; };
     var sel = 'width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit';
@@ -120,9 +120,12 @@
       if (!o.prenom || !o.nom || !o.email || !o.tel) return err('Merci de remplir prénom, nom, e-mail et téléphone.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return err('L’adresse e-mail ne semble pas valide.');
       if (!v('pi-g')) return err('Merci de cocher l’accord sur l’utilisation des informations.');
-      var fd = new URLSearchParams(); fd.append('entry.' + F.e.code, 'public'); fd.append('entry.' + F.e.action, 'insc_public'); fd.append('entry.' + F.e.sortie, s.id); fd.append('entry.' + F.e.detail, JSON.stringify(o)); fd.append('entry.' + F.e.nom, o.prenom + ' ' + o.nom);
+      var sends = [];
+      if (G) { var g = new URLSearchParams(), gv = { nom: o.nom, prenom: o.prenom, email: o.email, tel: o.tel, nb: v('pi-m') ? '1' : '0', rem: ['Inscrit(e) depuis la page publique', o.acc ? 'avec ' + o.acc + ' personne(s) en plus' : '', o.cov === 'propose' ? 'propose des places en covoiturage' : o.cov === 'cherche' ? 'cherche un covoiturage' : '', o.t].filter(Boolean).join(' — ') };
+        Object.keys(G.e).forEach(function (k) { if (gv[k]) g.append('entry.' + G.e[k], gv[k]); }); sends.push(fetch(G.url, { method: 'POST', mode: 'no-cors', body: g })); }
+      if (F) { var fd = new URLSearchParams(); fd.append('entry.' + F.e.code, 'public'); fd.append('entry.' + F.e.action, 'insc_public'); fd.append('entry.' + F.e.sortie, s.id); fd.append('entry.' + F.e.detail, JSON.stringify(o)); fd.append('entry.' + F.e.nom, o.prenom + ' ' + o.nom); sends.push(fetch(F.url, { method: 'POST', mode: 'no-cors', body: fd })); }
       this.disabled = true; var self = this;
-      fetch(F.url, { method: 'POST', mode: 'no-cors', body: fd }).then(function () {
+      Promise.all(sends).then(function () {
         var l = mes().filter(function (x) { return !(x.sid === s.id && x.h === pubH(o.email)); }); l.push({ sid: s.id, h: pubH(o.email), prenom: o.prenom, at: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(l.slice(-30))); } catch (e) { }
         f.innerHTML = '<p style="font-size:16px;margin:0"><b>🎉 Merci ' + es(o.prenom) + ', votre inscription est envoyée !</b></p><p style="margin:6px 0 0">Vous recevrez un e-mail de confirmation dès qu’elle sera enregistrée par l’association. Sur cette page, la sortie affichera « ✅ Inscription confirmée ».</p>';
         var st = card.querySelector('.pst8'); if (st) st.innerHTML = etatHtml(s);
@@ -143,7 +146,7 @@
     var cards = pr.querySelectorAll(':scope > .s');
     p.prochaines.forEach(function (s, i) {
       var c = cards[i]; if (!c || c.getAttribute('data-px')) return; c.setAttribute('data-px', '1');
-      if (p.inscForm && s.id) {
+      if ((p.inscForm || s.gf) && s.id) {
         var lk = c.querySelector('a.b'); if (lk) lk.remove();
         var bi = document.createElement('button'); bi.type = 'button'; bi.className = 'b'; bi.style.cssText = 'border:0;cursor:pointer;font:inherit'; bi.textContent = s.max && s.n >= s.max ? 'Liste d’attente' : 'S’inscrire'; bi.onclick = function () { inscForm(p, s, c); }; c.appendChild(bi);
       }
