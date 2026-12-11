@@ -2687,7 +2687,7 @@ var qrcode = function() {
 /* ---- VERSION : à augmenter à CHAQUE modification, avec une ligne dans CHANGELOG (la plus récente en premier).
    Le même numéro est recopié dans le commentaire en tête du fichier et dans <meta name="app-version">. ---- */
 const CHANGELOG = [
-  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
+  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Parcours : la carte Visorando peut être tournée (nord en haut) ; le tracé rouge est repéré tout seul sur la carte : vignette de la carte autour du tracé dans les listes de l'espace adhérent, dessin du tracé (sans fond IGN) sur la page publique", "Espace adhérent : les grandes cartes sont rangées à part et chargées seulement à l'ouverture d'une sortie (espace plus rapide)", "Inscriptions par formulaire Google depuis la page publique (formulaire dans la page), comme depuis l'espace adhérent ; chaque nouvelle inscription fait sonner la cloche de l'appli (et une notification sur l'appareil) ; confirmation automatique : e-mail à la personne, message dans son espace, « ✅ inscription confirmée » sur la page publique", "Sorties en préparation : case « Date pas encore fixée » avec période envisagée ; elles apparaissent à part dans l'espace (bouton « Ça m'intéresse ») et sur la page publique, sans inscription", "Dates saisies au format français jj/mm/aaaa partout dans l'appli (le calendrier du téléphone inversait jour et mois)", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
   ['2.7', '2026-11-21', ["Subventions : bouton « Courrier » sur chaque dossier, qui rédige tout seul la demande de subvention avec les infos de l'association, le projet, le montant et les chiffres clés de l'année (sorties, déchets ramassés, adhérents, bénévolat)", "4 modèles : demande, relance, remerciement, envoi du compte rendu (CERFA 15059)", "Texte modifiable avant envoi, puis au choix : e-mail au financeur (Gmail de l'asso ou messagerie) ou lettre mise en page à imprimer / enregistrer en PDF", "Liste des pièces à joindre (statuts, PV d'AG, comptes, budget, RIB, CERFA 12156) à cocher"]],
   ['2.6', '2026-11-21', ["Sorties & inscriptions : nouvelle colonne Facebook avec la photo de la publication et un bouton « Voir » pour l'ouvrir", "Fiche de la sortie : la photo de la publication Facebook s'affiche sous le lien (un clic l'ouvre)", "Page publique : les sorties passées sans photo de couverture affichent la photo de leur publication Facebook"]],
   ['2.5', '2026-11-21', ["Lien de la publication Facebook pour chaque sortie : à coller dans la fiche de la sortie ou dans le formulaire Modifier, avec un bouton pour l'ouvrir", "Icône Facebook dans la liste des sorties pour retrouver la publication en un clic", "Le lien Facebook apparaît dans le compte rendu imprimable, l'annonce, le calendrier imprimable et la page publique (« Voir sur Facebook »)"]],
@@ -6300,7 +6300,7 @@ function publicData() {
     total: { sorties: done.length, kg: Math.round(sum(done, sortieKg)), heures: Math.round(sum(done, sortieHeures)), participations: sum(done, sortiePart), communes: Object.keys(byC).length, adherents: db.adherents.filter(a => cotisOf(a, y) || cotisOf(a, y + 1)).length },
     annee: { y, sorties: done.filter(x => yearOf(x.date) === y).length, kg: Math.round(sum(done.filter(x => yearOf(x.date) === y), sortieKg)) },
     communes: Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([c, k]) => ({ c, kg: Math.round(k) })),
-    prochaines: db.sorties.filter(x => x.statut === 'Prévue' && x.date >= today() && x.type !== 'Adhérents' && x.type !== 'Individuelle (déclarée)').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10).map(x => ({ date: x.date, heure: x.heure || '', titre: x.titre, commune: x.commune, rdv: x.rdv || '', duree: x.duree || '', difficulte: x.difficulte || '', places: x.max ? Math.max(0, x.max - (x.inscrits || []).length) : null, inscription: x.formClosed ? '' : (x.formUrl || ''), fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '', type: (x.type || '').split(' (')[0], lieu: x.lieu || '', distance: +x.distance || null, desc: x.description || '', gps: parseGps(x.gps), pc: (o => { if (o) delete o.carte; return o; })(esPc(x.parcours)) })),
+    prochaines: db.sorties.filter(x => x.statut === 'Prévue' && x.date >= today() && x.type !== 'Adhérents' && x.type !== 'Individuelle (déclarée)').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10).map(x => ({ date: x.date, heure: x.heure || '', titre: x.titre, commune: x.commune, rdv: x.rdv || '', duree: x.duree || '', difficulte: x.difficulte || '', places: x.max ? Math.max(0, x.max - (x.inscrits || []).length) : null, inscription: x.formClosed ? '' : (x.formUrl || ''), fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '', type: (x.type || '').split(' (')[0], lieu: x.lieu || '', distance: +x.distance || null, desc: x.description || '', gps: parseGps(x.gps), pc: (o => { if (o) { delete o.carte; delete o.carteMini; } return o; })(esPc(x.parcours)) })),
     dernieres: done.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6).map(x => ({ date: x.date, titre: x.titre, commune: x.commune, kg: Math.round(sortieKg(x)), part: sortiePart(x) })),
     historique: done.filter(x => !x.horsPublic).sort((a, b) => b.date.localeCompare(a.date)).map(x => ({ date: x.date, titre: x.type === 'Individuelle (déclarée)' ? 'Ramassage individuel' : x.titre, commune: x.commune, kg: Math.round(sortieKg(x)), part: sortiePart(x), distance: +x.distance || 0, resume: x.resumePublic || '', album: /^https:\/\//.test(x.albumPublic || '') ? x.albumPublic : '', fb: /^https:\/\//.test(x.facebook || '') ? fbPostUrl(x) : '', img: x.couvId ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.couvId) + '&sz=w1000' : fbThumb(x, true) })) };
 }
@@ -7516,7 +7516,7 @@ function esDocs() {
 function esPc(P) {
   if (!P) return null;
   return { distance: P.distance || null, dureeMin: P.dureeMin || null, dplus: P.dplus || null, dmoins: P.dmoins || null, altMax: P.altMax || null, altMin: P.altMin || null, difficulte: P.difficulte || '', retour: P.retour || '', activite: P.activite || '',
-    url: pcVisoUrl(P), trace: P.trace || '', desc: P.description || '', infos: P.infos || '', points: P.points || [], gpx: P.gpx || null, carte: P.carte || '' };
+    url: pcVisoUrl(P), trace: P.trace || '', desc: P.description || '', infos: P.infos || '', points: P.points || [], gpx: P.gpx || null, carte: P.carte || '', carteMini: P.carteMini || '', traceImg: P.traceImg || '' };
 }
 function espaceCommon() {
   const s = S(), t = today(), y = curYear(), E = ES(), b = s.bank || {};
@@ -7687,6 +7687,7 @@ async function esFetch(quiet) {
       if (E.seen.includes(resp.responseId)) continue; E.seen.push(resp.responseId);
       const code = val(resp, 'code'), action = val(resp, 'action'), sortie = val(resp, 'sortie') || '-', detail = val(resp, 'detail') || '-';
       if (action === 'test') { test = true; E.testOk = new Date().toISOString(); continue; }
+      if (action === 'insc_public' && code === 'public') { let o = {}; try { o = JSON.parse(detail); } catch (e) { } const sp = byId('sorties', sortie); if (sp && aFixer(sp)) { jr(null, 'inscription (page publique)', sp.titre + ' : date pas encore fixée, demande ignorée', false); continue; } esInscPublique(o, sortie, resp, jr); n++; continue; }
       if (action === 'adhesion' && code === 'public') { let o = {}; try { o = JSON.parse(detail); } catch (e) { } if (E.adhesionPublique === false) { jr(null, 'adhésion', 'Formulaire d\'adhésion désactivé : demande ignorée', false); continue; } jr(null, 'adhésion en ligne', esAdhesionPublique(o, resp)); n++; continue; }
       const [lid, sig] = code.split('.'), a = map[lid];
       if (!a || !sig || (await sha256('rn-espace-sig|' + a.espaceKey + '|' + action + '|' + sortie + '|' + detail)).slice(0, 24) !== sig) { jr(a, action, 'Demande ignorée : lien inconnu ou signature incorrecte (' + (val(resp, 'nom') || '?') + ')', false); continue; }
@@ -7931,7 +7932,8 @@ function pubEnhance() {
     if (st) h += '<div class="pst">' + st + '</div>';
     if (s.type || s.lieu || s.rdv || s.duree) h += '<p>' + [s.type && '👥 ' + es(s.type), s.lieu && '🌲 ' + es(s.lieu), s.rdv && '📍 Rendez-vous : ' + es(s.rdv), s.duree && '⏱️ Environ ' + nf.format(s.duree) + ' h'].filter(Boolean).join('<br>') + '</p>';
     if (!P.gpx && P.url) h += '<a class="pvis" target="_blank" rel="noopener" href="' + es(P.url) + '" style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3dfcf;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;color:#2f3b1a;font-weight:700"><span style="font-size:28px">🗺️</span><span style="flex:1">Voir la carte avec le tracé du parcours<br><small style="font-weight:400;color:#777">sur Visorando (carte IGN, profil, fiche à imprimer)</small></span><span style="font-size:22px">›</span></a>';
-    h += '<div class="pmap"></div>' + profil(P.gpx);
+    if (!P.gpx && P.traceImg) h += '<div style="background:#fff;border:1px solid #e3dfcf;border-radius:12px;padding:10px;margin:8px 0;text-align:center"><img src="' + P.traceImg + '" alt="Tracé du parcours" style="max-width:100%;max-height:300px"><div style="font-size:12px;color:#777;margin-top:4px">Le tracé du parcours' + (P.retour === 'Oui' ? ' (boucle)' : '') + '. 📍 Le point bleu sur la carte ci-dessous : le rendez-vous.</div></div>';
+    h += '<div class="pmap"' + (!P.gpx && P.traceImg ? ' style="height:220px"' : '') + '></div>' + profil(P.gpx);
     if (s.desc) h += '<h4>Infos pratiques</h4><p>' + es(s.desc) + '</p>';
     if (P.desc) h += '<h4>Le parcours</h4><p>' + es(P.desc) + '</p>';
     if (P.points && P.points.length) h += '<h4>Points de passage</h4><div class="ppt">' + P.points.map(function (p) { return '<div><b>' + es(p.nom) + '</b> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</a>' + (p.alt != null ? ' · ' + p.alt + ' m' : '') + '</div>'; }).join('') + '</div>';
@@ -7970,15 +7972,68 @@ function pubEnhance() {
         .catch(function () { msg.style.color = '#b3261e'; msg.textContent = 'Envoi impossible : vérifiez la connexion internet.'; f.querySelector('#af-ok').disabled = false; });
     };
   }
+
+  var fnv36 = function (t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+  var pubH = function (e) { return fnv36('rn-pub|' + String(e || '').trim().toLowerCase()); };
+  var LS = 'rn_pub_insc', mes = function () { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } };
+  function etatHtml(s) {
+    var l = mes().filter(function (x) { return x.sid === s.id; }); if (!l.length) return '';
+    return l.map(function (x) { var ok = (s.ok || []).indexOf(x.h) >= 0, at = (s.att || []).indexOf(x.h) >= 0;
+      return '<div style="margin-top:6px;font-size:13px;font-weight:700;border-radius:9px;padding:6px 9px;background:' + (ok ? '#dcefd9;color:#2e7d32' : at ? '#fbefc9;color:#7a5800' : '#eef1e3;color:#4a5530') + '">' + (ok ? '✅ Inscription confirmée' : at ? '⏳ Sur la liste d’attente' : '⏳ Demande envoyée — confirmation sous peu (e-mail)') + ' · ' + es(x.prenom) + '</div>'; }).join('');
+  }
+  function inscForm(p, s, card) {
+    var F = p.inscForm, old = card.querySelector('.pinsf'); if (old) { old.remove(); return; }
+    var f = document.createElement('div'); f.className = 'pdx pinsf'; card.insertAdjacentElement('afterend', f);
+    var inp = function (id, l, t, req, ph) { return '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">' + l + (req ? ' *' : '') + '</label><input id="' + id + '" type="' + (t || 'text') + '"' + (ph ? ' placeholder="' + es(ph) + '"' : '') + ' style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box">'; };
+    var sel = 'width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit';
+    var full = s.max && s.n >= s.max;
+    f.innerHTML = '<b>✋ Inscription : ' + es(s.titre) + '</b>' + (full ? '<div style="font-size:13px;color:#7a5800;margin-top:4px">La sortie est complète : vous serez sur la liste d’attente.</div>' : '') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">' + inp('pi-p', 'Prénom', '', 1) + inp('pi-n', 'Nom', '', 1) + '</div>' + inp('pi-e', 'E-mail', 'email', 1, 'pour recevoir la confirmation') + inp('pi-t', 'Téléphone', 'tel', 1, 'en cas de changement le jour J') +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Personnes qui viennent avec vous</label><select id="pi-a" style="' + sel + '">' + [0, 1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">' + (n ? '+ ' + n : 'Je viens seul(e)') + '</option>'; }).join('') + '</select>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Covoiturage</label><select id="pi-c" style="' + sel + '"><option value="">Je viens par mes propres moyens</option><option value="propose">🚗 Je propose des places</option><option value="cherche">🙋 Je cherche une place</option></select>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Un mot (facultatif)</label><input id="pi-x" style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box" maxlength="200">' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="pi-m"> J’inscris un(e) mineur(e) (il/elle vient accompagné(e) d’un adulte)</label>' +
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px"><input type="checkbox" id="pi-g"> <span>J’accepte que ces informations servent uniquement à l’organisation de la sortie *</span></label>' +
+      '<div class="plk"><button type="button" id="pi-ok" style="background:#d0743c;color:#fff;border:0">Envoyer mon inscription</button></div><p id="pi-msg" style="font-size:13px;color:#777;margin-top:8px">Vous recevrez un e-mail de confirmation. Pinces, sacs et gants sont fournis.</p>';
+    f.querySelector('#pi-ok').onclick = function () {
+      var v = function (id) { var x = f.querySelector('#' + id); return x.type === 'checkbox' ? x.checked : x.value.trim(); }, msg = f.querySelector('#pi-msg');
+      var o = { prenom: v('pi-p'), nom: v('pi-n'), email: v('pi-e'), tel: v('pi-t'), acc: +v('pi-a') || 0, cov: v('pi-c'), t: (v('pi-m') ? 'Inscription d’un(e) mineur(e). ' : '') + v('pi-x') };
+      var err = function (t) { msg.style.color = '#b3261e'; msg.textContent = t; };
+      if (!o.prenom || !o.nom || !o.email || !o.tel) return err('Merci de remplir prénom, nom, e-mail et téléphone.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return err('L’adresse e-mail ne semble pas valide.');
+      if (!v('pi-g')) return err('Merci de cocher l’accord sur l’utilisation des informations.');
+      var fd = new URLSearchParams(); fd.append('entry.' + F.e.code, 'public'); fd.append('entry.' + F.e.action, 'insc_public'); fd.append('entry.' + F.e.sortie, s.id); fd.append('entry.' + F.e.detail, JSON.stringify(o)); fd.append('entry.' + F.e.nom, o.prenom + ' ' + o.nom);
+      this.disabled = true; var self = this;
+      fetch(F.url, { method: 'POST', mode: 'no-cors', body: fd }).then(function () {
+        var l = mes().filter(function (x) { return !(x.sid === s.id && x.h === pubH(o.email)); }); l.push({ sid: s.id, h: pubH(o.email), prenom: o.prenom, at: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(l.slice(-30))); } catch (e) { }
+        f.innerHTML = '<p style="font-size:16px;margin:0"><b>🎉 Merci ' + es(o.prenom) + ', votre inscription est envoyée !</b></p><p style="margin:6px 0 0">Vous recevrez un e-mail de confirmation dès qu’elle sera enregistrée par l’association. Sur cette page, la sortie affichera « ✅ Inscription confirmée ».</p>';
+        var st = card.querySelector('.pst8'); if (st) st.innerHTML = etatHtml(s);
+      }).catch(function () { err('Envoi impossible : vérifiez la connexion internet.'); self.disabled = false; });
+    };
+  }
+  function projets(p) {
+    var pr = document.getElementById('pr'); if (!pr || !p.projets || !p.projets.length || document.getElementById('projets')) return;
+    var sec = document.createElement('div'); sec.id = 'projets'; sec.style.marginTop = '18px';
+    sec.innerHTML = '<h3 style="margin:0 0 4px;color:#3b4d1d">🗓️ En préparation — dates à définir</h3><p style="font-size:13px;color:#777;margin:0 0 8px">Les sorties que nous préparons : les dates seront annoncées ici.</p>' + p.projets.map(function (s) { var line = [s.distance && nf.format(s.distance) + ' km', s.dplus && s.dplus + ' m D+', dur(s.dureeMin), s.difficulte].filter(Boolean).join(' · ');
+      return '<div class="s" style="align-items:flex-start"><div class="d" style="background:#dcebf7;color:#1f6fa8;font-size:20px">📌<br><small style="font-size:11px">à définir</small></div><div style="flex:1"><b>' + es(s.titre) + '</b><br><small>' + es(s.periode) + ' · ' + es(s.commune) + (line ? ' · ' + es(line) : '') + '</small>' + (s.traceImg ? '<img src="' + s.traceImg + '" alt="Tracé" loading="lazy" style="display:block;width:100%;max-width:320px;height:90px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;box-sizing:border-box">' : '') + (s.url ? '<div class="plk"><a target="_blank" rel="noopener" href="' + es(s.url) + '">🗺️ Le parcours sur Visorando</a></div>' : '') + '</div></div>'; }).join('');
+    pr.insertAdjacentElement('afterend', sec);
+  }
   function enhance(p) {
     try { adhForm(p); } catch (e) { }
+    try { projets(p); } catch (e) { }
     var pr = document.getElementById('pr'); if (!pr || !p || !p.prochaines) return;
     var cards = pr.querySelectorAll(':scope > .s');
     p.prochaines.forEach(function (s, i) {
       var c = cards[i]; if (!c || c.getAttribute('data-px')) return; c.setAttribute('data-px', '1');
+      if (p.inscForm && s.id) {
+        var lk = c.querySelector('a.b'); if (lk) lk.remove();
+        var bi = document.createElement('button'); bi.type = 'button'; bi.className = 'b'; bi.style.cssText = 'border:0;cursor:pointer;font:inherit'; bi.textContent = s.max && s.n >= s.max ? 'Liste d’attente' : 'S’inscrire'; bi.onclick = function () { inscForm(p, s, c); }; c.appendChild(bi);
+      }
+      if (s.id) { var stt = document.createElement('div'); stt.className = 'pst8'; stt.innerHTML = etatHtml(s); (c.children[1] || c).appendChild(stt); }
       var has = s.pc || s.desc || s.lieu || s.rdv || s.gps; if (!has) return;
       var info = c.children[1] || c, line = s.pc ? [s.pc.distance && nf.format(s.pc.distance) + ' km', s.pc.dplus && s.pc.dplus + ' m D+', dur(s.pc.dureeMin), s.pc.difficulte].filter(Boolean).join(' · ') : '';
       var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pdb'; btn.textContent = (s.pc ? '🥾 ' + (line ? line + ' — ' : '') + 'voir le parcours' : 'ℹ️ Voir le détail');
+      if (s.pc && s.pc.traceImg) { var ti = document.createElement('img'); ti.src = s.pc.traceImg; ti.alt = 'Tracé du parcours'; ti.loading = 'lazy'; ti.style.cssText = 'display:block;width:100%;max-width:320px;height:96px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;cursor:pointer;box-sizing:border-box'; ti.onclick = function () { btn.click(); }; info.appendChild(ti); }
       var br = document.createElement('br'); info.appendChild(br); info.appendChild(btn);
       var pn = document.createElement('div'); pn.className = 'pdx'; pn.hidden = true; c.insertAdjacentElement('afterend', pn);
       btn.onclick = function () {
@@ -8322,6 +8377,14 @@ async function esFetchExtra(action, a, sortie, o, resp, jr) {
     if (w >= 0 && !(s.inscrits || []).some(i => i.adherentId === a.id)) { s.attente.splice(w, 1); jr(a, action, s.titre + ' : retiré(e) de la liste d\'attente'); return true; }
     return false;   // désinscription normale ; la promotion se fait après
   }
+  if (action === 'interet') {
+    if (!s) { jr(a, 'intérêt', 'Sortie introuvable', false); return true; }
+    s.interesses = s.interesses || []; const on = o.on !== false;
+    s.interesses = s.interesses.filter(x => x !== a.id); if (on) s.interesses.push(a.id);
+    if (on) notifier('Intéressé(e)', adhName(a) + ' est intéressé(e) par « ' + s.titre + ' » (date à définir)', 'sorties:' + s.id);
+    jr(a, 'intérêt', s.titre + (on ? ' : intéressé(e)' : ' : plus intéressé(e)')); return true;
+  }
+  if (action === 'inscription' && s && aFixer(s)) { jr(a, action, s.titre + ' : date pas encore fixée, inscription ignorée', false); return true; }
   if (action === 'ag') {
     const r = byId('reunions', sortie); if (!r) { jr(a, 'AG', 'Réunion introuvable', false); return true; }
     if (!esDroitVote(a, r)) { jr(a, 'AG', 'Réponse ignorée : cotisation non à jour', false); return true; }
@@ -8357,7 +8420,7 @@ async function esFetchExtra(action, a, sortie, o, resp, jr) {
     h = h.replace('<h3><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3>', '<div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0"><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3><button class="btn s" onclick="esEcrire()"><i class="fa-solid fa-pen"></i> Écrire à un adhérent</button></div>');
     h = h.replace(/<div class="list-li"( style="opacity:\.55")?><input type="checkbox" title="Traité"([^>]*) onchange="esMsgDone\('([^']+)'\)">/g, (m0, op, ck, id) => { const mm = (ES().messages || []).find(x => x.id === id); return '<div class="list-li"' + (op || '') + '><input type="checkbox" title="Traité"' + ck + ' onchange="esMsgDone(\'' + id + '\')">' + (mm && mm.from === 'bureau' ? '<span class="tag b" style="font-size:10px">bureau →</span>' : '<button class="btn s" style="order:9" onclick="esRepondre(\'' + id + '\')"><i class="fa-solid fa-reply"></i> Répondre' + (mm && mm.rep && mm.rep.length ? ' (' + mm.rep.length + ')' : '') + '</button>') ; });
     const k = h.indexOf('<div class="card mt"><div class="bar"><h3 style="margin:0"><i class="fa-solid fa-link"></i>Liens personnels');
-    const extra = '<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3><label class="row small" style="gap:8px"><input type="checkbox"' + (S().rappelAuto ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().rappelAuto=this.checked;save();rappelsAuto()"> <b>Envoyer tout seul un e-mail de rappel aux inscrits la veille de chaque sortie</b></label><p class="small muted">Heure, rendez-vous avec l\'itinéraire, parcours, météo, covoiturage, encadrant et lien de l\'espace. Il part depuis le compte Google connecté, dès qu\'un poste de l\'appli est ouvert la veille (une seule fois par sortie).</p></div>' + esNouveauxCard(w) + esAgCard(w);
+    const extra = '<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3><label class="row small" style="gap:8px"><input type="checkbox"' + (S().rappelAuto ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().rappelAuto=this.checked;save();rappelsAuto()"> <b>Envoyer tout seul un e-mail de rappel aux inscrits la veille de chaque sortie</b></label><p class="small muted">Heure, rendez-vous avec l\'itinéraire, parcours, météo, covoiturage, encadrant et lien de l\'espace. Il part depuis le compte Google connecté, dès qu\'un poste de l\'appli est ouvert la veille (une seule fois par sortie).</p><label class="row small mt" style="gap:8px"><input type="checkbox"' + (S().confirmMail !== false ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().confirmMail=this.checked;save()"> <b>Envoyer un e-mail de confirmation à chaque inscription reçue en ligne</b> (espace adhérent, page publique, formulaires Google des sorties)</label><p class="small muted">Chaque nouvelle inscription fait aussi sonner la cloche <i class="fa-solid fa-bell"></i> en haut de l\'appli (et une notification sur l\'appareil si vous l\'activez), et un message « Inscription confirmée » apparaît dans l\'espace de l\'adhérent.</p></div>' + esNouveauxCard(w) + esAgCard(w);
     return k < 0 ? h + extra : h.slice(0, k) + extra + h.slice(k);
   };
 }
@@ -8385,5 +8448,347 @@ function lienFicheNouvelle() {
   const u = session && db.users.find(x => x.id === session.id); if (!u) return;
   openForm('adherents', null, { nom: '', prenom: '' }, rec => { if (rec && rec.id) lienFicheOk(rec.id); else refresh(); });
 }
+
+/* ===================== v2.8 : carte du parcours redressée (nord en haut), tracé extrait, vignettes ===================== */
+// Matrice de placement de la plus grande image du PDF (pour savoir si la carte est tournée)
+async function pdfImageAngle(lib, page) {
+  const ops = await page.getOperatorList(), O = lib.OPS, st = []; let m = [1, 0, 0, 1, 0, 0], best = null, bestA = 0;
+  const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+  for (let i = 0; i < ops.fnArray.length; i++) {
+    const f = ops.fnArray[i], a = ops.argsArray[i];
+    if (f === O.save) st.push(m.slice()); else if (f === O.restore) m = st.pop() || [1, 0, 0, 1, 0, 0];
+    else if (f === O.transform) m = mul(m, a);
+    else if (f === O.paintImageXObject || f === O.paintJpegXObject || f === O.paintInlineImageXObject) { const area = Math.abs(m[0] * m[3] - m[1] * m[2]); if (area > bestA) { bestA = area; best = m.slice(); } }
+  }
+  if (!best) return 0;
+  // Dans un PDF, l'image est dessinée dans un carré 1×1 retourné verticalement : on mesure l'orientation de son axe « haut »
+  const ang = Math.round(Math.atan2(best[1], best[0]) * 180 / Math.PI / 90) * 90;
+  return ((ang % 360) + 360) % 360;
+}
+function canvasRotate(c, deg) {
+  deg = ((deg % 360) + 360) % 360; if (!deg) return c;
+  const o = document.createElement('canvas'), q = deg === 90 || deg === 270;
+  o.width = q ? c.height : c.width; o.height = q ? c.width : c.height;
+  const x = o.getContext('2d'); x.translate(o.width / 2, o.height / 2); x.rotate(deg * Math.PI / 180); x.drawImage(c, -c.width / 2, -c.height / 2);
+  return o;
+}
+function imgToCanvas(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); res(c); }; i.onerror = () => rej(new Error('Image illisible')); i.src = src; }); }
+// Repère le tracé rouge de Visorando au centre de la carte : boîte, image du tracé seul, vignette de la carte autour du tracé
+function traceProcess(c) {
+  const W = Math.min(720, c.width), r = W / c.width, H = Math.round(c.height * r);
+  const s = document.createElement('canvas'); s.width = W; s.height = H; const sx = s.getContext('2d', { willReadFrequently: true }); sx.drawImage(c, 0, 0, W, H);
+  const d = sx.getImageData(0, 0, W, H).data, red = new Uint8Array(W * H);
+  for (let i = 0, p = 0; p < W * H; p++, i += 4) { const R = d[i], G = d[i + 1], B = d[i + 2]; if (R > 165 && G < 95 && B < 105 && R - G > 100) red[p] = 1; }
+  // composantes connexes (voisinage élargi à 2 pixels pour recoller les morceaux du tracé)
+  const lab = new Int32Array(W * H), comps = []; let n = 0;
+  for (let p = 0; p < W * H; p++) {
+    if (!red[p] || lab[p]) continue; n++; const q = [p]; lab[p] = n; let cnt = 0, x0 = W, y0 = H, x1 = 0, y1 = 0, sxs = 0, sys = 0;
+    while (q.length) { const v = q.pop(), x = v % W, y = (v / W) | 0; cnt++; sxs += x; sys += y; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const k = Y * W + X; if (red[k] && !lab[k]) { lab[k] = n; q.push(k); } } }
+    comps.push({ id: n, cnt, x0, y0, x1, y1, cx: sxs / cnt, cy: sys / cnt });
+  }
+  const big = comps.filter(k => k.cnt >= 40); if (!big.length) return null;
+  // le tracé : la plus grosse forme rouge, en privilégiant le centre de la carte (Visorando centre la carte sur la rando)
+  const score = k => { const dx = (k.cx - W / 2) / W, dy = (k.cy - H / 2) / H; return k.cnt * Math.max(0.15, 1.1 - 2 * Math.sqrt(dx * dx + dy * dy)); };
+  const seed = big.sort((a, b) => score(b) - score(a))[0];
+  // les morceaux voisins (le tracé est parfois coupé par une route ou un nom) : on les rattache s'ils touchent la zone du tracé
+  const kept = [seed]; let grow = true;
+  const near = (k, z) => { const mx = (z.x1 - z.x0) * 0.12 + 8, my = (z.y1 - z.y0) * 0.12 + 8; return k.x1 >= z.x0 - mx && k.x0 <= z.x1 + mx && k.y1 >= z.y0 - my && k.y0 <= z.y1 + my; };
+  let z = { x0: seed.x0, y0: seed.y0, x1: seed.x1, y1: seed.y1 };
+  while (grow) { grow = false; comps.forEach(k => { if (k.cnt >= 25 && !kept.includes(k) && near(k, z) && (k.x1 - k.x0) < W * 0.6 && (k.y1 - k.y0) < H * 0.6) { kept.push(k); z = { x0: Math.min(z.x0, k.x0), y0: Math.min(z.y0, k.y0), x1: Math.max(z.x1, k.x1), y1: Math.max(z.y1, k.y1) }; grow = true; } }); if (kept.length > 12) break; }
+  const keep = new Set(kept.map(k => k.id));
+  let x0 = z.x0, y0 = z.y0, x1 = z.x1, y1 = z.y1;
+  // image du tracé seul (transparente), recadrée
+  const pad = 10, tw = x1 - x0 + 1 + pad * 2, th = y1 - y0 + 1 + pad * 2, t = document.createElement('canvas'); t.width = tw; t.height = th;
+  const tx = t.getContext('2d'), td = tx.createImageData(tw, th);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const k = y * W + x; if (red[k] && keep.has(lab[k])) { const o = ((y - y0 + pad) * tw + (x - x0 + pad)) * 4; td.data[o] = 200; td.data[o + 1] = 32; td.data[o + 2] = 40; td.data[o + 3] = 255; } }
+  tx.putImageData(td, 0, 0);
+  const t2 = document.createElement('canvas'), sc = Math.min(2, 420 / Math.max(tw, th)); t2.width = Math.round(tw * sc); t2.height = Math.round(th * sc);
+  const t2x = t2.getContext('2d'); t2x.imageSmoothingEnabled = true; t2x.filter = 'blur(0.4px)'; t2x.drawImage(t, 0, 0, t2.width, t2.height);
+  const box = { x: x0 / W, y: y0 / H, w: (x1 - x0 + 1) / W, h: (y1 - y0 + 1) / H };
+  // vignette de la carte autour du tracé (format paysage 16/10), à partir de l'image pleine résolution
+  let bx = box.x * c.width, by = box.y * c.height, bw = box.w * c.width, bh = box.h * c.height;
+  const m2 = 0.18; bx -= bw * m2; by -= bh * m2; bw *= 1 + 2 * m2; bh *= 1 + 2 * m2;
+  const ar = 16 / 10; if (bw / bh < ar) { const nw = bh * ar; bx -= (nw - bw) / 2; bw = nw; } else { const nh = bw / ar; by -= (nh - bh) / 2; bh = nh; }
+  if (bw > c.width) { bw = c.width; } if (bh > c.height) { bh = c.height; }
+  bx = Math.max(0, Math.min(c.width - bw, bx)); by = Math.max(0, Math.min(c.height - bh, by));
+  const v = document.createElement('canvas'); v.width = 480; v.height = Math.round(480 * bh / bw); v.getContext('2d').drawImage(c, bx, by, bw, bh, 0, 0, v.width, v.height);
+  return { traceImg: t2.toDataURL('image/png'), traceBox: box, carteMini: v.toDataURL('image/jpeg', 0.58), traceV: 1 };
+}
+async function parcoursCarteTraiter(P, rot) {
+  if (!P || !P.carte) return false;
+  let c = await imgToCanvas(P.carte);
+  if (rot) { c = canvasRotate(c, rot); P.carte = canvasToJpeg(c, 1200, 0.62); c = await imgToCanvas(P.carte); }
+  const r = traceProcess(c); delete P.traceImg; delete P.traceBox; delete P.carteMini;
+  if (r) Object.assign(P, r); P.traceV = 1; return true;
+}
+async function parcoursTourner(sid) {
+  const s = byId('sorties', sid); if (!s || !s.parcours || !s.parcours.carte || !guardW('sorties')) return;
+  try { await parcoursCarteTraiter(s.parcours, 90); log('Sortie', 'Carte du parcours tournée : ' + s.titre, 'sorties:' + sid); save(); refresh(); } catch (e) { toast(e.message, 'e'); }
+}
+// Import : la carte est redressée (nord en haut) et le tracé repéré dès la lecture du PDF
+{
+  const _vr = visoPdfRead;
+  visoPdfRead = async function (file) {
+    const P = await _vr(file);
+    if (P.carte) {
+      try {
+        const lib = await loadPdfJs(), pdf = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+        let ang = 0, bestA = 0;
+        for (let p = 1; p <= Math.min(4, pdf.numPages); p++) { const page = await pdf.getPage(p), ops = await page.getOperatorList(); if (ops.fnArray.some(f => f === lib.OPS.paintImageXObject || f === lib.OPS.paintJpegXObject)) { const a = await pdfImageAngle(lib, page); const vp = page.getViewport({ scale: 1 }); if (vp.width * vp.height > bestA) { bestA = vp.width * vp.height; ang = a; } if (p >= 2) break; } }
+        // l'angle trouvé est celui de l'image sur la page : on tourne dans l'autre sens pour remettre le nord en haut
+        await parcoursCarteTraiter(P, ang ? 360 - ang : 0);
+      } catch (e) { console.warn('Traitement de la carte', e); try { await parcoursCarteTraiter(P, 0); } catch (x) { } }
+    }
+    return P;
+  };
+}
+// Les sorties déjà importées : tracé repéré une fois, tout seul
+let traceMigBusy = false;
+async function traceMigration() {
+  if (traceMigBusy || DEMO || !can('sorties', true) || (db.users.length && !session)) return;
+  const L = db.sorties.filter(s => s.parcours && s.parcours.carte && !s.parcours.traceV); if (!L.length) return;
+  traceMigBusy = true; let n = 0;
+  try { for (const s of L) { try { await parcoursCarteTraiter(s.parcours, 0); n++; } catch (e) { s.parcours.traceV = 1; } } } finally { traceMigBusy = false; }
+  if (n) { save(); if (curView === 'sortie' || curView === 'sorties') refresh(); }
+}
+setTimeout(traceMigration, 15000); setInterval(traceMigration, 10 * 60000);
+// Fiche de la sortie : bouton « Tourner la carte » et aperçu du tracé extrait
+{
+  const _ph = parcoursHtml;
+  parcoursHtml = function (s, w) {
+    let h = _ph(s, w); const P = s.parcours || {};
+    if (P.carte && w) h = h.replace('<button class="btn g" onclick="parcoursDel(', '<button class="btn" onclick="parcoursTourner(\'' + s.id + '\')" title="Si le nord n\'est pas en haut"><i class="fa-solid fa-rotate-right"></i> Tourner la carte</button><button class="btn g" onclick="parcoursDel(');
+    if (P.traceImg) h += '<div class="row mt" style="gap:12px;align-items:center"><img src="' + P.traceImg + '" alt="Tracé" style="width:110px;height:80px;object-fit:contain;background:#f7f5ec;border:1px solid var(--line);border-radius:10px;padding:4px"><span class="small muted">Tracé repéré sur la carte : il illustre la sortie sur la page publique (sans le fond de carte IGN) et la vignette de la carte apparaît dans la liste des sorties de l\'espace adhérent.' + (P.carteMini ? '' : '') + '</span></div>';
+    else if (P.carte && P.traceV) h += '<p class="small muted mt">Le tracé rouge n\'a pas été repéré sur cette carte.</p>';
+    return h;
+  };
+}
+
+
+/* ---- v2.8 : grandes cartes de l'espace dans un Gist à part (chargées seulement quand on ouvre la sortie) ---- */
+{
+  const _c = espaceCommon;
+  espaceCommon = function () {
+    const c = _c(), E = ES();
+    c.sorties.forEach(x => { if (x.pc && x.pc.carte) { x.pc.carteF = 'c-' + x.id + '.txt'; delete x.pc.carte; } });
+    c.cartes = E.cartesGist ? { g: E.cartesGist, o: E.owner || '' } : null;
+    return c;
+  };
+}
+let esCartesBusy = false;
+async function esCartesPush() {
+  const E = ES(); if (!E.on || !E.kc || !ghToken() || DEMO || esCartesBusy) return;
+  const t = today(), L = db.sorties.filter(s => s.statut === 'Prévue' && s.date >= t && s.parcours && s.parcours.carte);
+  E.cartesH = E.cartesH || {}; const kh = hashStr(E.kc), files = {}; let n = 0;
+  esCartesBusy = true;
+  try {
+    const kc = await crypto.subtle.importKey('raw', b64d(E.kc), 'AES-GCM', false, ['encrypt']);
+    for (const s of L) { const h = hashStr(s.parcours.carte) + kh; if (E.cartesH[s.id] !== h || !E.cartesGist) { files['c-' + s.id + '.txt'] = { content: await esEnc(kc, { carte: s.parcours.carte }) }; E.cartesH[s.id] = h; n++; } }
+    Object.keys(E.cartesH).forEach(id => { if (!L.some(s => s.id === id)) { if (E.cartesGist) files['c-' + id + '.txt'] = null; delete E.cartesH[id]; n++; } });
+    if (!n) return;
+    if (!E.cartesGist) {
+      const add = {}; Object.entries(files).forEach(([k, v]) => { if (v) add[k] = v; }); if (!Object.keys(add).length) return;
+      add['lisez-moi.txt'] = { content: "Cartes chiffrées de l'espace adhérent Rando'Nett (illisibles sans le lien personnel)." };
+      const r = await fetch('https://api.github.com/gists', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, ghH()), body: JSON.stringify({ description: "Rando'Nett — cartes de l'espace adhérent (chiffrées)", public: false, files: add }) });
+      if (!r.ok) throw new Error('GitHub : erreur ' + r.status + ' (cartes)'); const j = await r.json(); E.cartesGist = j.id; if (!E.owner && j.owner) E.owner = j.owner.login;
+      save(); espacePush(false);
+    } else {
+      const r = await fetch('https://api.github.com/gists/' + E.cartesGist, { method: 'PATCH', headers: Object.assign({ 'Content-Type': 'application/json' }, ghH()), body: JSON.stringify({ files }) });
+      if (r.status === 404) { E.cartesGist = ''; E.cartesH = {}; save(true); return esCartesPush(); }
+      if (!r.ok) throw new Error('GitHub : erreur ' + r.status + ' (cartes)'); save(true);
+    }
+  } catch (e) { console.warn(e); E.cartesH = {}; }
+  finally { esCartesBusy = false; }
+}
+{ const _ep = espacePush; espacePush = async function (manual) { const r = await _ep(manual); if (r) esCartesPush(); return r; }; }
+
+/* ===================== v2.8 : inscriptions par formulaire Google, notifications et confirmations ===================== */
+const fnv36 = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+const pubH = email => fnv36('rn-pub|' + String(email || '').trim().toLowerCase());
+const insEmail = i => { const a = i.adherentId && byId('adherents', i.adherentId); return (a && a.email) || i.email || ''; };
+const insNom = i => { const a = i.adherentId && byId('adherents', i.adherentId); return a ? adhName(a) : (i.nom || '?'); };
+
+/* ---- Page publique : formulaire d'inscription (passe par le formulaire Google technique) et accusés de confirmation ---- */
+{
+  const _pd = publicData;
+  publicData = function () {
+    const p = _pd(), E = ES();
+    p.inscForm = E.formUrl && E.entries ? { url: E.formUrl, e: E.entries } : null;
+    const L = db.sorties.filter(x => x.statut === 'Prévue' && x.date >= today() && x.type !== 'Adhérents' && x.type !== 'Individuelle (déclarée)').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10);
+    (p.prochaines || []).forEach((x, k) => { const s = L[k]; if (!s || s.titre !== x.titre) return; x.id = s.id; x.ok = (s.inscrits || []).map(insEmail).filter(Boolean).map(pubH); x.att = (s.attente || []).map(insEmail).filter(Boolean).map(pubH); x.n = (s.inscrits || []).length; x.max = +s.max || null; });
+    return p;
+  };
+}
+function esInscPublique(o, sid, resp, jr) {
+  const s = byId('sorties', sid); if (!s) { jr(null, 'inscription (page publique)', 'Sortie introuvable', false); return; }
+  if (s.statut !== 'Prévue') { jr(null, 'inscription (page publique)', s.titre + ' : sortie ' + (s.statut || '').toLowerCase() + ', demande ignorée', false); return; }
+  const prenom = String(o.prenom || '').trim().slice(0, 60), nom = String(o.nom || '').trim().slice(0, 60), email = String(o.email || '').trim().slice(0, 120), tel = String(o.tel || '').trim().slice(0, 30);
+  if (!prenom || !nom) { jr(null, 'inscription (page publique)', 'Demande incomplète', false); return; }
+  s.inscrits = s.inscrits || []; s.attente = s.attente || [];
+  const a = db.adherents.find(x => (email && norm(x.email) === norm(email)) || (norm(x.nom) === norm(nom) && norm(x.prenom) === norm(prenom)));
+  const same = i => (a && i.adherentId === a.id) || (!i.adherentId && ((email && norm(i.email) === norm(email)) || norm(i.nom) === norm(prenom + ' ' + nom)));
+  const base = { acc: Math.max(0, Math.min(10, +o.acc || 0)), cov: ['propose', 'cherche'].includes(o.cov) ? o.cov : '', places: +o.places || 0 };
+  const deja = s.inscrits.find(same) || s.attente.find(same);
+  if (deja) { Object.assign(deja, base); if (tel && !deja.tel && !deja.adherentId) deja.tel = tel; jr(a, 'inscription (page publique)', s.titre + ' : déjà inscrit(e), demande mise à jour'); return; }
+  const rec = Object.assign({ id: uid(), present: false, enLigne: true, auto: true, at: (resp && resp.createTime) || new Date().toISOString(), note: 'Inscrit(e) depuis la page publique' + (o.t ? ' — ' + String(o.t).slice(0, 200) : '') + (o.responsable ? ' — responsable légal : ' + String(o.responsable).slice(0, 120) : '') }, base,
+    a ? { adherentId: a.id } : { nom: (prenom + ' ' + nom.toUpperCase()).trim(), email, tel });
+  if (s.max && s.inscrits.length >= +s.max) { s.attente.push(rec); jr(a, 'inscription (page publique)', (a ? adhName(a) : rec.nom) + ' → liste d\'attente : ' + s.titre); }
+  else { s.inscrits.push(rec); jr(a, 'inscription (page publique)', (a ? adhName(a) : rec.nom) + ' → ' + s.titre + ' (' + fd(s.date) + ')'); }
+  log('Inscription', (a ? adhName(a) : rec.nom) + ' → ' + s.titre + ' (page publique)', 'sorties:' + s.id);
+}
+
+/* ---- Notifications dans l'appli (cloche) et sur l'appareil ---- */
+const NOTIFS = () => (ES().notifs = ES().notifs || []);
+function notifier(titre, txt, ctx) {
+  const L = NOTIFS(); L.unshift({ id: uid(), at: new Date().toISOString(), titre, txt, ctx: ctx || '', lu: false }); if (L.length > 150) L.length = 150;
+  notifBadge(true);
+}
+function sysNotif(n) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opt = { body: n.txt, icon: 'icon-192.png', badge: 'icon-192.png', tag: n.id, data: { url: location.href.split('#')[0] + (n.ctx ? '#' + n.ctx.replace(':', '/') : '') } };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(n.titre, opt)).catch(() => { try { new Notification(n.titre, opt); } catch (e) { } });
+    else new Notification(n.titre, opt);
+  } catch (e) { }
+}
+function notifBadge(fromHere) {
+  const L = NOTIFS(), nb = L.filter(n => !n.lu).length;
+  let b = document.getElementById('notif-btn');
+  if (!b) { const uc = document.getElementById('user-chip'); if (!uc) return; uc.insertAdjacentHTML('beforebegin', '<button class="btn g" id="notif-btn" onclick="notifListe()" title="Notifications" style="position:relative"><i class="fa-solid fa-bell"></i><span id="notif-n" style="position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;border-radius:9px;font-size:11px;line-height:17px;min-width:17px;padding:0 4px;display:none"></span></button>'); b = document.getElementById('notif-btn'); }
+  const c = document.getElementById('notif-n'); if (c) { c.textContent = nb > 99 ? '99+' : nb; c.style.display = nb ? '' : 'none'; }
+  // notifications système : celles que CET appareil n'a pas encore annoncées (y compris celles reçues par un autre poste)
+  let vu = []; try { vu = JSON.parse(localStorage.getItem('RN_NOTIF_VU') || '[]'); } catch (e) { }
+  const first = !localStorage.getItem('RN_NOTIF_VU');
+  const neuves = L.filter(n => !n.lu && !vu.includes(n.id) && Date.now() - new Date(n.at) < 6 * 3600000);
+  if (!first) neuves.slice(0, 4).reverse().forEach(n => { sysNotif(n); if (!fromHere) toast('🔔 ' + n.titre + ' : ' + n.txt); });
+  if (fromHere && neuves[0]) toast('🔔 ' + neuves[0].titre + ' : ' + neuves[0].txt, 's');
+  try { localStorage.setItem('RN_NOTIF_VU', JSON.stringify(L.map(n => n.id).slice(0, 200))); } catch (e) { }
+}
+function notifListe() {
+  const L = NOTIFS(), perm = 'Notification' in window ? Notification.permission : 'absent';
+  modal('Notifications', (perm !== 'granted' ? '<div class="alert i"><i class="fa-solid fa-bell"></i><div>' + (perm === 'denied' ? 'Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur (cadenas à gauche de l\'adresse).' : perm === 'absent' ? 'Ce navigateur ne gère pas les notifications.' : 'Recevez une notification sur cet appareil à chaque nouvelle inscription, même quand l\'appli est en arrière-plan. <button class="btn s p" onclick="notifPerm()">Activer sur cet appareil</button>') + '</div></div>' : '') +
+    (L.length ? L.slice(0, 50).map(n => '<div class="list-li" style="cursor:pointer' + (n.lu ? ';opacity:.6' : '') + '" onclick="notifOuvrir(\'' + n.id + '\')"><i class="fa-solid ' + (n.lu ? 'fa-circle-check muted' : 'fa-circle-dot') + '" style="color:' + (n.lu ? '' : 'var(--brand)') + '"></i><div style="flex:1"><b>' + esc(n.titre) + '</b><div class="small">' + esc(n.txt) + '</div></div><span class="small muted">' + fdt(n.at) + '</span></div>').join('') : '<p class="small muted">Aucune notification pour l\'instant.</p>') +
+    '<p class="small muted mt">Pour être prévenu(e) même quand l\'appli est fermée : dans le formulaire Google des demandes, onglet Réponses → ⋮ → « Recevoir des notifications par e-mail pour les nouvelles réponses ».' + (ES().formEdit ? ' <a href="' + esc(ES().formEdit) + '" target="_blank" rel="noopener">Ouvrir le formulaire</a>' : '') + '</p>',
+    '<button class="btn" onclick="notifToutLu()"><i class="fa-solid fa-check-double"></i> Tout marquer comme lu</button><button class="btn" onclick="closeModal()">Fermer</button>', { icon: 'fa-bell' });
+}
+async function notifPerm() { try { const r = await Notification.requestPermission(); if (r === 'granted') { toast('Notifications activées sur cet appareil', 's'); sysNotif({ id: 'test', titre: S().name, txt: 'Les notifications fonctionnent 👍', ctx: '' }); } } catch (e) { } closeModal(); notifListe(); }
+function notifOuvrir(id) { const n = NOTIFS().find(x => x.id === id); if (!n) return; n.lu = true; save(); closeModal(); notifBadge(); if (n.ctx) { const [k, v] = n.ctx.split(':'); go(k === 'sorties' ? 'sortie:' + v : n.ctx); } }
+function notifToutLu() { NOTIFS().forEach(n => n.lu = true); save(); closeModal(); notifBadge(); }
+
+/* ---- Tâche de fond : chaque nouvelle inscription en ligne est notifiée puis confirmée (espace + e-mail) ---- */
+function confirmTexte(s, i, rang) {
+  const a = i.adherentId && byId('adherents', i.adherentId), g = parseGps(s.gps), dest = g ? g.join(',') : [s.rdv, s.commune].filter(Boolean).join(', ');
+  return 'Bonjour ' + ((a && a.prenom) || String(i.nom || '').split(' ')[0] || '') + ',\n\n' + (rang ? 'Merci pour votre demande ! La sortie « ' + s.titre + ' » du ' + fdl(s.date) + ' est complète : vous êtes sur la liste d\'attente (n° ' + rang + '). Si une place se libère, vous êtes inscrit(e) automatiquement et prévenu(e).' :
+    '✅ Votre inscription à la sortie « ' + s.titre + ' » du ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + ' est confirmée.') +
+    '\n\n📍 Rendez-vous : ' + (s.rdv || s.commune || '') + (dest ? '\n🚗 Itinéraire : https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) : '') + (pcLine(s) ? '\n🥾 Parcours : ' + pcLine(s) : '') + (+i.acc ? '\n👥 Vous venez avec ' + i.acc + ' personne(s).' : '') + (i.cov === 'propose' ? '\n🚗 Vous proposez ' + (i.places || 1) + ' place(s) en covoiturage.' : i.cov === 'cherche' ? '\n🙋 Vous cherchez un covoiturage : nous vous mettrons en relation.' : '') +
+    '\n\nPinces, sacs et gants sont fournis. Prévoyez de bonnes chaussures, de l\'eau et une tenue adaptée à la météo.' + (a && esLink(a) ? '\n\nVotre espace adhérent (inscriptions, carte, covoiturage) : ' + esLink(a) : '\n\nUn empêchement ? Répondez simplement à cet e-mail.') + '\n\nÀ bientôt !\n' + S().name + (S().phone ? '\n' + S().phone : '');
+}
+let insJobBusy = false;
+async function inscriptionsJob() {
+  if (insJobBusy || DEMO || !db || !db.sorties || (db.users.length && !session) || !can('sorties', true)) return;
+  insJobBusy = true; let chg = false;
+  try {
+    const E = ES(), t = today();
+    if (!E.notifDepuis) { E.notifDepuis = new Date().toISOString(); chg = true; }   // rien d'ancien n'est notifié ni confirmé
+    const L = db.sorties.filter(s => s.date >= t && (s.statut === 'Prévue'));
+    const mailOk = S().confirmMail !== false && S().googleClientId && driveConnected();
+    for (const s of L) {
+      const all = (s.inscrits || []).map(i => [i, 0]).concat((s.attente || []).map((i, k) => [i, k + 1]));
+      for (const [i, rang] of all) {
+        if (!i.enLigne || (i.at || '') < E.notifDepuis) continue;
+        if (!i.notifAt) { i.notifAt = new Date().toISOString(); chg = true; notifier(rang ? 'Liste d\'attente' : 'Nouvelle inscription', insNom(i) + (+i.acc ? ' (+' + i.acc + ')' : '') + ' → ' + s.titre + ' du ' + fd(s.date) + (s.max ? ' · ' + (s.inscrits || []).length + '/' + s.max : ''), 'sorties:' + s.id); }
+        const a = i.adherentId && byId('adherents', i.adherentId);
+        if (a && a.espaceKey && !i.filAt) { i.filAt = new Date().toISOString(); chg = true; (E.messages = E.messages || []).unshift({ id: uid(), at: i.filAt, adherentId: a.id, nom: adhName(a), from: 'bureau', sujet: rang ? 'Liste d\'attente' : 'Inscription confirmée', txt: rang ? '⏳ Vous êtes sur la liste d\'attente (n° ' + rang + ') pour « ' + s.titre + ' » du ' + fdl(s.date) + '. Vous serez inscrit(e) automatiquement si une place se libère.' : '✅ Votre inscription à « ' + s.titre + ' » du ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + ' est confirmée. À bientôt !', done: true }); }
+        const em = insEmail(i);
+        if (mailOk && em && !i.confirmeAt && !i.confirmErr) {
+          try { await gmailSend(em, null, (rang ? 'Liste d\'attente : ' : 'Inscription confirmée : ') + s.titre + ' du ' + fd(s.date), confirmTexte(s, i, rang)); i.confirmeAt = new Date().toISOString(); chg = true; log('E-mail', 'Confirmation d\'inscription envoyée à ' + insNom(i) + ' : ' + s.titre, 'sorties:' + s.id); }
+          catch (e) { if (/40\d/.test(e.message)) { i.confirmErr = e.message.slice(0, 80); chg = true; } console.warn(e); break; }
+        }
+      }
+    }
+  } finally { insJobBusy = false; }
+  if (chg) { save(); espacePush(false); try { publicPush(false); } catch (e) { } }
+  notifBadge();
+}
+setInterval(inscriptionsJob, 45000); setTimeout(inscriptionsJob, 12000);
+// Formulaires Google des sorties : relevés tout seuls toutes les 5 minutes (plus seulement quand la fiche est ouverte)
+setInterval(() => { if (DEMO || !driveConnected() || (db.users.length && !session)) return; db.sorties.filter(s => s.formId && !s.formClosed && s.statut === 'Prévue' && s.date >= today()).forEach(s => formFetch(s.id, true)); }, 5 * 60000);
+// Les inscriptions venues d'un formulaire Google de sortie ont aussi une date (pour la notification et la confirmation)
+{ const _ff = formFetch; formFetch = async function (id, quiet) { const s = byId('sorties', id), before = new Set((s && s.inscrits || []).map(i => i.id)); const r = await _ff.call(this, id, quiet); if (s) { let n = 0; (s.inscrits || []).forEach(i => { if (!before.has(i.id) && !i.at) { i.at = new Date().toISOString(); n++; } }); if (n) { save(true); inscriptionsJob(); } } return r; }; }
+{ const _rn = renderNav; renderNav = function () { _rn.apply(this, arguments); try { notifBadge(); } catch (e) { } }; }
+
+/* ===================== v2.8 : sorties en préparation (date à définir) ===================== */
+ENT.sorties.fields.splice(ENT.sorties.fields.findIndex(f => f.k === 'heure'), 0,
+  { k: 'dateAFixer', l: 'Date pas encore fixée : sortie en préparation (les adhérents la voient, sans inscription)', t: 'chk', full: 1 },
+  { k: 'periode', l: 'Période envisagée (si la date n\'est pas fixée)', ph: 'Ex. printemps 2027, fin mai, un samedi de juin…' });
+const aFixer = s => !!(s && s.dateAFixer && s.statut === 'Prévue');
+const periodeTxt = s => s.periode || ('vers ' + MOIS_FR[+String(s.date).slice(5, 7) - 1] + ' ' + String(s.date).slice(0, 4));
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function projetsPublics(forEspace) {
+  return db.sorties.filter(s => aFixer(s) && !s.horsPublic && (forEspace || (s.type !== 'Adhérents' && s.type !== 'Individuelle (déclarée)'))).sort((a, b) => a.date.localeCompare(b.date)).map(s => {
+    const P = s.parcours || {};
+    return { id: s.id, titre: s.titre, commune: s.commune || '', lieu: s.lieu || '', periode: periodeTxt(s), type: (s.type || '').split(' (')[0], difficulte: P.difficulte || s.difficulte || '', distance: P.distance || +s.distance || null, dplus: P.dplus || null, dureeMin: P.dureeMin || null, url: pcVisoUrl(P), traceImg: P.traceImg || '', carteMini: forEspace ? P.carteMini || '' : '', desc: s.description || '', interet: (s.interesses || []).length };
+  });
+}
+// Espace adhérent : les projets à part, jamais dans les sorties datées
+{
+  const _c = espaceCommon;
+  espaceCommon = function () { const c = _c(); const ids = new Set(db.sorties.filter(aFixer).map(s => s.id)); c.sorties = c.sorties.filter(x => !ids.has(x.id)); c.projets = projetsPublics(true); return c; };
+  const _p = espacePerso;
+  espacePerso = function (a) { const p = _p(a); p.interets = db.sorties.filter(s => aFixer(s) && (s.interesses || []).includes(a.id)).map(s => s.id); return p; };
+}
+// Page publique : idem
+{
+  const _pd = publicData;
+  publicData = function () {
+    const p = _pd(), ids = new Set(db.sorties.filter(aFixer).map(s => s.titre + '|' + s.date));
+    p.prochaines = (p.prochaines || []).filter(x => !ids.has(x.titre + '|' + x.date)); p.projets = projetsPublics(false);
+    return p;
+  };
+}
+// Pas de rappel, pas de liste d'inscription pour une sortie sans date
+{ const _ra = rappelsAuto; rappelsAuto = async function () { const L = db.sorties.filter(aFixer); L.forEach(s => s.__rp = s.rappelAt, s.rappelAt = s.rappelAt || 'date-a-fixer'); try { return await _ra.apply(this, arguments); } finally { L.forEach(s => { if (s.__rp === undefined) delete s.rappelAt; else s.rappelAt = s.__rp; delete s.__rp; }); } }; }
+// Fiche de la sortie : bandeau « en préparation » et adhérents intéressés
+{
+  const _r = VIEWS.sortie.r;
+  VIEWS.sortie.r = function (id) {
+    const h = _r.call(this, id), s = byId('sorties', id); if (!s || !aFixer(s)) return h;
+    const ints = (s.interesses || []).map(x => byId('adherents', x)).filter(Boolean);
+    return '<div class="alert i"><i class="fa-solid fa-calendar-plus"></i><div><b>Sortie en préparation : date à définir</b> (' + esc(periodeTxt(s)) + '). Les adhérents la voient dans leur espace et sur la page publique, sans pouvoir s\'inscrire. Quand la date est fixée : modifiez la sortie, mettez la vraie date et décochez « Date pas encore fixée ».' +
+      (ints.length ? '<br><i class="fa-solid fa-hand"></i> <b>' + ints.length + ' adhérent(s) intéressé(s)</b> : ' + ints.map(a => esc(adhName(a))).join(', ') : '') + '</div></div>' + h;
+  };
+}
+
+/* ===================== v2.8 : saisie des dates au format français (jj/mm/aaaa) ===================== */
+// Le champ date du navigateur suit la langue du téléphone ou de l'ordinateur (mois/jour en anglais) : on affiche toujours jj/mm/aaaa.
+(function () {
+  const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  const isoToFr = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4) : '';
+  const frToIso = t => { const m = String(t || '').trim().match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{2}|\d{4})$/); if (!m) return null; let [, d, mo, y] = m; if (y.length === 2) y = '20' + y; const iso = y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0'); const dt = new Date(iso + 'T12:00'); return !isNaN(dt) && dt.getDate() === +d && dt.getMonth() + 1 === +mo ? iso : null; };
+  const JF = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  function enhance(inp) {
+    if (inp.dataset.fr || inp.closest('.no-fr')) return; inp.dataset.fr = '1';
+    const w = document.createElement('span'); w.className = 'datefr'; w.style.cssText = 'display:flex;gap:6px;align-items:center;position:relative;width:100%';
+    const t = document.createElement('input'); t.type = 'text'; t.inputMode = 'numeric'; t.placeholder = 'jj/mm/aaaa'; t.autocomplete = 'off'; t.style.flex = '1'; t.disabled = inp.disabled; t.readOnly = inp.readOnly; t.value = isoToFr(desc.get.call(inp));
+    const day = document.createElement('small'); day.className = 'muted'; day.style.cssText = 'white-space:nowrap;min-width:34px';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn s'; b.title = 'Choisir dans le calendrier'; b.innerHTML = '<i class="fa-solid fa-calendar-days"></i>'; b.disabled = inp.disabled || inp.readOnly;
+    const showDay = () => { const v = desc.get.call(inp); day.textContent = v ? JF[new Date(v + 'T12:00').getDay()] : ''; };
+    inp.parentNode.insertBefore(w, inp); w.appendChild(t); w.appendChild(day); w.appendChild(b); w.appendChild(inp);
+    inp.style.cssText += ';position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0';
+    inp.tabIndex = -1;
+    Object.defineProperty(inp, 'value', { configurable: true, get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); t.value = isoToFr(v); showDay(); } });
+    const fire = () => { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+    t.addEventListener('input', () => { let v = t.value.replace(/[^\d\/]/g, ''); if (/^\d{2}$/.test(v) || /^\d{2}\/\d{2}$/.test(v)) { if (t.__last && t.__last.length > v.length) { } else v += '/'; } t.__last = v; if (v !== t.value) t.value = v; const iso = frToIso(t.value); if (iso) { desc.set.call(inp, iso); showDay(); fire(); t.style.borderColor = ''; } });
+    t.addEventListener('blur', () => { if (!t.value.trim()) { if (desc.get.call(inp)) { desc.set.call(inp, ''); showDay(); fire(); } t.style.borderColor = ''; return; } const iso = frToIso(t.value); if (!iso) { t.style.borderColor = 'var(--err,#c0392b)'; toast('Date à écrire jour/mois/année, par ex. 20/03/2027', 'w'); } else t.value = isoToFr(iso); });
+    b.addEventListener('click', () => { try { inp.style.pointerEvents = 'auto'; inp.showPicker(); } catch (e) { inp.focus(); } setTimeout(() => inp.style.pointerEvents = 'none', 400); });
+    inp.addEventListener('change', e => { if (e.isTrusted) { t.value = isoToFr(desc.get.call(inp)); showDay(); } });
+    showDay();
+  }
+  const scan = root => (root.querySelectorAll ? root.querySelectorAll('input[type=date]') : []).forEach(enhance);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('input[type=date]')) enhance(n); else scan(n); } }))).observe(document.documentElement, { childList: true, subtree: true });
+  scan(document);
+})();
+
 try { const vb = document.getElementById('ver-btn'); if (vb) vb.textContent = 'v' + APP_VERSION; } catch (e) { }
 boot();</script></body></html>

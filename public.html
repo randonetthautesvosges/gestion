@@ -50,7 +50,8 @@
     if (st) h += '<div class="pst">' + st + '</div>';
     if (s.type || s.lieu || s.rdv || s.duree) h += '<p>' + [s.type && '👥 ' + es(s.type), s.lieu && '🌲 ' + es(s.lieu), s.rdv && '📍 Rendez-vous : ' + es(s.rdv), s.duree && '⏱️ Environ ' + nf.format(s.duree) + ' h'].filter(Boolean).join('<br>') + '</p>';
     if (!P.gpx && P.url) h += '<a class="pvis" target="_blank" rel="noopener" href="' + es(P.url) + '" style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3dfcf;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;color:#2f3b1a;font-weight:700"><span style="font-size:28px">🗺️</span><span style="flex:1">Voir la carte avec le tracé du parcours<br><small style="font-weight:400;color:#777">sur Visorando (carte IGN, profil, fiche à imprimer)</small></span><span style="font-size:22px">›</span></a>';
-    h += '<div class="pmap"></div>' + profil(P.gpx);
+    if (!P.gpx && P.traceImg) h += '<div style="background:#fff;border:1px solid #e3dfcf;border-radius:12px;padding:10px;margin:8px 0;text-align:center"><img src="' + P.traceImg + '" alt="Tracé du parcours" style="max-width:100%;max-height:300px"><div style="font-size:12px;color:#777;margin-top:4px">Le tracé du parcours' + (P.retour === 'Oui' ? ' (boucle)' : '') + '. 📍 Le point bleu sur la carte ci-dessous : le rendez-vous.</div></div>';
+    h += '<div class="pmap"' + (!P.gpx && P.traceImg ? ' style="height:220px"' : '') + '></div>' + profil(P.gpx);
     if (s.desc) h += '<h4>Infos pratiques</h4><p>' + es(s.desc) + '</p>';
     if (P.desc) h += '<h4>Le parcours</h4><p>' + es(P.desc) + '</p>';
     if (P.points && P.points.length) h += '<h4>Points de passage</h4><div class="ppt">' + P.points.map(function (p) { return '<div><b>' + es(p.nom) + '</b> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + '</a>' + (p.alt != null ? ' · ' + p.alt + ' m' : '') + '</div>'; }).join('') + '</div>';
@@ -89,15 +90,68 @@
         .catch(function () { msg.style.color = '#b3261e'; msg.textContent = 'Envoi impossible : vérifiez la connexion internet.'; f.querySelector('#af-ok').disabled = false; });
     };
   }
+
+  var fnv36 = function (t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+  var pubH = function (e) { return fnv36('rn-pub|' + String(e || '').trim().toLowerCase()); };
+  var LS = 'rn_pub_insc', mes = function () { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } };
+  function etatHtml(s) {
+    var l = mes().filter(function (x) { return x.sid === s.id; }); if (!l.length) return '';
+    return l.map(function (x) { var ok = (s.ok || []).indexOf(x.h) >= 0, at = (s.att || []).indexOf(x.h) >= 0;
+      return '<div style="margin-top:6px;font-size:13px;font-weight:700;border-radius:9px;padding:6px 9px;background:' + (ok ? '#dcefd9;color:#2e7d32' : at ? '#fbefc9;color:#7a5800' : '#eef1e3;color:#4a5530') + '">' + (ok ? '✅ Inscription confirmée' : at ? '⏳ Sur la liste d’attente' : '⏳ Demande envoyée — confirmation sous peu (e-mail)') + ' · ' + es(x.prenom) + '</div>'; }).join('');
+  }
+  function inscForm(p, s, card) {
+    var F = p.inscForm, old = card.querySelector('.pinsf'); if (old) { old.remove(); return; }
+    var f = document.createElement('div'); f.className = 'pdx pinsf'; card.insertAdjacentElement('afterend', f);
+    var inp = function (id, l, t, req, ph) { return '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">' + l + (req ? ' *' : '') + '</label><input id="' + id + '" type="' + (t || 'text') + '"' + (ph ? ' placeholder="' + es(ph) + '"' : '') + ' style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box">'; };
+    var sel = 'width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit';
+    var full = s.max && s.n >= s.max;
+    f.innerHTML = '<b>✋ Inscription : ' + es(s.titre) + '</b>' + (full ? '<div style="font-size:13px;color:#7a5800;margin-top:4px">La sortie est complète : vous serez sur la liste d’attente.</div>' : '') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">' + inp('pi-p', 'Prénom', '', 1) + inp('pi-n', 'Nom', '', 1) + '</div>' + inp('pi-e', 'E-mail', 'email', 1, 'pour recevoir la confirmation') + inp('pi-t', 'Téléphone', 'tel', 1, 'en cas de changement le jour J') +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Personnes qui viennent avec vous</label><select id="pi-a" style="' + sel + '">' + [0, 1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">' + (n ? '+ ' + n : 'Je viens seul(e)') + '</option>'; }).join('') + '</select>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Covoiturage</label><select id="pi-c" style="' + sel + '"><option value="">Je viens par mes propres moyens</option><option value="propose">🚗 Je propose des places</option><option value="cherche">🙋 Je cherche une place</option></select>' +
+      '<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 3px">Un mot (facultatif)</label><input id="pi-x" style="width:100%;padding:9px 10px;border:1px solid #cfc9b0;border-radius:9px;font:inherit;box-sizing:border-box" maxlength="200">' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="pi-m"> J’inscris un(e) mineur(e) (il/elle vient accompagné(e) d’un adulte)</label>' +
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px"><input type="checkbox" id="pi-g"> <span>J’accepte que ces informations servent uniquement à l’organisation de la sortie *</span></label>' +
+      '<div class="plk"><button type="button" id="pi-ok" style="background:#d0743c;color:#fff;border:0">Envoyer mon inscription</button></div><p id="pi-msg" style="font-size:13px;color:#777;margin-top:8px">Vous recevrez un e-mail de confirmation. Pinces, sacs et gants sont fournis.</p>';
+    f.querySelector('#pi-ok').onclick = function () {
+      var v = function (id) { var x = f.querySelector('#' + id); return x.type === 'checkbox' ? x.checked : x.value.trim(); }, msg = f.querySelector('#pi-msg');
+      var o = { prenom: v('pi-p'), nom: v('pi-n'), email: v('pi-e'), tel: v('pi-t'), acc: +v('pi-a') || 0, cov: v('pi-c'), t: (v('pi-m') ? 'Inscription d’un(e) mineur(e). ' : '') + v('pi-x') };
+      var err = function (t) { msg.style.color = '#b3261e'; msg.textContent = t; };
+      if (!o.prenom || !o.nom || !o.email || !o.tel) return err('Merci de remplir prénom, nom, e-mail et téléphone.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) return err('L’adresse e-mail ne semble pas valide.');
+      if (!v('pi-g')) return err('Merci de cocher l’accord sur l’utilisation des informations.');
+      var fd = new URLSearchParams(); fd.append('entry.' + F.e.code, 'public'); fd.append('entry.' + F.e.action, 'insc_public'); fd.append('entry.' + F.e.sortie, s.id); fd.append('entry.' + F.e.detail, JSON.stringify(o)); fd.append('entry.' + F.e.nom, o.prenom + ' ' + o.nom);
+      this.disabled = true; var self = this;
+      fetch(F.url, { method: 'POST', mode: 'no-cors', body: fd }).then(function () {
+        var l = mes().filter(function (x) { return !(x.sid === s.id && x.h === pubH(o.email)); }); l.push({ sid: s.id, h: pubH(o.email), prenom: o.prenom, at: Date.now() }); try { localStorage.setItem(LS, JSON.stringify(l.slice(-30))); } catch (e) { }
+        f.innerHTML = '<p style="font-size:16px;margin:0"><b>🎉 Merci ' + es(o.prenom) + ', votre inscription est envoyée !</b></p><p style="margin:6px 0 0">Vous recevrez un e-mail de confirmation dès qu’elle sera enregistrée par l’association. Sur cette page, la sortie affichera « ✅ Inscription confirmée ».</p>';
+        var st = card.querySelector('.pst8'); if (st) st.innerHTML = etatHtml(s);
+      }).catch(function () { err('Envoi impossible : vérifiez la connexion internet.'); self.disabled = false; });
+    };
+  }
+  function projets(p) {
+    var pr = document.getElementById('pr'); if (!pr || !p.projets || !p.projets.length || document.getElementById('projets')) return;
+    var sec = document.createElement('div'); sec.id = 'projets'; sec.style.marginTop = '18px';
+    sec.innerHTML = '<h3 style="margin:0 0 4px;color:#3b4d1d">🗓️ En préparation — dates à définir</h3><p style="font-size:13px;color:#777;margin:0 0 8px">Les sorties que nous préparons : les dates seront annoncées ici.</p>' + p.projets.map(function (s) { var line = [s.distance && nf.format(s.distance) + ' km', s.dplus && s.dplus + ' m D+', dur(s.dureeMin), s.difficulte].filter(Boolean).join(' · ');
+      return '<div class="s" style="align-items:flex-start"><div class="d" style="background:#dcebf7;color:#1f6fa8;font-size:20px">📌<br><small style="font-size:11px">à définir</small></div><div style="flex:1"><b>' + es(s.titre) + '</b><br><small>' + es(s.periode) + ' · ' + es(s.commune) + (line ? ' · ' + es(line) : '') + '</small>' + (s.traceImg ? '<img src="' + s.traceImg + '" alt="Tracé" loading="lazy" style="display:block;width:100%;max-width:320px;height:90px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;box-sizing:border-box">' : '') + (s.url ? '<div class="plk"><a target="_blank" rel="noopener" href="' + es(s.url) + '">🗺️ Le parcours sur Visorando</a></div>' : '') + '</div></div>'; }).join('');
+    pr.insertAdjacentElement('afterend', sec);
+  }
   function enhance(p) {
     try { adhForm(p); } catch (e) { }
+    try { projets(p); } catch (e) { }
     var pr = document.getElementById('pr'); if (!pr || !p || !p.prochaines) return;
     var cards = pr.querySelectorAll(':scope > .s');
     p.prochaines.forEach(function (s, i) {
       var c = cards[i]; if (!c || c.getAttribute('data-px')) return; c.setAttribute('data-px', '1');
+      if (p.inscForm && s.id) {
+        var lk = c.querySelector('a.b'); if (lk) lk.remove();
+        var bi = document.createElement('button'); bi.type = 'button'; bi.className = 'b'; bi.style.cssText = 'border:0;cursor:pointer;font:inherit'; bi.textContent = s.max && s.n >= s.max ? 'Liste d’attente' : 'S’inscrire'; bi.onclick = function () { inscForm(p, s, c); }; c.appendChild(bi);
+      }
+      if (s.id) { var stt = document.createElement('div'); stt.className = 'pst8'; stt.innerHTML = etatHtml(s); (c.children[1] || c).appendChild(stt); }
       var has = s.pc || s.desc || s.lieu || s.rdv || s.gps; if (!has) return;
       var info = c.children[1] || c, line = s.pc ? [s.pc.distance && nf.format(s.pc.distance) + ' km', s.pc.dplus && s.pc.dplus + ' m D+', dur(s.pc.dureeMin), s.pc.difficulte].filter(Boolean).join(' · ') : '';
       var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pdb'; btn.textContent = (s.pc ? '🥾 ' + (line ? line + ' — ' : '') + 'voir le parcours' : 'ℹ️ Voir le détail');
+      if (s.pc && s.pc.traceImg) { var ti = document.createElement('img'); ti.src = s.pc.traceImg; ti.alt = 'Tracé du parcours'; ti.loading = 'lazy'; ti.style.cssText = 'display:block;width:100%;max-width:320px;height:96px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;cursor:pointer;box-sizing:border-box'; ti.onclick = function () { btn.click(); }; info.appendChild(ti); }
       var br = document.createElement('br'); info.appendChild(br); info.appendChild(btn);
       var pn = document.createElement('div'); pn.className = 'pdx'; pn.hidden = true; c.insertAdjacentElement('afterend', pn);
       btn.onclick = function () {
