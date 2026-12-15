@@ -194,7 +194,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:22px 0}
   <div class="in">
     <div class="who"><div class="logo"><img src="icon-192.png" alt=""></div>
       <div><small id="h-asso">Rando'Nett Hautes Vosges</small><h1 id="h-nom">Mon espace adhérent</h1><div class="sub" id="h-sub"></div></div></div>
-    <div id="h-act" hidden><button onclick="RN.sombre()" title="Mode sombre" aria-label="Mode sombre">🌙</button><button onclick="RN.go('actus')" title="Nouvelles" aria-label="Nouvelles">🔔<span class="n" id="h-n" hidden></span></button><button id="h-moi" onclick="RN.go('fiche')" title="Ma fiche"></button></div>
+    <div id="h-act" hidden><button onclick="RN.sombre()" title="Mode sombre" aria-label="Mode sombre">🌙</button><button onclick="RN.go('notifs')" title="Notifications" aria-label="Notifications">🔔<span class="n" id="h-n" hidden></span></button><button id="h-moi" onclick="RN.go('fiche')" title="Ma fiche"></button></div>
   </div>
   <div class="hchips" id="h-chips"></div>
 </header>
@@ -2570,14 +2570,14 @@ async function load() {
     const ck = await crypto.subtle.importKey('raw', b64d(M.kc), 'AES-GCM', false, ['decrypt']); CK = ck;
     C = await dec(ck, D.c); at = D.at;
   } catch (x) { console.error(x); return fatal('Ce lien n\'ouvre pas les données.', 'Demandez un nouveau lien au bureau de l\'association.'); }
-  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
-  ['faites', 'ins', 'cmd', 'badges', 'fil', 'interets'].forEach(k => { if (!Array.isArray(M[k])) M[k] = []; }); M.insd = M.insd || {}; M.att = M.att || {};
-  setPend(pend().filter(p => p.a === 'inscription' ? !isInsSrv(p.s) && !((M.att || {})[p.s]) || (p.d && p.d.modif) && Date.now() - p.t < 3600000 : p.a === 'desinscription' ? isInsSrv(p.s) : p.a === 'commande' ? M.cmd.length <= (p.n || 0) && Date.now() - p.t < 86400000 : p.a === 'reunion' ? !!(M.bureau && M.bureau.reunions.some(r => r.id === p.s && (r.rep || '') !== (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)'))) : p.a === 'tache' ? !!(M.bureau && M.bureau.taches.some(x => x.id === p.s && x.statut !== (p.d && p.d.statut))) : p.a === 'depot' ? Date.now() - p.t < 86400000 : p.a === 'ag' ? !!(M.ag && M.ag.rep !== (p.d && p.d.rep)) && Date.now() - p.t < 86400000 : p.a === 'vote' ? !!(M.ag && M.ag.vote == null) && Date.now() - p.t < 86400000 : p.a === 'message' ? false : p.a === 'interet' ? (M.interets.includes(p.s) !== !!(p.d && p.d.on)) && Date.now() - p.t < 86400000 : false));
+  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets', 'coin'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
+  ['faites', 'ins', 'cmd', 'badges', 'fil', 'interets', 'coinMoi', 'absents'].forEach(k => { if (!Array.isArray(M[k])) M[k] = []; }); M.insd = M.insd || {}; M.att = M.att || {};
+  setPend(pend().filter(p => p.a === 'inscription' ? !isInsSrv(p.s) && !((M.att || {})[p.s]) || (p.d && p.d.modif) && Date.now() - p.t < 3600000 : p.a === 'desinscription' ? isInsSrv(p.s) : p.a === 'commande' ? M.cmd.length <= (p.n || 0) && Date.now() - p.t < 86400000 : p.a === 'reunion' ? !!(M.bureau && M.bureau.reunions.some(r => r.id === p.s && (r.rep || '') !== (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)'))) : p.a === 'tache' ? !!(M.bureau && M.bureau.taches.some(x => x.id === p.s && x.statut !== (p.d && p.d.statut))) : p.a === 'depot' ? Date.now() - p.t < 86400000 : p.a === 'ag' ? !!(M.ag && M.ag.rep !== (p.d && p.d.rep)) && Date.now() - p.t < 86400000 : p.a === 'vote' ? !!(M.ag && M.ag.vote == null) && Date.now() - p.t < 86400000 : p.a === 'message' ? false : p.a === 'interet' ? (M.interets.includes(p.s) !== !!(p.d && p.d.on)) && Date.now() - p.t < 86400000 : p.a === 'coin' ? !C.coin.some(x => deMoi(x.id) && x.t === (p.d && p.d.t)) && Date.now() - p.t < 86400000 : p.a === 'coin_rep' ? !C.coin.some(x => (x.rep || []).some(r => deMoi(r.id) && r.t === (p.d && p.d.t))) && Date.now() - p.t < 86400000 : false));
   document.title = 'Mon espace — ' + C.nom; $('#h-asso').textContent = C.nom;
   $('#h-act').hidden = false; $('#nav').hidden = false; $('#h-moi').textContent = ((M.prenom || '?')[0] + (M.nom || '?')[0]).toUpperCase();
   $('#foot').innerHTML = E(C.nom) + ' · association loi 1901 · randonnées & ramassage de déchets<br>Mis à jour le ' + E(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a> · 🔒 lien personnel, ne le partagez pas';
   if (!live) toast('Hors connexion : dernières données enregistrées', 4000);
-  entete(); RN.go(TAB, true); checkMaj();
+  entete(); RN.go(TAB, true); checkMaj(); notifSys(); fileQEnvoyer();
 }
 /* Nouvelle version de la page disponible ? (numéro envoyé par l'appli, ou fichier plus récent sur le site) */
 const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
@@ -2600,9 +2600,11 @@ function fatal(t, s, retry) { $('#app').innerHTML = '<div class="card wait"><div
 async function send(action, sortie, detailObj, mailSubj, mailBody) {
   const D = C.demandes;
   if (!D || !D.url || !D.e) {
-    if (!C.email) { toast('Contactez le bureau de l\'association'); return false; }
-    location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(mailSubj) + '&body=' + encodeURIComponent(mailBody + '\n\n' + M.prenom + ' ' + M.nom + (M.numero ? ' (adhérent n° ' + M.numero + ')' : ''));
-    return 'mail';
+    // Réception pas encore activée par le bureau : on garde la demande sur le téléphone, elle partira toute seule (aucun e-mail à envoyer)
+    const q = fileQ(); q.push({ a: action, s: sortie || '-', d: detailObj || null, t: Date.now() }); setFileQ(q);
+    const l = pend(); l.push({ a: action, s: sortie || '-', t: Date.now(), d: detailObj || null, n: M.cmd.length, q: 1 }); setPend(l);
+    setTimeout(() => toast('✅ Demande enregistrée : elle partira automatiquement vers le bureau dès que possible', 4500), 60);
+    return true;
   }
   const s = sortie || '-', d = detailObj ? JSON.stringify(detailObj) : '-';
   const sig = (await sha('rn-espace-sig|' + K + '|' + action + '|' + s + '|' + d)).slice(0, 24);
@@ -2612,6 +2614,14 @@ async function send(action, sortie, detailObj, mailSubj, mailBody) {
   return true;
 }
 
+const fileQ = () => { try { return JSON.parse(localStorage.getItem('rn_es_q_' + ID) || '[]'); } catch (x) { return []; } };
+const setFileQ = l => { try { localStorage.setItem('rn_es_q_' + ID, JSON.stringify(l.slice(-40))); } catch (x) { } };
+async function fileQEnvoyer() {
+  const q = fileQ(); if (!q.length || !C.demandes || !C.demandes.url) return;
+  setFileQ([]); setPend(pend().filter(p => !p.q)); let n = 0;
+  for (const x of q) { const r = await send(x.a, x.s, x.d, '', ''); if (r) n++; }
+  if (n) toast('✈️ ' + n + ' demande(s) en attente envoyée(s) au bureau', 4000);
+}
 /* ---- Formulaire Google de la sortie ---- */
 function gfRem(o) { return ['Inscrit(e) depuis son espace adhérent' + (M.numero ? ' (n° ' + M.numero + ')' : ''), o.acc ? 'avec ' + o.acc + ' personne(s) en plus' : '', o.cov === 'propose' ? 'propose ' + (o.places || 1) + ' place(s) en covoiturage' : o.cov === 'cherche' ? 'cherche un covoiturage' : '', o.t || ''].filter(Boolean).join(' — '); }
 function gfVals(o) { const g = {}; g.nom = M.nom || ''; g.prenom = M.prenom || ''; g.email = M.email || ''; g.tel = M.tel || '-'; g.nb = '0'; g.rem = gfRem(o || {}); return g; }
@@ -2647,14 +2657,15 @@ function entete() {
     p ? '<span class="hc" onclick="RN.detail(\'' + p.id + '\')">📅 ' + (jours(p.date) === 0 ? 'Aujourd’hui' : jours(p.date) === 1 ? 'Demain' : 'Dans ' + jours(p.date) + ' j') + ' : ' + E(p.titre) + '</span>' : '',
     '<span class="hc" onclick="RN.go(\'sorties\')">🥾 ' + fut().length + ' sortie' + (fut().length > 1 ? 's' : '') + ' à venir</span>',
     C.ag ? '<span class="hc" onclick="RN.go(\'ag\')">🏛️ AG le ' + E(fds(C.ag.date)) + '</span>' : '',
+    coinNew() ? '<span class="hc" onclick="RN.go(\'coin\')">🗨️ ' + coinNew() + ' nouveauté' + (coinNew() > 1 ? 's' : '') + ' dans le coin</span>' : '',
     filNew() ? '<span class="hc" onclick="RN.go(\'messages\')">💬 ' + filNew() + ' message' + (filNew() > 1 ? 's' : '') + ' du bureau</span>' : '',
     M.bureau ? '<span class="hc" onclick="RN.go(\'bureau\')">🗂️ Espace bureau</span>' : ''
   ].join('');
-  const n = actus().filter(a => a.d > (localStorage.getItem('rn_es_vu_' + ID) || '')).length + filNew();
+  const n = actus().filter(a => a.d > (localStorage.getItem('rn_es_vu_' + ID) || '')).length + filNew() + coinNew();
   $('#h-n').hidden = !n; $('#h-n').textContent = n;
 }
 const NAVS = () => [['accueil', '🏠', 'Accueil'], ['sorties', '🥾', 'Sorties'], ['carte', '🪪', 'Ma carte'], ['bilan', '♻️', 'Mon bilan'], M.bureau ? ['bureau', '🗂️', 'Bureau'] : null, ['plus', '☰', 'Plus']].filter(Boolean);
-const PLUS = ['plus', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
+const PLUS = ['plus', 'coin', 'notifs', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
 function nav() { $('#nav').innerHTML = NAVS().map(x => '<button class="' + (x[0] === TAB || (x[0] === 'plus' && PLUS.includes(TAB)) ? 'on' : '') + '" onclick="RN.go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + x[2] + '</button>').join(''); }
 window.RN = {};
 RN.gform = id => {
@@ -2672,6 +2683,8 @@ RN.go = (t, noScroll) => {
   ferme(true);
   if (t === 'carte') { const c = $('.carte'); if (c) c.classList.add('flip'); }
   if (t === 'carto') setTimeout(cartoMap, 60);
+  if (t === 'coin') { try { if (!noScroll || !localStorage.getItem('rn_es_coin_prev_' + ID)) localStorage.setItem('rn_es_coin_prev_' + ID, localStorage.getItem('rn_es_coin_' + ID) || ''); localStorage.setItem('rn_es_coin_' + ID, new Date().toISOString()); } catch (x) { } entete(); }
+  if (t === 'notifs') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } }
   if (t === 'actus') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } entete(); }
   if (t === 'messages') { try { localStorage.setItem('rn_es_lu_' + ID, new Date().toISOString()); } catch (x) { } entete(); setTimeout(() => { const f = document.getElementById('fil'); if (f) f.scrollTop = f.scrollHeight; }, 50); }
   setTimeout(() => document.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w), 60);
@@ -2691,6 +2704,84 @@ function cd(s) { const n = Math.max(0, jours(s.date)), P = s.pc || {}; return '<
 
 /* ====================== PAGES ====================== */
 const PAGES = {};
+
+/* ====================== LE COIN (questions, infos…) & NOTIFICATIONS ====================== */
+const CATS = { question: '❓ Question', info: 'ℹ️ Info / bon plan', idee: '💡 Idée', covoit: '🚗 Covoiturage', objet: '🔎 Perdu / trouvé' };
+const deMoi = id => (M.coinMoi || []).includes(id);
+function coinItems() { const L = []; C.coin.forEach(p => { if (!deMoi(p.id)) L.push({ at: p.at, p, r: null }); (p.rep || []).forEach(r => { if (!deMoi(r.id)) L.push({ at: r.at, p, r }); }); }); return L; }
+const coinNew = () => { const v = localStorage.getItem('rn_es_coin_' + ID); if (!v) return 0; return coinItems().filter(x => (x.at || '') > v).length; };
+// Toutes les nouveautés pour moi (réponses du bureau, coin, sorties)
+function nouveautes() {
+  const L = [];
+  (M.fil || []).filter(m => m.de === 'bureau').forEach(m => L.push({ at: m.at, ic: '💬', t: m.sujet || 'Message du bureau', x: m.t, go: "RN.go('messages')" }));
+  coinItems().forEach(x => { const moi = x.r && deMoi(x.p.id); L.push({ at: x.at, ic: x.r ? (x.r.bureau ? '🗂️' : '↩️') : '🗨️', t: x.r ? (moi ? 'Réponse à votre message' : 'Réponse dans le coin') + ' — ' + (x.r.de || '') : (CATS[x.p.cat] || 'Le coin') + ' — ' + (x.p.de || ''), x: x.r ? x.r.t : x.p.t, go: "RN.go('coin')", moi }); });
+  return L.filter(n => n.at).sort((a, b) => b.at.localeCompare(a.at));
+}
+async function notifSys() {
+  const k = 'rn_es_notif_' + ID, vu = localStorage.getItem(k);
+  try { if (!localStorage.getItem('rn_es_coin_' + ID)) localStorage.setItem('rn_es_coin_' + ID, new Date().toISOString()); } catch (x) { }
+  const L = nouveautes(); try { localStorage.setItem(k, L.length ? L[0].at : new Date().toISOString()); } catch (x) { }
+  if (!vu) return;                                                 // première ouverture : on ne ressort pas l'historique
+  const neuves = L.filter(n => n.at > vu).slice(0, 4);
+  if (!neuves.length) return;
+  toast('🔔 ' + neuves[0].t, 4000);
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); neuves.reverse().forEach(n => { const o = { body: String(n.x || '').slice(0, 180), icon: 'espace-192.png', badge: 'espace-192.png', tag: 'rn-es-' + n.at, data: { url: location.href.split('#')[0] + location.hash } }; if (reg) reg.showNotification(n.ic + ' ' + n.t, o); else new Notification(n.ic + ' ' + n.t, o); }); } catch (x) { }
+}
+RN.notifOn = async () => { if (!('Notification' in window)) return toast('Ce téléphone ne gère pas les notifications'); const r = await Notification.requestPermission(); if (r === 'granted') { toast('🔔 Notifications activées'); try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); const o = { body: 'Vous serez prévenu(e) des réponses et des nouveautés.', icon: 'espace-192.png' }; if (reg) reg.showNotification('🔔 ' + C.nom, o); else new Notification('🔔 ' + C.nom, o); } catch (x) { } } else toast('Notifications refusées : autorisez-les dans les réglages du navigateur'); RN.go(TAB, true); };
+function notifBox() {
+  if (!('Notification' in window)) return '';
+  const p = Notification.permission; if (p === 'granted') return '';
+  return '<div class="card ann"><b>🔔 Être prévenu(e) sur ce téléphone</b><div class="mute" style="margin:4px 0 8px">Réponses à vos questions, messages du bureau, nouveautés du coin, date fixée d’une sortie qui vous intéresse.' + (standalone() ? '' : ' Astuce : installez votre espace sur l’écran d’accueil pour être prévenu(e) plus facilement.') + '</div>' + (p === 'denied' ? '<div class="mute">Les notifications sont bloquées : autorisez-les dans les réglages du navigateur pour ce site.</div>' : '<button class="btn p s" onclick="RN.notifOn()">Activer les notifications</button>') + '</div>';
+}
+PAGES.notifs = () => {
+  const vu = localStorage.getItem('rn_es_lu_tout_' + ID) || '', L = nouveautes().slice(0, 40), A = actus().slice(0, 6);
+  try { localStorage.setItem('rn_es_lu_tout_' + ID, new Date().toISOString()); } catch (x) { }
+  return notifBox() + '<div class="card"><h2>🔔 Mes notifications</h2>' + (L.length ? L.map(n => '<div class="row" style="cursor:pointer" onclick="' + n.go + '"><div class="l"><b>' + (n.at > vu ? '<span style="color:var(--orange,#d0743c)">● </span>' : '') + n.ic + ' ' + E(n.t) + '</b><br><span class="mute">' + E(String(n.x || '').slice(0, 140)) + '</span></div><div class="mute" style="white-space:nowrap">' + E(fds(n.at.slice(0, 10))) + '</div></div>').join('') : '<div class="mute">Rien de nouveau pour l’instant.</div>') + '</div>' +
+    (A.length ? '<div class="card"><h2>📣 Les nouvelles</h2>' + A.map(a => '<div class="row"' + (a.on ? ' style="cursor:pointer" onclick="' + a.on + '"' : '') + '><div class="l"><b>' + E(a.t) + '</b>' + (a.x ? '<br><span class="mute">' + E(a.x) + '</span>' : '') + '</div></div>').join('') + '<div class="btns"><button class="btn s" onclick="RN.go(\'actus\')">Toutes les nouvelles</button></div></div>' : '');
+};
+let COINCAT = 'tous';
+PAGES.coin = () => {
+  const P = pend().filter(p => p.a === 'coin' || p.a === 'coin_rep');
+  let h = notifBox() + '<div class="card"><h2>🗨️ Le coin : questions & infos</h2><div class="mute">Posez une question, partagez une info, une idée, un covoiturage, un objet perdu… Tous les adhérents et le bureau peuvent lire et répondre.</div>' +
+    '<label>Type</label><select id="co-c">' + Object.keys(CATS).map(k => '<option value="' + k + '">' + CATS[k] + '</option>').join('') + '<option value="prive">🔒 Question privée au bureau seulement</option></select>' +
+    '<label>Votre message</label><textarea id="co-t" maxlength="1500" placeholder="Ex. Quelqu’un monte depuis Remiremont samedi ?"></textarea><div class="btns"><button class="btn p" id="co-go" onclick="RN.coinGo()">✈️ Publier</button></div></div>';
+  if (P.some(p => p.a === 'coin')) h += P.filter(p => p.a === 'coin').map(p => '<div class="card" style="opacity:.75"><div class="mute">⏳ En cours d’envoi · ' + E((CATS[p.d.cat] || '')) + '</div>' + E(p.d.t) + '</div>').join('');
+  const cats = ['tous'].concat(Object.keys(CATS).filter(k => C.coin.some(p => p.cat === k)));
+  if (cats.length > 2) h += '<div class="btns" style="margin:0 0 8px">' + cats.map(k => '<button class="btn s ' + (COINCAT === k ? 'p' : '') + '" onclick="COINCAT=\'' + k + '\';RN.go(\'coin\',true)">' + (k === 'tous' ? 'Tout' : CATS[k]) + '</button>').join('') + '</div>';
+  const vu = localStorage.getItem('rn_es_coin_prev_' + ID) || '';
+  const L = C.coin.filter(p => COINCAT === 'tous' || p.cat === COINCAT);
+  h += L.length ? L.map(p => {
+    const pr = P.filter(x => x.a === 'coin_rep' && x.d.pid === p.id);
+    return '<div class="card' + (p.pin ? ' ann' : '') + '"><div class="mute">' + (p.pin ? '📌 ' : '') + E(CATS[p.cat] || '') + ' · <b>' + E(p.de || '') + '</b>' + (p.bureau ? ' (bureau)' : '') + (deMoi(p.id) ? ' (vous)' : '') + ' · ' + E(fds(p.at.slice(0, 10))) + (p.at > vu && !deMoi(p.id) ? ' <span style="color:var(--orange,#d0743c);font-weight:700">• nouveau</span>' : '') + '</div><div style="white-space:pre-line;margin:4px 0">' + E(p.t) + '</div>' +
+      (p.rep || []).map(r => '<div style="margin:6px 0 0 10px;padding:7px 10px;border-left:3px solid ' + (r.bureau ? 'var(--green,#56702c)' : 'var(--line)') + ';background:var(--bg);border-radius:0 10px 10px 0"><div class="mute"><b>' + E(r.de || '') + '</b>' + (r.bureau ? ' (bureau)' : '') + (deMoi(r.id) ? ' (vous)' : '') + ' · ' + E(fds(r.at.slice(0, 10))) + (r.at > vu && !deMoi(r.id) ? ' <span style="color:var(--orange,#d0743c);font-weight:700">• nouveau</span>' : '') + '</div><div style="white-space:pre-line">' + E(r.t) + '</div></div>').join('') +
+      pr.map(x => '<div style="margin:6px 0 0 10px;opacity:.7" class="mute">⏳ Votre réponse est en cours d’envoi : ' + E(x.d.t) + '</div>').join('') +
+      '<div class="btns"><button class="btn s" onclick="RN.coinRep(\'' + p.id + '\')">↩️ Répondre</button></div></div>';
+  }).join('') : '<div class="card"><div class="mute">Rien pour l’instant : lancez la discussion !</div></div>';
+  return h;
+};
+RN.coinGo = async () => {
+  const c = $('#co-c').value, t = $('#co-t').value.trim(); if (!t) return toast('Écrivez votre message');
+  $('#co-go').disabled = true;
+  if (c === 'prive') { const r = await send('message', '-', { sujet: 'Question', t }, 'Question — ' + M.prenom + ' ' + M.nom, t); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Question envoyée au bureau, la réponse arrivera dans vos messages'); RN.go('messages'); } else $('#co-go').disabled = false; return; }
+  const r = await send('coin', '-', { cat: c, t }, (CATS[c] || 'Le coin') + ' — ' + M.prenom + ' ' + M.nom, t);
+  if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Publié ! Il apparaîtra pour tout le monde dès que le bureau aura actualisé.', 4500); RN.go('coin', true); } else $('#co-go').disabled = false;
+};
+RN.coinRep = id => {
+  const p = C.coin.find(x => x.id === id); if (!p) return;
+  feuille('<div class="top"><h2>↩️ Répondre</h2><button class="x" onclick="ferme()">×</button></div><div class="mute" style="white-space:pre-line;background:var(--bg);padding:8px 10px;border-radius:10px">' + E(p.de || '') + ' : ' + E(p.t) + '</div><label>Votre réponse</label><textarea id="cr-t" maxlength="1000"></textarea><div class="btns"><button class="btn p" id="cr-go">✈️ Envoyer</button></div>');
+  $('#cr-go').onclick = async () => { const t = $('#cr-t').value.trim(); if (!t) return toast('Écrivez votre réponse'); $('#cr-go').disabled = true; const r = await send('coin_rep', '-', { pid: id, t }, 'Réponse dans le coin — ' + M.prenom + ' ' + M.nom, t); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Réponse envoyée'); RN.go('coin', true); } else $('#cr-go').disabled = false; };
+};
+// Actualisation toute seule toutes les 3 minutes (et au retour sur l'appli) : nouvelles réponses → notification
+let lastPoll = Date.now();
+async function poll() {
+  if (!C || document.hidden) return; lastPoll = Date.now();
+  const a = document.activeElement; if ($('#overlay').classList.contains('on') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
+  try { const r = await fetchData(); if (!r.live) return; const D = JSON.parse(r.txt); if (D.at && D.at !== at) load(); } catch (x) { }
+}
+setInterval(poll, 180000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastPoll > 60000) poll(); });
+
 PAGES.accueil = () => {
   const f = fut(), p = f.find(s => isIns(s.id)) || f[0], tm = totMoi(), co = M.cotis || {}, an = C.an || {}, prev = C.annees.find(x => x.y === (an.y || 0) - 1);
   let h = '';
@@ -2706,14 +2797,14 @@ PAGES.accueil = () => {
   const nIns = fut().filter(s => isIns(s.id)).length;
   h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
     grp('Mon adhésion', '🪪', '#d0743c', [['carte', '🪪', 'Ma carte QR'], ['cotis', '💶', 'Cotisation & RIB'], co.ok && !co.gratuit && co.montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['boutique', '👕', 'Goodies', M.cmd.filter(c => c.statut !== 'Remis').length]]) +
-    grp('La vie de l’asso', '🌲', '#1f6fa8', [['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale', M.ag && M.ag.droit && !M.ag.rep ? 1 : 0] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['materiel', '🧤', 'Matériel']]) +
+    grp('La vie de l’asso', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin : questions & infos', coinNew()], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale', M.ag && M.ag.droit && !M.ag.rep ? 1 : 0] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['materiel', '🧤', 'Matériel']]) +
     grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>';
   if (!standalone() && !localStorage.getItem('rn_es_inst_vu')) h += '<div class="card ann"><b>📲 Installez votre espace sur le téléphone</b><div class="mute">Une icône sur l’écran d’accueil, et votre espace s’ouvre directement, comme une appli.</div><div class="btns"><button class="btn p s" onclick="RN.go(\'installer\')">Installer</button><button class="btn s" onclick="localStorage.setItem(\'rn_es_inst_vu\',1);RN.go(\'accueil\',true)">Plus tard</button></div></div>';
   return h;
 };
 PAGES.plus = () => (C.ag ? '<div class="card ann" style="cursor:pointer" onclick="RN.go(\'ag\')"><b>🏛️ ' + E(C.ag.type) + ' — ' + E(fdl(C.ag.date)) + '</b></div>' : '') + '<div class="grps">' + grp('Mon adhésion', '🪪', '#d0743c', [['cotis', '💶', 'Cotisation & RIB'], (M.cotis || {}).ok && !(M.cotis || {}).gratuit && (M.cotis || {}).montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['carte', '🪪', 'Ma carte QR'], ['boutique', '👕', 'Goodies']]) +
   grp('Sorties', '🥾', '#56702c', [['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['mes', '✅', 'Mes inscriptions'], ['materiel', '🧤', 'Matériel'], ['securite', '⛑️', 'Sécurité']]) +
-  grp('L’association', '🌲', '#1f6fa8', [['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale'] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['signal', '📍', 'Signaler un dépôt']]) +
+  grp('L’association', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin', coinNew()], ['notifs', '🔔', 'Notifications'], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale'] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['signal', '📍', 'Signaler un dépôt']]) +
   grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>' +
   '<div class="card small mute">📱 <b>Astuce</b> : ajoutez cette page à l’écran d’accueil (Safari : Partager → « Sur l’écran d’accueil » ; Chrome : menu ⋮ → « Ajouter à l’écran d’accueil »). <button class="btn s" style="margin-left:6px" onclick="RN.sombre()">🌙 Mode sombre</button></div>';
 
@@ -2911,6 +3002,7 @@ PAGES.bilan = () => {
   if (Object.keys(cat).length) h += '<div class="card"><h2>🧩 Ce que j’ai ramassé</h2>' + donut(cat, 140) + '<div class="mute" style="margin-top:8px">Votre part de la pesée par type de déchets de chaque sortie.</div></div>';
   h += '<div class="card"><h2>🏅 Mes badges</h2><div class="bdg">' + BADGES().map(b => '<div class="bd ' + (b[2] ? '' : 'off') + '"><i>' + b[0] + '</i>' + b[1] + '<small>' + b[3] + '</small></div>').join('') + '</div></div>';
   h += '<div class="card"><h2>📜 Mes participations</h2>' + (m.length ? m.map(s => '<div class="so" onclick="RN.detail(\'' + s.id + '\')"><div class="agd r">' + dd(s.date).getDate() + '<small>' + MO[dd(s.date).getMonth()] + ' ' + s.date.slice(2, 4) + '</small></div><div class="t"><b>' + E(s.titre) + '</b><div class="m"><span>📍 ' + E(s.commune) + '</span>' + (s.distance ? '<span>📏 ' + nf.format(s.distance) + ' km</span>' : '') + '<span>👥 groupe : ' + kg(s.kgTot) + ' à ' + s.part + '</span></div></div><div class="r" style="font-weight:800;color:var(--acc)">' + (s.kg ? kg(s.kg) : '—') + '</div></div>').join('') : '<div class="mute">Aucune participation enregistrée : les présences sont cochées par l’encadrant à chaque sortie.</div>') + '<div class="btns"><button class="btn s" onclick="RN.attest()">🧾 Attestation de bénévolat</button><button class="btn s" onclick="RN.tuile(\'story\')">✨ Mon année en images</button></div></div>';
+  if (M.absents.length) h += '<div class="card"><h2>🚫 Inscrit(e) mais absent(e)</h2><div class="mute" style="margin-bottom:6px">Ces sorties ne sont pas comptées dans votre bilan (pointage validé par le bureau). Une erreur ? Écrivez au bureau.</div>' + M.absents.map(s => '<div class="row"><div class="l">' + E(s.titre) + '</div><div class="mute">' + E(fds(s.date)) + '</div></div>').join('') + '<div class="btns"><button class="btn s" onclick="RN.go(\'messages\')">💬 Écrire au bureau</button></div></div>';
   h += '<div class="card"><h2>🌍 L’association année par année</h2>' + (C.annees.length ? '<div class="chart g">' + C.annees.slice(-8).map(x => '<div class="c"><i style="height:' + Math.max(4, x.kg / Math.max(1, ...C.annees.map(a => a.kg)) * 100) + '%"><b>' + nf.format(x.kg) + '</b></i>' + x.y + '</div>').join('') + '</div><div class="mute" style="margin-top:6px">Kilos ramassés par an. Depuis le début : ' + kg(C.total.kg) + ', ' + C.total.sorties + ' sorties, ' + nf.format(C.total.participations) + ' participations, ' + C.total.communes + ' communes.</div>' : '<div class="mute">—</div>') + '</div>';
   return h;
 };
@@ -2981,7 +3073,7 @@ RN.paye = () => {
 
 /* ---------- Goodies ---------- */
 PAGES.boutique = () => {
-  let h = '<div class="card"><h2>👕 Les goodies de l’association</h2>' + (C.goodies.length ? C.goodies.map(g => '<div class="row"><div class="l"><b>' + E(g.nom) + '</b><br><span class="mute">' + [g.cat, g.tailles.length ? 'tailles ' + g.tailles.join(', ') : '', g.couleurs.join(', '), g.dos ? 'écriture au dos possible' + (g.sup ? ' (+ ' + eur(g.sup) + ')' : '') : ''].filter(Boolean).map(E).join(' · ') + '</span></div><div class="r">' + eur(g.prix) + '<br><button class="btn s p" style="margin-top:4px" onclick="RN.cmd(\'' + g.id + '\')">Commander</button></div></div>').join('') : '<div class="mute">Pas de goodies proposés pour le moment.</div>') + '</div>';
+  let h = '<div class="card"><h2>👕 Les goodies de l’association</h2>' + (C.goodies.length ? C.goodies.map(g => '<div class="row"><div class="l"><b>' + E(g.nom) + '</b><br><span class="mute">' + [g.cat, g.tailles.length ? 'tailles ' + g.tailles.join(', ') : '', g.couleurs.join(', '), g.dos ? 'écriture au dos possible' + (g.sup ? ' (+ ' + eur(g.sup) + ')' : '') : ''].filter(Boolean).map(E).join(' · ') + '</span>' + (g.dispo ? (() => { const L = Object.keys(g.dispo).filter(k => g.dispo[k] > 0); return '<br><span style="font-size:13px;font-weight:600;color:' + (L.length ? 'var(--green,#56702c)' : 'var(--mute,#888)') + '">' + (L.length ? '✅ En stock : ' + L.map(k => E(k === 'Taille unique' ? 'disponible' : k)).join(', ') + ' — remis rapidement' : '📦 Sur commande (délai fournisseur)') + '</span>'; })() : '') + '</div><div class="r">' + eur(g.prix) + '<br><button class="btn s p" style="margin-top:4px" onclick="RN.cmd(\'' + g.id + '\')">Commander</button></div></div>').join('') : '<div class="mute">Pas de goodies proposés pour le moment.</div>') + '</div>';
   const pc = pend().filter(p => p.a === 'commande');
   if (M.cmd.length || pc.length) h += '<div class="card"><h2>🧾 Mes commandes</h2>' + pc.map(p => '<div class="row"><div class="l">⏳ <b>' + (p.d ? p.d.quantite + ' × ' + E(p.d.nom || '') : '') + '</b><br><span class="mute">envoyée, en cours d’enregistrement</span></div></div>').join('') + M.cmd.map(c => '<div class="row"><div class="l"><b>' + c.q + ' × ' + E(c.art) + '</b>' + (c.taille ? ' · ' + E(c.taille) : '') + (c.couleur ? ' · ' + E(c.couleur) : '') + (c.dos ? '<br><span class="mute">dos : « ' + E(c.dos) + ' »</span>' : '') + '<br><span class="mute">' + fd(c.date) + '</span> <span class="tag ' + (c.statut === 'Remis' ? 'ok' : 'blu') + '">' + E(c.statut) + '</span>' + (c.paye ? '<span class="tag ok">payé</span>' : '<span class="tag bad">à payer</span>') + '</div><div class="r">' + eur(c.prix) + '</div></div>').join('') + (M.cmd.some(c => !c.paye) ? '<div class="mute" style="margin-top:8px">Paiement : par virement (RIB dans Cotisation & RIB, libellé « Goodies ' + E((M.nom || '').toUpperCase()) + ' ») ou en main propre lors d’une sortie.</div>' : '') + '</div>';
   return h;
