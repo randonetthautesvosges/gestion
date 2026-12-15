@@ -2687,7 +2687,7 @@ var qrcode = function() {
 /* ---- VERSION : à augmenter à CHAQUE modification, avec une ligne dans CHANGELOG (la plus récente en premier).
    Le même numéro est recopié dans le commentaire en tête du fichier et dans <meta name="app-version">. ---- */
 const CHANGELOG = [
-  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Parcours : la carte Visorando peut être tournée (nord en haut) ; le tracé rouge est repéré tout seul sur la carte : vignette de la carte autour du tracé dans les listes de l'espace adhérent, dessin du tracé (sans fond IGN) sur la page publique", "Espace adhérent : les grandes cartes sont rangées à part et chargées seulement à l'ouverture d'une sortie (espace plus rapide)", "Inscriptions par formulaire Google depuis la page publique (formulaire dans la page), comme depuis l'espace adhérent ; chaque nouvelle inscription fait sonner la cloche de l'appli (et une notification sur l'appareil) ; confirmation automatique : e-mail à la personne, message dans son espace, « ✅ inscription confirmée » sur la page publique", "Sorties en préparation : case « Date pas encore fixée » avec période envisagée ; elles apparaissent à part dans l'espace (bouton « Ça m'intéresse ») et sur la page publique, sans inscription", "Inscriptions depuis l'espace adhérent et la page publique envoyées dans le formulaire Google de la sortie (rempli automatiquement avec la fiche de l'adhérent), et bouton « Formulaire Google » dans l'espace", "Correction : choisir « Autre » dans une liste (ex. commune Bussang) dans un formulaire ne gardait pas la valeur tapée ; plus généralement, une petite fenêtre ouverte par-dessus un formulaire ne fait plus perdre ce qui était déjà saisi", "« Le coin » dans l'espace adhérent : questions, infos, idées, covoiturage, objets perdus, visibles par tous les adhérents, avec réponses du bureau (carte dans Espace adhérents)", "Notifications : la cloche de l'appli sonne pour « Ça m'intéresse », les messages, les commandes, les dépôts signalés et le coin ; les adhérents intéressés sont prévenus quand la date d'une sortie en préparation est fixée", "Espace adhérent : notifications sur le téléphone (réponses, messages du bureau, nouveautés du coin) et actualisation automatique", "Dates saisies au format français jj/mm/aaaa partout dans l'appli (le calendrier du téléphone inversait jour et mois)", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
+  ['2.8', '2026-12-10', ["Parcours : bouton « Fiche Visorando » dans Sorties & inscriptions et carte « Parcours » sur chaque sortie : on importe la fiche PDF Visorando (titre, distance, durée, dénivelés positif et négatif, points haut et bas, difficulté, boucle, commune, description, points de passage, informations pratiques, carte) et/ou le fichier GPX (tracé complet sur fond de carte topographique et profil altimétrique, GPX téléchargeable)", "La sortie se remplit toute seule (titre, distance, difficulté, durée, commune, point GPS de départ) ; le parcours s'affiche aussi dans l'espace bénévole et dans l'annonce", "Espace adhérent : nouvel écran (L'association → Espace adhérents) pour créer un lien personnel par adhérent, l'envoyer par e-mail ou en QR code, le renouveler ou couper l'accès", "Page adherent.html : prochaines sorties avec le parcours, inscription et désinscription en un clic, mes sorties, mes kilos ramassés et mes badges, carte d'adhérent avec QR code, cotisation, tarifs, RIB, goodies à commander et suivi des commandes, documents (bulletin, consignes, charte…), message au bureau", "Données de l'espace chiffrées (AES-256) dans un Gist secret : seul le lien de la personne ouvre les siennes, aucun mot de passe de l'association n'est donné", "Membres du bureau : leur espace a en plus une partie Bureau (fonction et mandat, prochaines réunions avec l'ordre du jour et réponse présent / excusé en un clic, leurs tâches avec « C'est fait », coordonnées des autres membres du bureau, lien vers l'appli) ; tableau des membres du bureau dans l'écran Espace adhérents avec création de la fiche adhérent si besoin", "Tous les adhérents voient la composition du bureau (noms et fonctions)", "Adhésion gratuite pour les membres du bureau : ils sont toujours à jour (tag « gratuit · bureau »), chaque année et sans limite de temps, sans encaissement ni relance, tant qu'ils sont dans Membres & fonctions ; réglage dans Espace adhérents → Membres du bureau", "Page publique : chaque prochaine sortie a un bouton « voir le parcours » avec distance, durée, dénivelés, points haut et bas, carte avec le tracé, profil, description, points de passage, itinéraire, lien Visorando et fichier GPX", "Parcours sans GPX : la carte de la fiche Visorando (avec le tracé) s'affiche en haut, la carte interactive ne zoome plus sur la rue", "Espace adhérent complet : accueil avec la prochaine sortie et compte à rebours, sorties à venir et passées avec filtres, inscription avec accompagnants et covoiturage, calendrier du mois (sorties, événements, AG), ajout à l'agenda du téléphone, carte de toutes les sorties et des dépôts sauvages, bilan (kg par mois, répartition par type de déchets, badges, attestation de bénévolat, « mon année »), carte d'adhérent QR, cotisation avec QR de virement, reçu, goodies, signalement de dépôt sauvage avec position GPS, matériel, sécurité, documents, messages, mode sombre", "Espace adhérent : la carte de la fiche Visorando (avec le tracé) s'affiche dans la fiche de la sortie, agrandissable ; elle reste absente de la page publique", "Alerte « à mettre à jour » dans l'appli quand adherent.html ou public.html sur GitHub est absent ou en retard, ou quand l'espace adhérent n'a pas pu être publié (bouton Republier) ; l'espace adhérent prévient l'adhérent quand une nouvelle version de la page est disponible", "Mode terrain : scanner les cartes d'adhérent (QR) pour pointer les présents, avec vérification de la cotisation (assurance) ; QR code sur la carte d'adhérent imprimée ; bouton « Terminer » qui publie le bilan et l'envoie à chaque participant avec sa part", "Rappel automatique par e-mail la veille de chaque sortie (rendez-vous, itinéraire, parcours, météo, covoiturage) ; bouton « Annuler la sortie » avec motif, e-mail aux inscrits et affichage dans l'espace", "Liste d'attente : quand une sortie est complète, les adhérents passent en liste d'attente ; la première personne est inscrite toute seule dès qu'une place se libère et elle est prévenue", "Messages : le bureau répond aux adhérents et peut leur écrire, le fil s'affiche dans leur espace", "Adhésion en ligne depuis la page publique : la fiche adhérent est créée, la cotisation s'encaisse puis le lien de l'espace part en un clic", "AG en ligne : présence, pouvoir, documents à lire et vote depuis l'espace, quorum estimé", "Photos : dossier Drive de dépôt par sortie, bouton « Déposer mes photos » dans l'espace", "Deux applis distinctes sur le téléphone : « RN Gestion » (bureau) et « Mon espace » (adhérents), chacune avec son nom, son icône et son périmètre", "Espace bénévole : un administrateur peut relier lui-même son compte à sa fiche adhérent (ou la créer) en un clic", "Parcours : la carte Visorando peut être tournée (nord en haut) ; le tracé rouge est repéré tout seul sur la carte : vignette de la carte autour du tracé dans les listes de l'espace adhérent, dessin du tracé (sans fond IGN) sur la page publique", "Espace adhérent : les grandes cartes sont rangées à part et chargées seulement à l'ouverture d'une sortie (espace plus rapide)", "Inscriptions par formulaire Google depuis la page publique (formulaire dans la page), comme depuis l'espace adhérent ; chaque nouvelle inscription fait sonner la cloche de l'appli (et une notification sur l'appareil) ; confirmation automatique : e-mail à la personne, message dans son espace, « ✅ inscription confirmée » sur la page publique", "Sorties en préparation : case « Date pas encore fixée » avec période envisagée ; elles apparaissent à part dans l'espace (bouton « Ça m'intéresse ») et sur la page publique, sans inscription", "Inscriptions depuis l'espace adhérent et la page publique envoyées dans le formulaire Google de la sortie (rempli automatiquement avec la fiche de l'adhérent), et bouton « Formulaire Google » dans l'espace", "Bons en PDF pour chaque commande de goodies et chaque inscription : talon pour l'association + bon pour la personne (découpable), à imprimer tout de suite ou plus tard (liste « à imprimer plus tard », un seul PDF pour tout)", "La personne reçoit son bon en PDF par e-mail, puis un e-mail à chaque étape de sa commande (commandée chez le fournisseur, arrivée, remise)", "Tout est rangé dans le Drive de l'association : Courriers envoyés / année / mois, Bons de commande goodies / année, Bons d'inscription / sortie ; rien n'est envoyé ni rangé si un autre compte Google est connecté", "Le scanner de pointage lit aussi le QR des bons d'inscription", "Chaque demande d'un adhérent ou du public (inscription confirmée ou en liste d'attente, intérêt, message, coin, commande) envoie automatiquement un e-mail à la boîte de l'association : on répond directement à la personne en répondant à l'e-mail", "L'espace adhérent n'ouvre plus la messagerie (Outlook…) : la demande part toute seule ; le formulaire des demandes est créé automatiquement quand Google est connecté", "Pointage : liste à cocher et ajout des personnes venues sans inscription (adhérents ou non) dans la fenêtre QR, le mode terrain et la fiche de la sortie ; bouton « Valider le pointage » : les absents ne sont pas comptés et le voient dans leur espace", "Correction : choisir « Autre » dans une liste (ex. commune Bussang) dans un formulaire ne gardait pas la valeur tapée ; plus généralement, une petite fenêtre ouverte par-dessus un formulaire ne fait plus perdre ce qui était déjà saisi", "« Le coin » dans l'espace adhérent : questions, infos, idées, covoiturage, objets perdus, visibles par tous les adhérents, avec réponses du bureau (carte dans Espace adhérents)", "Notifications : la cloche de l'appli sonne pour « Ça m'intéresse », les messages, les commandes, les dépôts signalés et le coin ; les adhérents intéressés sont prévenus quand la date d'une sortie en préparation est fixée", "Espace adhérent : notifications sur le téléphone (réponses, messages du bureau, nouveautés du coin) et actualisation automatique", "Dates saisies au format français jj/mm/aaaa partout dans l'appli (le calendrier du téléphone inversait jour et mois)", "Correction : le badge de version sous le nom de l'association affiche la bonne version", "Demandes des adhérents via un formulaire Google technique : inscriptions et commandes ajoutées toutes seules (signature vérifiée), messages à traiter dans l'écran Espace adhérents"]],
   ['2.7', '2026-11-21', ["Subventions : bouton « Courrier » sur chaque dossier, qui rédige tout seul la demande de subvention avec les infos de l'association, le projet, le montant et les chiffres clés de l'année (sorties, déchets ramassés, adhérents, bénévolat)", "4 modèles : demande, relance, remerciement, envoi du compte rendu (CERFA 15059)", "Texte modifiable avant envoi, puis au choix : e-mail au financeur (Gmail de l'asso ou messagerie) ou lettre mise en page à imprimer / enregistrer en PDF", "Liste des pièces à joindre (statuts, PV d'AG, comptes, budget, RIB, CERFA 12156) à cocher"]],
   ['2.6', '2026-11-21', ["Sorties & inscriptions : nouvelle colonne Facebook avec la photo de la publication et un bouton « Voir » pour l'ouvrir", "Fiche de la sortie : la photo de la publication Facebook s'affiche sous le lien (un clic l'ouvre)", "Page publique : les sorties passées sans photo de couverture affichent la photo de leur publication Facebook"]],
   ['2.5', '2026-11-21', ["Lien de la publication Facebook pour chaque sortie : à coller dans la fiche de la sortie ou dans le formulaire Modifier, avec un bouton pour l'ouvrir", "Icône Facebook dans la liste des sorties pour retrouver la publication en un clic", "Le lien Facebook apparaît dans le compte rendu imprimable, l'annonce, le calendrier imprimable et la page publique (« Voir sur Facebook »)"]],
@@ -5874,8 +5874,8 @@ function synologyCard() {
 /* ===================== E-mails avec le Gmail de l'association ===================== */
 function b64url(str) { return b64e(new TextEncoder().encode(str)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 const mimeWord = s => '=?UTF-8?B?' + b64e(new TextEncoder().encode(s)) + '?=';
-async function gmailSend(to, bcc, subject, text) {
-  const raw = ['To: ' + (to || ''), bcc && bcc.length ? 'Bcc: ' + bcc.join(', ') : '', 'Subject: ' + mimeWord(subject), 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64e(new TextEncoder().encode(text))].filter((l, i) => l !== '' || i > 4).join('\r\n');
+async function gmailSend(to, bcc, subject, text, replyTo) {
+  const raw = ['To: ' + (to || ''), bcc && bcc.length ? 'Bcc: ' + bcc.join(', ') : '', replyTo ? 'Reply-To: ' + replyTo : '', 'Subject: ' + mimeWord(subject), 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64e(new TextEncoder().encode(text))].filter((l, i) => l !== '' || i > 4).join('\r\n');
   const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + gTok, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64url(raw) }) });
   if (!r.ok) { let m = 'Gmail : erreur ' + r.status; try { m = (await r.json()).error.message; } catch (e) { } if (/has not been used|disabled/i.test(m)) m = 'L\'API Gmail n\'est pas activée dans le projet Google Cloud (Bibliothèque → Gmail API → Activer)'; if (/insufficient|scope/i.test(m)) m = 'Autorisation Gmail manquante : reconnectez-vous à Google et cochez l\'envoi d\'e-mails'; throw new Error(m); }
   return r.json();
@@ -8386,7 +8386,7 @@ async function esFetchExtra(action, a, sortie, o, resp, jr) {
     if (!s) { jr(a, 'intérêt', 'Sortie introuvable', false); return true; }
     s.interesses = s.interesses || []; const on = o.on !== false;
     s.interesses = s.interesses.filter(x => x !== a.id); if (on) s.interesses.push(a.id);
-    if (on) notifier('Intéressé(e)', adhName(a) + ' est intéressé(e) par « ' + s.titre + ' » (date à définir)', 'sorties:' + s.id);
+    if (on) notifier('Intéressé(e) par une sortie', adhName(a) + ' est intéressé(e) par « ' + s.titre + ' » (date à définir)' + (a.email ? '\nE-mail : ' + a.email : ''), 'sorties:' + s.id, a.email);
     jr(a, 'intérêt', s.titre + (on ? ' : intéressé(e)' : ' : plus intéressé(e)')); return true;
   }
   if (action === 'inscription' && s && aFixer(s)) { jr(a, action, s.titre + ' : date pas encore fixée, inscription ignorée', false); return true; }
@@ -8425,7 +8425,7 @@ async function esFetchExtra(action, a, sortie, o, resp, jr) {
     h = h.replace('<h3><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3>', '<div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0"><i class="fa-solid fa-inbox"></i>Messages et demandes reçus</h3><button class="btn s" onclick="esEcrire()"><i class="fa-solid fa-pen"></i> Écrire à un adhérent</button></div>');
     h = h.replace(/<div class="list-li"( style="opacity:\.55")?><input type="checkbox" title="Traité"([^>]*) onchange="esMsgDone\('([^']+)'\)">/g, (m0, op, ck, id) => { const mm = (ES().messages || []).find(x => x.id === id); return '<div class="list-li"' + (op || '') + '><input type="checkbox" title="Traité"' + ck + ' onchange="esMsgDone(\'' + id + '\')">' + (mm && mm.from === 'bureau' ? '<span class="tag b" style="font-size:10px">bureau →</span>' : '<button class="btn s" style="order:9" onclick="esRepondre(\'' + id + '\')"><i class="fa-solid fa-reply"></i> Répondre' + (mm && mm.rep && mm.rep.length ? ' (' + mm.rep.length + ')' : '') + '</button>') ; });
     const k = h.indexOf('<div class="card mt"><div class="bar"><h3 style="margin:0"><i class="fa-solid fa-link"></i>Liens personnels');
-    const extra = '<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3><label class="row small" style="gap:8px"><input type="checkbox"' + (S().rappelAuto ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().rappelAuto=this.checked;save();rappelsAuto()"> <b>Envoyer tout seul un e-mail de rappel aux inscrits la veille de chaque sortie</b></label><p class="small muted">Heure, rendez-vous avec l\'itinéraire, parcours, météo, covoiturage, encadrant et lien de l\'espace. Il part depuis le compte Google connecté, dès qu\'un poste de l\'appli est ouvert la veille (une seule fois par sortie).</p><label class="row small mt" style="gap:8px"><input type="checkbox"' + (S().confirmMail !== false ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().confirmMail=this.checked;save()"> <b>Envoyer un e-mail de confirmation à chaque inscription reçue en ligne</b> (espace adhérent, page publique, formulaires Google des sorties)</label><p class="small muted">Chaque nouvelle inscription fait aussi sonner la cloche <i class="fa-solid fa-bell"></i> en haut de l\'appli (et une notification sur l\'appareil si vous l\'activez), et un message « Inscription confirmée » apparaît dans l\'espace de l\'adhérent.</p></div>' + esNouveauxCard(w) + esAgCard(w);
+    const extra = '<div class="card mt"><h3><i class="fa-solid fa-bell"></i>Rappels</h3><label class="row small" style="gap:8px"><input type="checkbox"' + (S().rappelAuto ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().rappelAuto=this.checked;save();rappelsAuto()"> <b>Envoyer tout seul un e-mail de rappel aux inscrits la veille de chaque sortie</b></label><p class="small muted">Heure, rendez-vous avec l\'itinéraire, parcours, météo, covoiturage, encadrant et lien de l\'espace. Il part depuis le compte Google connecté, dès qu\'un poste de l\'appli est ouvert la veille (une seule fois par sortie).</p><label class="row small mt" style="gap:8px"><input type="checkbox"' + (S().confirmMail !== false ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().confirmMail=this.checked;save()"> <b>Envoyer un e-mail de confirmation à chaque inscription reçue en ligne</b> (espace adhérent, page publique, formulaires Google des sorties)</label><label class="row small mt" style="gap:8px"><input type="checkbox"' + (S().mailBureau !== false ? ' checked' : '') + (w ? '' : ' disabled') + ' onchange="S().mailBureau=this.checked;save()"> <b>Prévenir la boîte e-mail de l\'association</b> à chaque demande (inscription confirmée ou liste d\'attente, « ça m\'intéresse », message, coin, commande…) : il suffit de répondre à l\'e-mail pour répondre à la personne</label><label class="f mt small">Compte Google de l\'association (les e-mails automatiques partent de lui et tout est rangé dans <b>son</b> Drive ; avec un autre compte connecté, c\'est mis en pause)<input value="' + esc(S().compteGoogle || '') + '" placeholder="' + esc(compteAsso() || 'randonett…@gmail.com') + '"' + (w ? '' : ' disabled') + ' onchange="S().compteGoogle=this.value.trim();save();refresh()"></label>' + compteAlerte() + '<label class="f mt small">Adresse qui reçoit ces e-mails<input value="' + esc(S().mailBureauTo || S().email || '') + '" placeholder="contact@…"' + (w ? '' : ' disabled') + ' onchange="S().mailBureauTo=this.value.trim();save()"></label><p class="small muted">Chaque nouvelle inscription fait aussi sonner la cloche <i class="fa-solid fa-bell"></i> en haut de l\'appli (et une notification sur l\'appareil si vous l\'activez), et un message « Inscription confirmée » apparaît dans l\'espace de l\'adhérent.</p></div>' + esNouveauxCard(w) + esAgCard(w);
     return k < 0 ? h + extra : h.slice(0, k) + extra + h.slice(k);
   };
 }
@@ -8645,7 +8645,8 @@ function esInscPublique(o, sid, resp, jr) {
 
 /* ---- Notifications dans l'appli (cloche) et sur l'appareil ---- */
 const NOTIFS = () => (ES().notifs = ES().notifs || []);
-function notifier(titre, txt, ctx) {
+function notifier(titre, txt, ctx, replyTo) {
+  try { mailBureauQ(titre, txt, replyTo); } catch (e) { }
   const L = NOTIFS(); L.unshift({ id: uid(), at: new Date().toISOString(), titre, txt, ctx: ctx || '', lu: false }); if (L.length > 150) L.length = 150;
   notifBadge(true);
 }
@@ -8702,7 +8703,7 @@ async function inscriptionsJob() {
       const all = (s.inscrits || []).map(i => [i, 0]).concat((s.attente || []).map((i, k) => [i, k + 1]));
       for (const [i, rang] of all) {
         if (!i.enLigne || (i.at || '') < E.notifDepuis) continue;
-        if (!i.notifAt) { i.notifAt = new Date().toISOString(); chg = true; notifier(rang ? 'Liste d\'attente' : 'Nouvelle inscription', insNom(i) + (+i.acc ? ' (+' + i.acc + ')' : '') + ' → ' + s.titre + ' du ' + fd(s.date) + (s.max ? ' · ' + (s.inscrits || []).length + '/' + s.max : ''), 'sorties:' + s.id); }
+        if (!i.notifAt) { i.notifAt = new Date().toISOString(); chg = true; notifier(rang ? 'Inscription sur liste d\'attente (non confirmée)' : 'Nouvelle inscription confirmée', insNom(i) + (+i.acc ? ' (+' + i.acc + ')' : '') + ' → ' + s.titre + ' du ' + fd(s.date) + (s.max ? ' · ' + (s.inscrits || []).length + '/' + s.max : '') + (insMail(i) ? '\nE-mail : ' + insMail(i) : '') + (insTel(i) ? '\nTél. : ' + insTel(i) : ''), 'sorties:' + s.id, insMail(i)); }
         const a = i.adherentId && byId('adherents', i.adherentId);
         if (a && a.espaceKey && !i.filAt) { i.filAt = new Date().toISOString(); chg = true; (E.messages = E.messages || []).unshift({ id: uid(), at: i.filAt, adherentId: a.id, nom: adhName(a), from: 'bureau', sujet: rang ? 'Liste d\'attente' : 'Inscription confirmée', txt: rang ? '⏳ Vous êtes sur la liste d\'attente (n° ' + rang + ') pour « ' + s.titre + ' » du ' + fdl(s.date) + '. Vous serez inscrit(e) automatiquement si une place se libère.' : '✅ Votre inscription à « ' + s.titre + ' » du ' + fdl(s.date) + (s.heure ? ' à ' + s.heure : '') + ' est confirmée. À bientôt !', done: true }); }
         const em = insEmail(i);
@@ -8835,18 +8836,18 @@ const coinAuteur = a => a ? ((a.prenom || '') + ' ' + String(a.nom || '').slice(
       const t = String(o.t || '').trim().slice(0, 1500); if (!t) { jr(a, 'coin', 'Message vide', false); return true; }
       const cat = COIN_CATS[o.cat] ? o.cat : 'question';
       COIN().unshift({ id: uid(), at, adherentId: a.id, auteur: coinAuteur(a), cat, t, rep: [] });
-      notifier('Le coin : ' + COIN_CATS[cat].replace(/^\S+ /, ''), adhName(a) + ' : ' + t.slice(0, 120), 'espace:coin');
+      notifier('Le coin : ' + COIN_CATS[cat].replace(/^\S+ /, ''), adhName(a) + ' : ' + t, 'espace:coin', a.email);
       jr(a, 'coin', COIN_CATS[cat] + ' : ' + t.slice(0, 80)); return true;
     }
     if (action === 'coin_rep') {
       const p = COIN().find(x => x.id === o.pid), t = String(o.t || '').trim().slice(0, 1000);
       if (!p || !t) { jr(a, 'coin', 'Sujet introuvable', false); return true; }
       (p.rep = p.rep || []).push({ id: uid(), at, adherentId: a.id, de: coinAuteur(a), t });
-      notifier('Le coin : réponse', adhName(a) + ' → « ' + p.t.slice(0, 50) + ' » : ' + t.slice(0, 100), 'espace:coin');
+      notifier('Le coin : réponse', adhName(a) + ' → « ' + p.t.slice(0, 60) + ' » : ' + t, 'espace:coin', a.email);
       jr(a, 'coin', 'Réponse : ' + t.slice(0, 80)); return true;
     }
-    if (action === 'message') notifier('Message d\'un adhérent', adhName(a) + ' : ' + String(o.sujet || 'Message') + ' — ' + String(o.t || '').slice(0, 100), 'espace');
-    if (action === 'commande') notifier('Commande de goodies', adhName(a), 'espace');
+    if (action === 'message') notifier('Message d\'un adhérent', adhName(a) + ' : ' + String(o.sujet || 'Message') + '\n\n' + String(o.t || ''), 'espace', a.email);
+    if (action === 'commande') notifier('Commande de goodies', adhName(a), 'espace', a.email);
     if (action === 'signal' || action === 'depot') notifier('Dépôt sauvage signalé', adhName(a) + (o.commune ? ' — ' + o.commune : ''), 'depots');
     return _x.apply(this, arguments);
   };
@@ -8924,6 +8925,396 @@ function projetsDateFixee() {
   if (chg) { save(); espacePush(false); }
 }
 setInterval(projetsDateFixee, 60000); setTimeout(projetsDateFixee, 15000);
+
+
+/* ===================== v2.8 : e-mail automatique à la boîte de l'association pour chaque demande ===================== */
+const insMail = i => { const a = i.adherentId && byId('adherents', i.adherentId); return (a && a.email) || i.email || ''; };
+const insTel = i => { const a = i.adherentId && byId('adherents', i.adherentId); return (a && a.tel) || i.tel || ''; };
+let MAILQ = [], mailQT = null;
+function mailBureauQ(titre, txt, replyTo) {
+  if (DEMO || S().mailBureau === false || !(S().mailBureauTo || S().email)) return;
+  MAILQ.push({ titre, txt, replyTo: replyTo || '', at: new Date() });
+  clearTimeout(mailQT); mailQT = setTimeout(mailBureauFlush, 20000);
+}
+async function mailBureauFlush() {
+  if (!MAILQ.length) return;
+  if (!driveConnected() || typeof gTok === 'undefined' || !gTok) { mailQT = setTimeout(mailBureauFlush, 120000); return; }   // on réessaie quand Google est connecté
+  const L = MAILQ.splice(0), to = S().mailBureauTo || S().email, nom = S().name || 'Association';
+  const lien = location.href.split('#')[0];
+  const corps = l => '• ' + l.titre + ' — ' + l.at.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + '\n' + l.txt + (l.replyTo ? '\n→ Pour lui répondre : répondez à cet e-mail ou écrivez à ' + l.replyTo : '');
+  const one = L.length === 1, rts = [...new Set(L.map(l => l.replyTo).filter(Boolean))], rt = rts.length === 1 && L.every(l => l.replyTo) ? rts[0] : '';
+  const subj = '[' + nom + '] ' + (one ? L[0].titre : L.length + ' nouvelles demandes (' + [...new Set(L.map(l => l.titre))].slice(0, 3).join(', ') + ')');
+  const text = 'Bonjour,\n\n' + (one ? '' : 'Voici les dernières demandes reçues :\n\n') + L.map(corps).join('\n\n') + '\n\nVoir dans l\'appli de gestion : ' + lien + '\n\n— Message automatique de l\'appli ' + nom;
+  try { await gmailSend(to, null, subj, text, rt); } catch (e) { MAILQ = L.concat(MAILQ); console.warn('Mail bureau', e); }
+}
+
+/* ===================== v2.8 : pointage complet (QR, à la main, non adhérents) et validation ===================== */
+function pointageListe(sid) {
+  const s = byId('sorties', sid); if (!s) return '';
+  const L = (s.inscrits || []).slice().sort((a, b) => insNom(a).localeCompare(insNom(b)));
+  return '<div class="small muted mb">Touchez un nom pour le marquer présent / absent.</div><div class="tf-p">' + (L.length ? L.map(i => '<button class="' + (i.present ? 'on' : '') + '" onclick="pointageToggle(\'' + sid + '\',\'' + i.id + '\')">' + (i.present ? '✔ ' : '') + esc(insNom(i)) + (i.adherentId ? '' : ' <small>(non adh.)</small>') + '</button>').join('') : '<span class="small muted">Personne d\'inscrit pour l\'instant.</span>') + '</div>';
+}
+function pointageMaj(sid) {
+  const s = byId('sorties', sid), b = document.getElementById('pt-liste'); if (b) b.innerHTML = pointageListe(sid);
+  const n = document.getElementById('qr-n'); if (n && s) n.textContent = sortiePart(s) + ' présent(s) au total';
+}
+function pointageToggle(sid, iid) {
+  const s = byId('sorties', sid); if (!s || !guardW('sorties')) return; const i = (s.inscrits || []).find(x => x.id === iid); if (!i) return;
+  i.present = !i.present; i.pointeAt = i.present ? new Date().toISOString() : null; if (i.present) delete i.absent;
+  save(); pointageMaj(sid);
+}
+function pointageAjout(sid) {
+  const s = byId('sorties', sid), v = ($('#pt-a') || {}).value; if (!s || !v || !guardW('sorties')) return;
+  s.inscrits = s.inscrits || [];
+  if (v === '__ext') { const n = $('#pt-n').value.trim(); if (!n) return toast('Tapez le nom de la personne', 'w');
+    s.inscrits.push({ id: uid(), nom: n, tel: $('#pt-t').value.trim(), email: '', present: true, pointeAt: new Date().toISOString(), note: 'Ajouté(e) au pointage (non adhérent)' });
+    log('Pointage', n + ' (non adhérent) → ' + s.titre, 'sorties:' + sid);
+  } else { const a = byId('adherents', v); if (!a) return; let i = s.inscrits.find(x => x.adherentId === a.id);
+    if (!i) { i = { id: uid(), adherentId: a.id, note: 'Ajouté(e) au pointage sans inscription' }; s.inscrits.push(i); }
+    i.present = true; i.pointeAt = new Date().toISOString(); delete i.absent; log('Pointage', adhName(a) + ' → ' + s.titre + ' (à la main)', 'sorties:' + sid); }
+  save(); $('#pt-a').value = ''; $('#pt-x').style.display = 'none'; $('#pt-n').value = ''; $('#pt-t').value = ''; pointageMaj(sid); toast('Ajouté(e) et pointé(e) présent(e)', 's');
+}
+function pointageAjoutHtml(sid) {
+  const s = byId('sorties', sid), deja = new Set((s.inscrits || []).map(i => i.adherentId).filter(Boolean));
+  const opts = db.adherents.filter(a => !deja.has(a.id) && a.statut !== 'Radié').sort((a, b) => adhName(a).localeCompare(adhName(b)));
+  return '<div class="card" style="margin:10px 0 0;padding:10px"><b class="small">➕ Ajouter une personne venue sans inscription</b><div class="row mt" style="gap:6px;flex-wrap:wrap"><select id="pt-a" style="flex:1;min-width:180px" onchange="$(\'#pt-x\').style.display=this.value===\'__ext\'?\'\':\'none\'"><option value="">— Choisir —</option><option value="__ext">👤 Personne non adhérente (taper le nom)</option>' + opts.map(a => '<option value="' + a.id + '">' + esc(adhName(a)) + (a.numero ? ' (n° ' + a.numero + ')' : '') + '</option>').join('') + '</select><button class="btn p" onclick="pointageAjout(\'' + sid + '\')"><i class="fa-solid fa-user-check"></i> Présent</button></div>' +
+    '<div id="pt-x" class="row mt" style="gap:6px;display:none"><input id="pt-n" placeholder="Prénom Nom" style="flex:2"><input id="pt-t" placeholder="Téléphone (facultatif)" inputmode="tel" style="flex:1"></div></div>';
+}
+async function pointageValider(sid) {
+  const s = byId('sorties', sid); if (!s || !guardW('sorties')) return;
+  const L = s.inscrits || [], pres = L.filter(i => i.present), abs = L.filter(i => !i.present);
+  const ok = await uiConfirm('<b>' + pres.length + ' présent(s)</b>' + (+s.externes ? ' + ' + s.externes + ' venu(s) sans nom' : '') + '<br><b>' + abs.length + ' absent(s)</b>' + (abs.length ? ' : ' + abs.map(i => esc(insNom(i))).join(', ') : '') + '<br><br>Les absents ne verront pas cette sortie comptée (nombre de sorties, kilos, badges).' + (s.date <= today() && s.statut !== 'Réalisée' ? '<br>La sortie sera marquée <b>réalisée</b>.' : ''), { title: 'Valider le pointage', ok: 'Valider' });
+  if (!ok) return;
+  abs.forEach(i => { i.absent = true; i.present = false; }); pres.forEach(i => delete i.absent);
+  s.pointageValide = new Date().toISOString();
+  if (s.date <= today() && s.statut !== 'Réalisée') s.statut = 'Réalisée';
+  log('Pointage', 'Validé : ' + pres.length + ' présent(s), ' + abs.length + ' absent(s) → ' + s.titre, 'sorties:' + sid);
+  save(); espacePush(false); qrStop(); closeAllModals(); refresh(); toast('Pointage validé : ' + pres.length + ' présent(s), ' + abs.length + ' absent(s)', 's');
+}
+// La fenêtre de pointage QR : liste à cocher, ajout manuel, validation
+{
+  const _q = qrStart;
+  qrStart = async function (sid) {
+    const p = _q.apply(this, arguments);
+    setTimeout(() => {
+      const r = document.getElementById('qr-r'), s = byId('sorties', sid); if (!r || !s) return;
+      r.insertAdjacentHTML('afterend', '<div id="pt-liste" class="mt">' + pointageListe(sid) + '</div>' + pointageAjoutHtml(sid));
+      const f = document.querySelector('#ovl .modal .mf, #ovl .modal .foot, #ovl .modal footer');
+      const btn = '<button class="btn p" onclick="pointageValider(\'' + sid + '\')"><i class="fa-solid fa-clipboard-check"></i> Valider le pointage</button>';
+      if (f) f.insertAdjacentHTML('beforeend', btn); else document.getElementById('pt-liste').insertAdjacentHTML('beforebegin', '<div class="row mt">' + btn + '</div>');
+    }, 60);
+    return p;
+  };
+  const _h = qrHit;
+  qrHit = function (sid) { const r = _h.apply(this, arguments); pointageMaj(sid); return r; };
+}
+// Mode terrain et fiche de la sortie : ajout manuel + validation
+{
+  const _t = VIEWS.terrain.r;
+  VIEWS.terrain.r = function (id) {
+    let h = _t.apply(this, arguments); const s = id && byId('sorties', id); if (!s || !can('sorties', true)) return h;
+    const k = h.indexOf('<div class="tf-row"><span>Venus sans inscription</span>');
+    const add = pointageAjoutHtml(s.id).replace('pointageAjout(', 'pointageAjoutT(') + '<div class="row mt mb" style="gap:6px"><button class="btn" onclick="qrStart(\'' + s.id + '\')"><i class="fa-solid fa-qrcode"></i> Scanner les cartes</button><button class="btn p" onclick="pointageValider(\'' + s.id + '\')"><i class="fa-solid fa-clipboard-check"></i> Valider le pointage' + (s.pointageValide ? ' (déjà validé)' : '') + '</button></div>';
+    return k < 0 ? h : h.slice(0, k) + add + h.slice(k);
+  };
+  window.pointageAjoutT = sid => { pointageAjout(sid); refresh(); };
+  const _s = VIEWS.sortie.r;
+  VIEWS.sortie.r = function (id) {
+    const h = _s.apply(this, arguments), s = byId('sorties', id); if (!s || aFixer(s) || s.statut === 'Annulée' || s.date > addDays(today(), 1)) return h;
+    const L = s.inscrits || [], abs = L.filter(i => !i.present);
+    const box = '<div class="alert ' + (s.pointageValide ? 's' : 'i') + '"><i class="fa-solid fa-clipboard-check"></i><div>' + (s.pointageValide ? '<b>Pointage validé</b> le ' + fdt(s.pointageValide) + ' : ' + L.filter(i => i.present).length + ' présent(s), ' + abs.length + ' absent(s) (non comptés)' : '<b>Pointage des présents</b> : scannez les cartes ou cochez à la main, ajoutez les personnes venues sans inscription, puis validez.') +
+      (can('sorties', true) ? '<div class="row mt" style="gap:6px;flex-wrap:wrap"><button class="btn s" onclick="qrStart(\'' + id + '\')"><i class="fa-solid fa-qrcode"></i> Pointer (QR ou à la main)</button>' + (s.pointageValide ? '' : '<button class="btn s p" onclick="pointageValider(\'' + id + '\')"><i class="fa-solid fa-check"></i> Valider le pointage</button>') + '</div>' : '') + '</div></div>';
+    return box + h;
+  };
+}
+// Espace adhérent : sorties où la personne était inscrite mais absente
+{ const _p = espacePerso; espacePerso = function (a) { const p = _p(a); p.absents = db.sorties.filter(s => s.statut === 'Réalisée' && s.pointageValide && (s.inscrits || []).some(i => i.adherentId === a.id && !i.present)).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 20).map(s => ({ id: s.id, titre: s.titre, date: s.date })); return p; }; }
+
+// Création automatique du formulaire des demandes de l'espace (sinon les adhérents devraient passer par leur messagerie)
+async function esFormAuto() {
+  const E = ES(); if (DEMO || !E.on || E.formUrl || !driveConnected() || !can('adherents', true)) return;
+  if (E.formAutoAt && Date.now() - new Date(E.formAutoAt) < 86400000) return; E.formAutoAt = new Date().toISOString(); save(true);
+  try { await esFormCreate(); } catch (e) { }
+}
+setTimeout(esFormAuto, 12000); setInterval(esFormAuto, 600000);
+
+
+/* ===================== v2.8 : bons (commande de goodies, inscription) en PDF, e-mail à chaque étape, archivage dans le Drive de l'association ===================== */
+// ---- Compte Google de l'association : on n'envoie et on n'archive QUE depuis lui ----
+const compteAsso = () => String(S().compteGoogle || (/@(gmail|googlemail)\.com$/i.test(S().email || '') ? S().email : '') || '').trim().toLowerCase();
+function compteAssoOk() {
+  const m = (String(gUser || '').match(/\(([^)]+)\)\s*$/) || [])[1];
+  if (!m || !compteAsso()) return true;                 // inconnu : on laisse faire
+  return m.trim().toLowerCase() === compteAsso();
+}
+function compteAlerte() {
+  const m = (String(gUser || '').match(/\(([^)]+)\)\s*$/) || [])[1];
+  if (!driveConnected() || compteAssoOk()) return '';
+  return '<div class="alert w"><i class="fa-solid fa-triangle-exclamation"></i><div>Google est connecté avec <b>' + esc(m) + '</b>, pas avec le compte de l\'association (<b>' + esc(compteAsso()) + '</b>) : les e-mails automatiques, les bons et l\'archivage sont <b>en pause</b> pour ne rien mettre sur un autre Drive. <a href="#" onclick="driveDisconnect();return false">Se déconnecter</a> puis se reconnecter avec le compte Rando\'Nett.</div></div>';
+}
+// ---- Gmail : pièces jointes + archivage de chaque e-mail envoyé ----
+{
+  const _g = gmailSend;
+  gmailSend = async function (to, bcc, subject, text, replyTo, att) {
+    if (!compteAssoOk()) throw new Error('Google n\'est pas connecté avec le compte de l\'association : envoi en pause');
+    let r;
+    if (!att || !att.length) r = await _g.apply(this, arguments);
+    else {
+      const B = 'rn' + Math.random().toString(36).slice(2), L = ['To: ' + (to || '')];
+      if (bcc && bcc.length) L.push('Bcc: ' + bcc.join(', ')); if (replyTo) L.push('Reply-To: ' + replyTo);
+      L.push('Subject: ' + mimeWord(subject), 'MIME-Version: 1.0', 'Content-Type: multipart/mixed; boundary="' + B + '"', '', '--' + B, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64e(new TextEncoder().encode(text)));
+      att.forEach(a => L.push('--' + B, 'Content-Type: ' + a.mime + '; name="' + mimeWord(a.name) + '"', 'Content-Disposition: attachment; filename="' + mimeWord(a.name) + '"', 'Content-Transfer-Encoding: base64', '', b64e(a.data).replace(/.{76}/g, '$&\r\n')));
+      L.push('--' + B + '--');
+      const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + gTok, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64url(L.join('\r\n')) }) });
+      if (!res.ok) { let m = 'Gmail : erreur ' + res.status; try { m = (await res.json()).error.message; } catch (e) { } throw new Error(m); }
+      r = await res.json();
+    }
+    try { courrierArchiver(to, bcc, subject, text, att); } catch (e) { }
+    return r;
+  };
+}
+// ---- Rangement dans le Drive de l'association ----
+const DRIVE_RANGEMENT = { courriers: '✉️ Courriers envoyés', bonsCmd: '👕 Bons de commande goodies', bonsIns: '🥾 Bons d\'inscription', demandes: '📥 Demandes reçues' };
+const MOIS_DOSSIER = ['01 - janvier', '02 - février', '03 - mars', '04 - avril', '05 - mai', '06 - juin', '07 - juillet', '08 - août', '09 - septembre', '10 - octobre', '11 - novembre', '12 - décembre'];
+const driveFolderCache = new Map();
+async function driveChemin(parts) {
+  let id = driveFolderId(); if (!id) throw new Error('Dossier Drive de l\'association non indiqué');
+  for (const p of parts) { const k = id + '/' + p; if (!driveFolderCache.has(k)) driveFolderCache.set(k, (await driveFolder(p, id)).id); id = driveFolderCache.get(k); }
+  return id;
+}
+const nomFichier = s => String(s).replace(/[\\/:*?"<>|#%&{}$!'@+`=]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+let ARCHQ = [], archBusy = false;
+function archiver(parts, name, blob) { ARCHQ.push({ parts, name, blob }); setTimeout(archiverFlush, 1500); }
+async function archiverFlush() {
+  if (archBusy || !ARCHQ.length || !driveConnected() || !compteAssoOk() || !driveFolderId()) return; archBusy = true;
+  try { while (ARCHQ.length) { const x = ARCHQ[0]; try { await driveUploadBlob(x.blob, nomFichier(x.name), await driveChemin(x.parts)); } catch (e) { console.warn('Drive', e); if (/40[13]/.test(e.message)) break; } ARCHQ.shift(); } }
+  finally { archBusy = false; }
+}
+setInterval(archiverFlush, 60000);
+function courrierArchiver(to, bcc, subject, text, att) {
+  const d = new Date(), y = String(d.getFullYear()), h = d.toTimeString().slice(0, 5).replace(':', 'h');
+  const corps = 'Envoyé le ' + d.toLocaleString('fr-FR') + ' depuis ' + (compteAsso() || 'le compte de l\'association') + '\nÀ : ' + (to || '') + (bcc && bcc.length ? '\nCopie cachée : ' + bcc.join(', ') : '') + '\nObjet : ' + subject + (att && att.length ? '\nPièce(s) jointe(s) : ' + att.map(a => a.name).join(', ') : '') + '\n\n' + text;
+  (S().courriers = S().courriers || []).unshift({ at: d.toISOString(), to: to || (bcc || []).length + ' destinataires', subj: subject }); S().courriers = S().courriers.slice(0, 300);
+  archiver([DRIVE_RANGEMENT.courriers, y, MOIS_DOSSIER[d.getMonth()]], today() + ' ' + h + ' — ' + subject + ' — ' + (to || 'groupe') + '.txt', new Blob([corps], { type: 'text/plain;charset=utf-8' }));
+}
+// ---- Numéros de bon ----
+function bonNo(rec, pre) {
+  if (rec.bonNo) return rec.bonNo;
+  const y = String(new Date().getFullYear()), k = pre + y; S().bonSeq = S().bonSeq || {}; S().bonSeq[k] = (S().bonSeq[k] || 0) + 1;
+  rec.bonNo = pre + '-' + y + '-' + String(S().bonSeq[k]).padStart(4, '0'); return rec.bonNo;
+}
+// ---- Générateur PDF (jsPDF, chargé à la demande) ----
+let jsPdfP = null;
+function jsPdfLoad() {
+  if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+  return jsPdfP = jsPdfP || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { jsPdfP = null; ko(new Error('Impossible de charger le générateur de PDF (connexion ?)')); }; document.head.appendChild(s); });
+}
+const pdfTxt = s => String(s == null ? '' : s).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}️]/gu, '').replace(/[’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/ | /g, ' ');
+async function qrPng(text) {
+  const svg = qrSvg(text, 6); if (!svg) return null;
+  const img = new Image(); img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+  await new Promise(r => { img.onload = r; img.onerror = r; });
+  const c = document.createElement('canvas'); c.width = c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 300); try { x.drawImage(img, 0, 0, 300, 300); } catch (e) { return null; }
+  return c.toDataURL('image/png');
+}
+let logoPngC = null;
+async function logoPng() {
+  if (logoPngC !== null) return logoPngC;
+  try { const img = new Image(); img.src = logoSrc(); await new Promise((r, j) => { img.onload = r; img.onerror = j; }); const c = document.createElement('canvas'); c.width = c.height = 200; c.getContext('2d').drawImage(img, 0, 0, 200, 200); logoPngC = c.toDataURL('image/png'); } catch (e) { logoPngC = ''; }
+  return logoPngC;
+}
+// Contenu d'un bon : {no, kind:'cmd'|'ins', titre, pour, contact, lignes:[[libellé, valeur]], client:{titre, texte, lignes}, qr}
+function bonCmdData(c) {
+  const a = gdArt(c.articleId), ad = c.adherentId && byId('adherents', c.adherentId), no = bonNo(c, 'C');
+  const det = [['Article', (+c.quantite || 1) + ' x ' + (a.nom || '?')], ['Taille', c.taille || '-'], ['Couleur', c.couleur || '-'], ['Personnalisation', c.perso || '-'], c.texteDos ? ['Texte au dos', c.texteDos] : null,
+    ['Prix', eur(gdN(c.prix))], ['Paiement', c.paye ? 'Payé' + (c.mode ? ' (' + c.mode + ')' : '') : 'À payer'], ['Où en est la commande', c.statut || GD_STATUTS[0]]].filter(Boolean);
+  return { no, kind: 'cmd', titre: 'BON DE COMMANDE', date: c.date, pour: gdClient(c), contact: [ad && ad.email, ad && ad.tel, c.contact].filter(Boolean).join(' · '), num: ad && ad.numero, lignes: det,
+    client: { titre: 'Votre bon de commande', texte: 'Gardez ce bon et rendez-le à l\'association quand vous recevrez votre article.', lignes: det.filter(l => l[0] !== 'Où en est la commande') },
+    talonBas: ['Remis le : ____ / ____ / ________', 'Par : ______________________', 'Signature du client :'], qr: 'RN-BON|' + no + '|' + c.id };
+}
+function bonInsData(s, i) {
+  const ad = i.adherentId && byId('adherents', i.adherentId), no = bonNo(i, 'I');
+  const det = [['Sortie', s.titre], ['Date', fdl(s.date) + (s.heure ? ' à ' + s.heure : '')], ['Rendez-vous', s.rdv || s.commune || '-'], s.encadrant ? ['Encadrant', s.encadrant] : null,
+    ['Personnes', String(1 + (+i.acc || 0)) + (+i.acc ? ' (vous + ' + i.acc + ')' : '')], i.cov ? ['Covoiturage', i.cov === 'propose' ? 'propose ' + (i.places || 1) + ' place(s)' : 'cherche une place'] : null,
+    ad ? ['Adhésion', (typeof cotisOf === 'function' && cotisOf(ad)) ? 'à jour' : 'à vérifier'] : ['Statut', 'non adhérent'], i.note ? ['Remarque', i.note] : null].filter(Boolean);
+  return { no, kind: 'ins', titre: 'BON D\'INSCRIPTION', date: (i.at || '').slice(0, 10) || today(), pour: insNom(i), contact: [insEmail(i), (ad && ad.tel) || i.tel].filter(Boolean).join(' · '), num: ad && ad.numero, lignes: det,
+    client: { titre: 'Votre bon d\'inscription', texte: 'Présentez ce bon (ou le QR code sur votre téléphone) le jour de la sortie. Pinces, sacs et gants sont fournis.', lignes: det.filter(l => l[0] !== 'Adhésion' && l[0] !== 'Statut') },
+    talonBas: ['Présent(e) le jour J :  [  ] oui    [  ] non', 'Pointé par : ______________________'], qr: 'RN-BON|' + no + '|' + i.id };
+}
+async function bonPdf(datas, part) {         // part : 'tout' (talon + bon client) ou 'client'
+  const jsPDF = await jsPdfLoad(), doc = new jsPDF({ unit: 'mm', format: 'a4' }), logo = await logoPng(), nom = pdfTxt(S().name || 'Association');
+  const adr = pdfTxt([S().address, ((S().cp || '') + ' ' + (S().city || '')).trim()].filter(x => x && x.trim()).join(', '));
+  for (let n = 0; n < datas.length; n++) {
+    const d = datas[n]; if (n) doc.addPage(); const qr = await qrPng(d.qr);
+    const bloc = (y0, titre, sous, lignes, bas, avecQr) => {
+      doc.setDrawColor(86, 112, 44); doc.setLineWidth(0.6); doc.roundedRect(10, y0, 190, 128, 3, 3);
+      if (logo) try { doc.addImage(logo, 'PNG', 15, y0 + 5, 20, 20); } catch (e) { }
+      doc.setTextColor(59, 77, 29); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(doc.splitTextToSize(pdfTxt(titre), 106)[0], 40, y0 + 12);
+      doc.setFontSize(10); doc.setTextColor(90); doc.setFont('helvetica', 'normal'); doc.text(nom + (adr ? ' - ' + adr : ''), 40, y0 + 18, { maxWidth: 110 });
+      doc.setFontSize(9); doc.text(pdfTxt(sous), 40, y0 + 24, { maxWidth: 110 });
+      doc.setFillColor(208, 116, 60); doc.roundedRect(150, y0 + 6, 45, 12, 2, 2, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text(pdfTxt(d.no), 172.5, y0 + 14, { align: 'center' });
+      doc.setTextColor(30); doc.setFontSize(11); doc.text(pdfTxt(d.pour) + (d.num ? '  (adhérent n° ' + d.num + ')' : ''), 15, y0 + 35);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90); if (d.contact) doc.text(pdfTxt(d.contact), 15, y0 + 40, { maxWidth: 135 });
+      doc.text('Date : ' + fd(d.date), 195, y0 + 24, { align: 'right' });
+      let y = y0 + 48; doc.setFontSize(10);
+      lignes.forEach(l => { doc.setTextColor(110); doc.setFont('helvetica', 'normal'); doc.text(pdfTxt(l[0]), 15, y); doc.setTextColor(25); doc.setFont('helvetica', 'bold'); const t = doc.splitTextToSize(pdfTxt(l[1]), avecQr ? 95 : 140); doc.text(t, 55, y); y += 6 * t.length; });
+      if (avecQr && qr) { doc.addImage(qr, 'PNG', 158, y0 + 44, 36, 36); doc.setFontSize(7); doc.setTextColor(120); doc.setFont('helvetica', 'normal'); doc.text('QR du bon', 176, y0 + 84, { align: 'center' }); }
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(40);
+      let yb = y0 + 104; (bas || []).forEach(t => { doc.text(pdfTxt(t), 15, yb); yb += 7; });
+    };
+    if (part === 'client') {
+      bloc(10, d.client.titre, d.client.texte, d.client.lignes, [d.kind === 'cmd' ? 'A rendre à l\'association contre votre article.' : 'Merci et à bientôt sur le terrain !'], true);
+      doc.setFontSize(8); doc.setTextColor(140); doc.text('Bon n° ' + pdfTxt(d.no) + ' - imprimez-le ou montrez-le sur votre téléphone.', 105, 150, { align: 'center' });
+    } else {
+      bloc(8, (d.kind === 'cmd' ? 'Commande' : 'Inscription') + ' - talon association', 'Talon à conserver par l\'association (tout est écrit dessus).', d.lignes, d.talonBas, true);
+      doc.setLineDashPattern([2, 2], 0); doc.setDrawColor(150); doc.setLineWidth(0.3); doc.line(5, 148.5, 205, 148.5); doc.setLineDashPattern([], 0);
+      doc.setFontSize(8); doc.setTextColor(130); doc.text('- - - découper ici - - -', 105, 147, { align: 'center' });
+      bloc(152, d.client.titre, d.client.texte, d.client.lignes, [d.kind === 'cmd' ? 'A rendre à l\'association contre votre article.' : 'Merci et à bientôt sur le terrain !'], true);
+    }
+  }
+  return doc.output('blob');
+}
+const blobU8 = async b => new Uint8Array(await b.arrayBuffer());
+function pdfOuvrir(blob, nom) {
+  const u = URL.createObjectURL(blob), w = window.open(u, '_blank');
+  if (!w) { const a = document.createElement('a'); a.href = u; a.download = nom; a.click(); }
+  setTimeout(() => URL.revokeObjectURL(u), 120000);
+}
+// ---- Actions ----
+async function bonCmdImprimer(id) {
+  const c = byId('commandes', id); if (!c) return;
+  try { toast('Préparation du bon…'); const b = await bonPdf([bonCmdData(c)], 'tout'); c.bonImprime = new Date().toISOString(); save(); pdfOuvrir(b, c.bonNo + '.pdf'); refresh(); } catch (e) { toast(e.message, 'e'); }
+}
+async function bonInsImprimer(sid, iid) {
+  const s = byId('sorties', sid), i = s && (s.inscrits || []).find(x => x.id === iid); if (!i) return;
+  try { toast('Préparation du bon…'); const b = await bonPdf([bonInsData(s, i)], 'tout'); i.bonImprime = new Date().toISOString(); save(); pdfOuvrir(b, i.bonNo + '.pdf'); refresh(); } catch (e) { toast(e.message, 'e'); }
+}
+function bonsAImprimer() {
+  const L = [];
+  (db.commandes || []).filter(c => c.bonNo && !c.bonImprime && c.statut !== 'Remis').forEach(c => L.push({ k: 'cmd', rec: c, d: () => bonCmdData(c), lib: c.bonNo + ' — ' + gdClient(c) + ' — ' + (gdArt(c.articleId).nom || '') }));
+  db.sorties.filter(s => s.statut === 'Prévue' && s.date >= today()).forEach(s => (s.inscrits || []).filter(i => i.bonNo && !i.bonImprime).forEach(i => L.push({ k: 'ins', rec: i, d: () => bonInsData(s, i), lib: i.bonNo + ' — ' + insNom(i) + ' — ' + s.titre + ' (' + fd(s.date) + ')' })));
+  return L;
+}
+async function bonsImprimerTout(kind) {
+  const L = bonsAImprimer().filter(x => !kind || x.k === kind); if (!L.length) return toast('Aucun bon en attente d\'impression');
+  try { toast('Préparation de ' + L.length + ' bon(s)…'); const b = await bonPdf(L.map(x => x.d()), 'tout'); pdfOuvrir(b, 'Bons a imprimer ' + today() + '.pdf');
+    if (await uiConfirm('Le PDF des ' + L.length + ' bon(s) est ouvert.\n\nLes marquer comme imprimés ? (Sinon ils restent dans « à imprimer plus tard ».)', { ok: 'Oui, imprimés' })) { L.forEach(x => x.rec.bonImprime = new Date().toISOString()); save(); refresh(); }
+  } catch (e) { toast(e.message, 'e'); }
+}
+function bonsBandeau(kind) {
+  const L = bonsAImprimer().filter(x => !kind || x.k === kind); if (!L.length) return '';
+  return '<div class="alert i"><i class="fa-solid fa-print"></i><div><b>' + L.length + ' bon(s) à imprimer plus tard</b> : ' + L.slice(0, 6).map(x => esc(x.lib)).join(' · ') + (L.length > 6 ? '…' : '') + '<div class="row mt" style="gap:6px"><button class="btn s p" onclick="bonsImprimerTout(' + (kind ? '\'' + kind + '\'' : '') + ')"><i class="fa-solid fa-print"></i> Tout imprimer (un seul PDF)</button></div><div class="small muted mt">La personne a déjà reçu son bon par e-mail si son adresse est connue : rien ne presse.</div></div></div>';
+}
+// ---- Textes des e-mails ----
+function etapesTexte(c) {
+  const k = Math.max(0, GD_STATUTS.indexOf(c.statut)), lib = ['Commande enregistrée', 'Commandée chez le fournisseur', 'Arrivée : prête à vous être remise', 'Remise : merci !'];
+  return lib.map((t, n) => (n < k ? '✅ ' : n === k ? '➡️ ' : '⬜ ') + t + (n === k ? '   ← votre commande en est là' : '')).join('\n');
+}
+function cmdMailTexte(c, premier) {
+  const a = gdArt(c.articleId), ad = c.adherentId && byId('adherents', c.adherentId), pr = (ad && ad.prenom) || String(gdClient(c)).split(' ').pop();
+  const k = GD_STATUTS.indexOf(c.statut);
+  const intro = premier ? 'Merci pour votre commande ! Voici votre bon de commande (en pièce jointe, à imprimer ou à garder sur votre téléphone).'
+    : k === 1 ? 'Bonne nouvelle : votre commande vient d\'être passée chez notre fournisseur.' : k === 2 ? '🎉 Votre article est arrivé ! Il vous sera remis lors d\'une prochaine sortie ou au local, contre votre bon de commande.' : k === 3 ? 'Votre article vous a été remis. Merci pour votre soutien et à bientôt sur le terrain !' : 'Votre commande a été mise à jour.';
+  return 'Bonjour ' + pr + ',\n\n' + intro + '\n\n🧾 Bon n° ' + c.bonNo + '\n' + (+c.quantite || 1) + ' × ' + (a.nom || '') + [c.taille && ' — taille ' + c.taille, c.couleur && ' — ' + c.couleur].filter(Boolean).join('') + (c.texteDos ? '\nTexte au dos : ' + c.texteDos : '') +
+    '\nPrix : ' + eur(gdN(c.prix)) + ' — ' + (c.paye ? 'payé' + (c.mode ? ' (' + c.mode + ')' : '') + ', merci' : 'à régler à l\'association') + '\n\nOù en est votre commande :\n' + etapesTexte(c) +
+    (k < 3 ? '\n\nGardez votre bon : vous le rendrez à l\'association quand vous recevrez votre article.' : '') + '\n\nPour toute question, répondez simplement à cet e-mail.\n\nSportivement,\n' + (S().name || 'L\'association');
+}
+const cmdEmail = c => { const ad = c.adherentId && byId('adherents', c.adherentId); return (ad && ad.email) || ((String(c.contact || '').match(/[^\s,;]+@[^\s,;]+\.[a-z]{2,}/i) || [])[0] || ''); };
+// ---- Tâche automatique : bons, e-mails, archivage ----
+let bonsJobBusy = false;
+async function bonsJob() {
+  if (bonsJobBusy || DEMO || !db || (db.users.length && !session) || !(can('goodies', true) || can('sorties', true))) return;
+  bonsJobBusy = true; let chg = false;
+  try {
+    if (!S().bonInitAt) {        // première fois : les anciennes commandes / inscriptions ne reçoivent rien
+      S().bonInitAt = new Date().toISOString();
+      (db.commandes || []).forEach(c => { c.mailEtape = c.statut; c.bonArch = 'avant'; c.bonImprime = c.bonImprime || 'avant'; });
+      db.sorties.forEach(s => (s.inscrits || []).forEach(i => { i.bonMailAt = i.bonMailAt || 'avant'; i.bonArch = 'avant'; i.bonImprime = i.bonImprime || 'avant'; }));
+      save(true); return;
+    }
+    const peut = driveConnected() && compteAssoOk(), mailOn = S().bonMail !== false && peut && S().googleClientId;
+    // Commandes de goodies
+    for (const c of (db.commandes || [])) {
+      if (!c.bonNo) { bonNo(c, 'C'); chg = true; }
+      if (peut && driveFolderId() && !c.bonArch) { try { archiver([DRIVE_RANGEMENT.bonsCmd, (c.date || today()).slice(0, 4)], c.bonNo + ' — ' + gdClient(c) + ' — ' + (gdArt(c.articleId).nom || '') + '.pdf', await bonPdf([bonCmdData(c)], 'tout')); c.bonArch = new Date().toISOString(); chg = true; } catch (e) { console.warn(e); } }
+      const em = cmdEmail(c);
+      if (mailOn && em && c.mailEtape !== c.statut && !c.mailErr) {
+        const premier = !c.mailEtape;
+        try {
+          const att = premier || GD_STATUTS.indexOf(c.statut) === 2 ? [{ name: 'Bon ' + c.bonNo + '.pdf', mime: 'application/pdf', data: await blobU8(await bonPdf([bonCmdData(c)], 'client')) }] : null;
+          await gmailSend(em, null, (premier ? 'Votre bon de commande ' : 'Votre commande ') + c.bonNo + ' : ' + (premier ? (gdArt(c.articleId).nom || 'goodies') : c.statut), cmdMailTexte(c, premier), null, att);
+          c.mailEtape = c.statut; c.mailAt = new Date().toISOString(); chg = true; log('E-mail', 'Commande ' + c.bonNo + ' (' + c.statut + ') envoyée à ' + gdClient(c));
+        } catch (e) { console.warn(e); if (/40\d/.test(e.message)) { c.mailErr = e.message.slice(0, 80); chg = true; } break; }
+      }
+    }
+    // Inscriptions
+    for (const s of db.sorties.filter(s => s.statut === 'Prévue' && s.date >= today())) {
+      for (const i of (s.inscrits || [])) {
+        if (!i.bonNo) { bonNo(i, 'I'); chg = true; }
+        if (peut && driveFolderId() && !i.bonArch) { try { archiver([DRIVE_RANGEMENT.bonsIns, s.date + ' — ' + s.titre], i.bonNo + ' — ' + insNom(i) + '.pdf', await bonPdf([bonInsData(s, i)], 'tout')); i.bonArch = new Date().toISOString(); chg = true; } catch (e) { console.warn(e); } }
+        const em = insEmail(i);
+        // les inscriptions en ligne reçoivent le bon avec la confirmation ; les autres (saisies par le bureau) le reçoivent ici
+        if (mailOn && em && !i.bonMailAt && !i.enLigne && !i.bonMailErr) {
+          try { await gmailSend(em, null, 'Votre bon d\'inscription ' + i.bonNo + ' : ' + s.titre + ' du ' + fd(s.date), confirmTexte(s, i, 0), null, [{ name: 'Bon ' + i.bonNo + '.pdf', mime: 'application/pdf', data: await blobU8(await bonPdf([bonInsData(s, i)], 'client')) }]);
+            i.bonMailAt = new Date().toISOString(); chg = true; log('E-mail', 'Bon d\'inscription ' + i.bonNo + ' envoyé à ' + insNom(i));
+          } catch (e) { console.warn(e); if (/40\d/.test(e.message)) { i.bonMailErr = e.message.slice(0, 80); chg = true; } break; }
+        }
+      }
+    }
+  } finally { bonsJobBusy = false; if (chg) save(true); }
+}
+setTimeout(bonsJob, 9000); setInterval(bonsJob, 60000);
+// La confirmation des inscriptions en ligne emporte le bon en pièce jointe
+{
+  const _ct = confirmTexte;
+  confirmTexte = function (s, i, rang) { const t = _ct.apply(this, arguments); if (rang) return t; bonNo(i, 'I'); return t + '\n\n🧾 Votre bon d\'inscription n° ' + i.bonNo + ' est en pièce jointe (à imprimer ou à garder sur votre téléphone).'; };
+  const _g2 = gmailSend;
+  gmailSend = async function (to, bcc, subject, text, replyTo, att) {
+    if (!att && /^Inscription confirmée : /.test(subject || '')) {
+      const m = String(text).match(/bon d'inscription n° (I-\d{4}-\d{4})/), s = m && db.sorties.find(x => (x.inscrits || []).some(i => i.bonNo === m[1]));
+      const i = s && s.inscrits.find(x => x.bonNo === m[1]);
+      if (i) { try { att = [{ name: 'Bon ' + i.bonNo + '.pdf', mime: 'application/pdf', data: await blobU8(await bonPdf([bonInsData(s, i)], 'client')) }]; i.bonMailAt = new Date().toISOString(); } catch (e) { } }
+    }
+    return _g2.call(this, to, bcc, subject, text, replyTo, att);
+  };
+}
+// ---- Boutons dans les écrans ----
+{
+  const _ra = ENT.commandes.rowActions;
+  ENT.commandes.rowActions = c => '<button class="btn s" title="Bon de commande (PDF à imprimer)" onclick="bonCmdImprimer(\'' + c.id + '\')"><i class="fa-solid fa-ticket"></i>' + (c.bonImprime ? '' : ' <span class="small">à impr.</span>') + '</button>' + (_ra ? _ra(c) : '');
+  ENT.commandes.cols.splice(1, 0, { l: 'Bon', v: c => '<span class="small"><b>' + esc(c.bonNo || '—') + '</b>' + (cmdEmail(c) ? '<br>' + (c.mailEtape === c.statut ? '📧 client prévenu' : '📧 e-mail à envoyer') : '<br><span class="muted">pas d\'e-mail</span>') + '</span>', s: c => c.bonNo || '' });
+  const _gv = VIEWS.goodies.r;
+  VIEWS.goodies.r = function () {
+    let h = _gv.apply(this, arguments); if (gdTab !== 'cmd') return h;
+    const k = h.indexOf('</div>', h.indexOf('class="tabs"')) + 6;
+    const info = compteAlerte() + bonsBandeau('cmd') + '<div class="small muted mb"><i class="fa-solid fa-envelope"></i> Chaque nouvelle commande reçoit son <b>bon en PDF par e-mail</b>, puis un e-mail à chaque étape (commandée, arrivée, remise) : <label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox"' + (S().bonMail !== false ? ' checked' : '') + ' onchange="S().bonMail=this.checked;save()"> activé</label>. Les bons sont rangés dans le Drive de l\'association (« ' + DRIVE_RANGEMENT.bonsCmd + ' »).</div>';
+    return h.slice(0, k) + info + h.slice(k);
+  };
+  const _sv = VIEWS.sortie.r;
+  VIEWS.sortie.r = function (id) {
+    let h = _sv.apply(this, arguments); const s = byId('sorties', id); if (!s) return h;
+    h = h.replace(/<button class="ib" onclick="insDel\('([^']+)','([^']+)'\)">/g, (m, a, b) => '<button class="ib" title="Bon d\'inscription (PDF)" onclick="bonInsImprimer(\'' + a + '\',\'' + b + '\')"><i class="fa-solid fa-ticket"></i></button>' + m);
+    const n = (s.inscrits || []).filter(i => i.bonNo && !i.bonImprime).length;
+    if (n && s.date >= today() && can('sorties', true)) h = '<div class="alert i"><i class="fa-solid fa-print"></i><div><b>' + n + ' bon(s) d\'inscription à imprimer plus tard</b> (les inscrits avec une adresse e-mail l\'ont déjà reçu). <button class="btn s p" onclick="bonsImprimerSortie(\'' + id + '\')"><i class="fa-solid fa-print"></i> Imprimer les bons de cette sortie</button></div></div>' + h;
+    return h;
+  };
+}
+async function bonsImprimerSortie(sid) {
+  const s = byId('sorties', sid), L = (s.inscrits || []).filter(i => i.bonNo && !i.bonImprime); if (!L.length) return;
+  try { const b = await bonPdf(L.map(i => bonInsData(s, i)), 'tout'); pdfOuvrir(b, 'Bons ' + s.titre + '.pdf');
+    if (await uiConfirm('Marquer ces ' + L.length + ' bon(s) comme imprimés ?', { ok: 'Oui' })) { L.forEach(i => i.bonImprime = new Date().toISOString()); save(); refresh(); } } catch (e) { toast(e.message, 'e'); }
+}
+// Le scanner de pointage reconnaît aussi les bons d'inscription (QR « RN-BON|I-… »)
+{
+  const _qh = qrHit;
+  qrHit = function (sid, txt) {
+    const m = String(txt || '').match(/^RN-BON\|(I-\d{4}-\d{4})\|/);
+    if (m) { const s = byId('sorties', sid), i = s && (s.inscrits || []).find(x => x.bonNo === m[1]);
+      if (i) { i.present = true; i.pointeAt = new Date().toISOString(); delete i.absent; save(); toast('✔ ' + insNom(i) + ' présent(e) (bon ' + i.bonNo + ')', 's'); try { pointageMaj(sid); } catch (e) { } return; }
+      toast('Ce bon n\'est pas pour cette sortie', 'w'); return; }
+    return _qh.apply(this, arguments);
+  };
+}
 
 try { const vb = document.getElementById('ver-btn'); if (vb) vb.textContent = 'v' + APP_VERSION; } catch (e) { }
 boot();</script></body></html>
