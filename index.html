@@ -9600,7 +9600,8 @@ setTimeout(espaceAutoJob, 10000); setInterval(espaceAutoJob, 60000);
   const _x = esFetchExtra;
   esFetchExtra = async function (action, a, sortie, o, resp, jr) {
     if (action === 'desinscription') { const s = byId('sorties', sortie); if (s && s.formId && !s.formClosed && driveConnected()) { try { await formFetch(s.id, true); } catch (e) { } }
-      if (s) notifier('Désinscription', adhName(a) + ' ne vient plus à « ' + s.titre + ' » du ' + fd(s.date) + (o && o.t ? ' — « ' + o.t + ' »' : '') + (a.email ? '\nE-mail : ' + a.email : ''), 'sorties:' + s.id, a.email); }
+      if (s) notifier('Désinscription', adhName(a) + ' ne vient plus à « ' + s.titre + ' » du ' + fd(s.date) + (o && o.motif ? '\nRaison : ' + o.motif : '') + (o && o.t ? ' — « ' + o.t + ' »' : '') + (a.email ? '\nE-mail : ' + a.email : ''), 'sorties:' + s.id, a.email);
+        if (s) { (s.desistements = s.desistements || []).push({ at: (resp && resp.createTime) || new Date().toISOString(), adherentId: a.id, motif: (o && o.motif) || '', t: (o && o.t) || '' }); if (o && o.motif) o.t = o.motif + (o.t ? ' — ' + o.t : ''); } }
     return _x.apply(this, arguments);
   };
 }
