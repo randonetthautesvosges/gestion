@@ -140,9 +140,24 @@
       return '<div class="s" style="align-items:flex-start"><div class="d" style="background:#dcebf7;color:#1f6fa8;font-size:20px">📌<br><small style="font-size:11px">à définir</small></div><div style="flex:1"><b>' + es(s.titre) + '</b><br><small>' + es(s.periode) + ' · ' + es(s.commune) + (line ? ' · ' + es(line) : '') + '</small>' + (s.traceImg ? '<img src="' + s.traceImg + '" alt="Tracé" loading="lazy" style="display:block;width:100%;max-width:320px;height:90px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;box-sizing:border-box">' : '') + (s.url ? '<div class="plk"><a target="_blank" rel="noopener" href="' + es(s.url) + '">🗺️ Le parcours sur Visorando</a></div>' : '') + '</div></div>'; }).join('');
     pr.insertAdjacentElement('afterend', sec);
   }
+  function parcoursLib(p) {
+    var L = p.parcours || []; if (!L.length || document.getElementById('parcours-lib')) return;
+    var anchor = document.getElementById('projets') || document.getElementById('pr'); if (!anchor) return;
+    var sec = document.createElement('div'); sec.id = 'parcours-lib'; sec.style.marginTop = '22px';
+    var card = function (s) { var P = s.pc || {}, line = [P.distance && nf.format(P.distance) + ' km', P.dplus && P.dplus + ' m D+', dur(P.dureeMin), P.difficulte].filter(Boolean).join(' · ');
+      var url = P.url || '', dep = s.gps ? s.gps.join(',') : [s.rdv, s.commune].filter(Boolean).join(', ');
+      return '<div class="s" style="align-items:flex-start"><div class="d" style="background:#e9efdc;color:#3b4d1d;font-size:22px">🧭</div><div style="flex:1;min-width:0"><b>' + es(s.titre) + '</b><br><small>' + es(s.commune) + (line ? ' · ' + es(line) : '') + '</small>' +
+        (P.traceImg ? '<img src="' + P.traceImg + '" alt="Tracé" loading="lazy" style="display:block;width:100%;max-width:320px;height:90px;object-fit:contain;background:#f7f5ec;border:1px solid #e3dfcf;border-radius:10px;padding:5px;margin-top:8px;box-sizing:border-box">' : '') +
+        '<div class="plk">' + (url ? '<a target="_blank" rel="noopener" href="' + es(url) + '">🗺️ Le parcours sur Visorando</a>' : '') + (dep ? '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dep) + '">🧭 Aller au départ</a>' : '') + '</div></div></div>'; };
+    var n = 6;
+    sec.innerHTML = '<h3 style="margin:0 0 4px;color:#3b4d1d">🧭 Nos parcours à refaire</h3><p style="font-size:13px;color:#777;margin:0 0 8px">Les randos déjà faites ensemble : refaites-les quand vous voulez… et emportez un sac pour ramasser quelques déchets ! 🧤</p><div id="pl-list">' + L.slice(0, n).map(card).join('') + '</div>' + (L.length > n ? '<div class="plk"><button type="button" id="pl-more" style="cursor:pointer">Voir les ' + L.length + ' parcours</button></div>' : '');
+    anchor.insertAdjacentElement('afterend', sec);
+    var mb = document.getElementById('pl-more'); if (mb) mb.onclick = function () { document.getElementById('pl-list').innerHTML = L.map(card).join(''); mb.remove(); };
+  }
   function enhance(p) {
     try { adhForm(p); } catch (e) { }
     try { projets(p); } catch (e) { }
+    try { parcoursLib(p); } catch (e) { }
     var pr = document.getElementById('pr'); if (!pr || !p || !p.prochaines) return;
     var cards = pr.querySelectorAll(':scope > .s');
     p.prochaines.forEach(function (s, i) {

@@ -2570,7 +2570,7 @@ async function load() {
     const ck = await crypto.subtle.importKey('raw', b64d(M.kc), 'AES-GCM', false, ['decrypt']); CK = ck;
     C = await dec(ck, D.c); at = D.at;
   } catch (x) { console.error(x); return fatal('Ce lien n\'ouvre pas les données.', 'Demandez un nouveau lien au bureau de l\'association.'); }
-  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets', 'coin'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
+  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets', 'coin', 'parcours'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
   ['faites', 'ins', 'cmd', 'badges', 'fil', 'interets', 'coinMoi', 'absents'].forEach(k => { if (!Array.isArray(M[k])) M[k] = []; }); M.insd = M.insd || {}; M.att = M.att || {}; M.annul = M.annul || {};
   { const der = {}; pend().forEach(p => { if (p.a === 'inscription' || p.a === 'desinscription') der[p.s] = p; });   // pour une sortie, seule la dernière demande (inscription OU annulation) compte
     setPend(pend().filter(p => (p.a !== 'inscription' && p.a !== 'desinscription') || (der[p.s] && der[p.s].t === p.t && der[p.s].a === p.a))); }
@@ -2639,7 +2639,7 @@ const isIns = id => { const p = pIns(id); return p ? p.a === 'inscription' && !r
 const fut = () => C.sorties.filter(s => !s.annule);
 const futAll = () => C.sorties;
 const rangAtt = id => (M.att || {})[id] || 0;
-const sortie = id => C.sorties.find(s => s.id === id) || C.passees.find(s => s.id === id);
+const sortie = id => C.sorties.find(s => s.id === id) || C.passees.find(s => s.id === id) || (C.parcours || []).find(s => s.id === id);
 const filNew = () => (M.fil || []).filter(m => m.de === 'bureau' && m.at > (localStorage.getItem('rn_es_lu_' + ID) || '')).length;
 const faite = id => M.faites.find(s => s.id === id);
 const totMoi = () => M.faites.reduce((t, s) => t + (+s.kg || 0), 0);
@@ -2667,7 +2667,7 @@ function entete() {
   $('#h-n').hidden = !n; $('#h-n').textContent = n;
 }
 const NAVS = () => [['accueil', '🏠', 'Accueil'], ['sorties', '🥾', 'Sorties'], ['carte', '🪪', 'Ma carte'], ['bilan', '♻️', 'Mon bilan'], M.bureau ? ['bureau', '🗂️', 'Bureau'] : null, ['plus', '☰', 'Plus']].filter(Boolean);
-const PLUS = ['plus', 'coin', 'notifs', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
+const PLUS = ['plus', 'parcours', 'coin', 'notifs', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
 function nav() { $('#nav').innerHTML = NAVS().map(x => '<button class="' + (x[0] === TAB || (x[0] === 'plus' && PLUS.includes(TAB)) ? 'on' : '') + '" onclick="RN.go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + x[2] + '</button>').join(''); }
 window.RN = {};
 RN.gform = id => {
@@ -2706,6 +2706,49 @@ function cd(s) { const n = Math.max(0, jours(s.date)), P = s.pc || {}; return '<
 
 /* ====================== PAGES ====================== */
 const PAGES = {};
+
+
+/* ====================== PARCOURS À REFAIRE (anciennes randos) ====================== */
+let PCF = { q: '', d: '', tri: 'recent' };
+PAGES.parcours = () => {
+  const L0 = C.parcours || [];
+  if (!L0.length) return '<div class="card"><h2>🧭 Parcours à refaire</h2><div class="mute">Les parcours des randos déjà faites apparaîtront ici, pour pouvoir les refaire quand vous voulez.</div></div>';
+  const diffs = [...new Set(L0.map(s => (s.pc || {}).difficulte).filter(Boolean))];
+  let L = L0.filter(s => (!PCF.q || (s.titre + ' ' + s.commune + ' ' + s.lieu).toLowerCase().includes(PCF.q.toLowerCase())) && (!PCF.d || (s.pc || {}).difficulte === PCF.d));
+  const km = s => (s.pc || {}).distance || 0;
+  L = L.slice().sort(PCF.tri === 'court' ? (a, b) => km(a) - km(b) : PCF.tri === 'long' ? (a, b) => km(b) - km(a) : PCF.tri === 'az' ? (a, b) => a.titre.localeCompare(b.titre) : (a, b) => (b.derniere || '').localeCompare(a.derniere || ''));
+  let h = '<div class="card"><h2>🧭 Parcours à refaire</h2><div class="mute">Les randos que nous avons déjà faites ensemble : refaites-les quand vous voulez, seul(e), en famille ou entre amis. Pensez à prendre un sac et des gants : chaque déchet ramassé compte ! 🧤</div>' +
+    '<input id="pc-q" placeholder="🔎 Chercher un lieu, une commune…" value="' + E(PCF.q) + '" oninput="RN.pcf(\'q\',this.value)" style="margin-top:10px">' +
+    '<div class="btns" style="margin-top:8px">' + [['recent', 'Plus récents'], ['court', 'Plus courts'], ['long', 'Plus longs'], ['az', 'A → Z']].map(([k, l]) => '<button class="btn s ' + (PCF.tri === k ? 'p' : '') + '" onclick="RN.pcf(\'tri\',\'' + k + '\')">' + l + '</button>').join('') + '</div>' +
+    (diffs.length > 1 ? '<div class="btns" style="margin-top:4px"><button class="btn s ' + (!PCF.d ? 'p' : '') + '" onclick="RN.pcf(\'d\',\'\')">Toutes difficultés</button>' + diffs.map(d => '<button class="btn s ' + (PCF.d === d ? 'p' : '') + '" onclick="RN.pcf(\'d\',\'' + E(d) + '\')">' + E(d) + '</button>').join('') + '</div>' : '') + '</div>';
+  h += L.length ? L.map(s => { const P = s.pc || {};
+    return '<div class="card so" style="cursor:pointer;display:block" onclick="RN.parcours(\'' + s.id + '\')">' + (P.carteMini ? '<img src="' + P.carteMini + '" alt="" loading="lazy" style="display:block;width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:8px;border:1px solid var(--line)">' : P.traceImg ? '<img src="' + P.traceImg + '" alt="" loading="lazy" style="display:block;width:100%;height:110px;object-fit:contain;border-radius:12px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);padding:6px">' : '') +
+      '<b style="font-size:17px">' + E(s.titre) + '</b><div class="m"><span>📍 ' + E(s.commune || s.lieu) + '</span>' + (pcLine(s) ? '<span>🥾 ' + E(pcLine(s)) + '</span>' : '') + '</div><div class="mute" style="margin-top:3px">Fait ' + (s.fois > 1 ? s.fois + ' fois, la dernière' : '') + ' le ' + E(fds(s.derniere)) + (s.kg ? ' · ' + kg(s.kg) + ' ramassés' : '') + '</div></div>'; }).join('')
+    : '<div class="card"><div class="mute">Aucun parcours ne correspond.</div></div>';
+  return h;
+};
+RN.pcf = (k, v) => { PCF[k] = v; if (k === 'q') { clearTimeout(RN.__pcq); RN.__pcq = setTimeout(() => { RN.go('parcours', true); const i = document.getElementById('pc-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 350); } else RN.go('parcours', true); };
+RN.parcours = id => {
+  const s = (C.parcours || []).find(x => x.id === id); if (!s) return; const P = s.pc || {};
+  const box = (v, l) => v || v === 0 ? '<div><b>' + v + '</b><span>' + l + '</span></div>' : '';
+  let h = '<div class="top"><div><span class="tag">🧭 Parcours à refaire</span><h2 style="margin-top:6px">' + E(s.titre) + '</h2><div class="mute">' + E([s.commune, s.lieu].filter(Boolean).join(' · ')) + '</div></div><button class="x" onclick="RN.ferme()">×</button></div>';
+  h += '<div class="st2">' + box(P.distance ? nf.format(P.distance) + ' km' : '', 'distance') + box(dur(P.dureeMin), 'de marche') + box(P.dplus ? '↗ ' + P.dplus + ' m' : '', 'dénivelé +') + box(P.dmoins ? '↘ ' + P.dmoins + ' m' : '', 'dénivelé −') + box(P.altMax ? P.altMax + ' m' : '', 'point haut') + box(P.difficulte, 'difficulté') + box(P.retour ? (/boucle|oui/i.test(P.retour) ? 'Oui' : P.retour) : '', 'boucle') + '</div>';
+  const csrc = P.carte || CARTES[s.id] || P.carteMini || '';
+  const img = (csrc || P.carteF) ? '<img id="dcarte" src="' + csrc + '" alt="Carte du parcours" onclick="RN.zoom(\'' + s.id + '\')" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in">' : '';
+  if (!P.gpx && img) h += img;
+  if (P.gpx || (P.points || []).length || s.gps) h += '<div class="map" id="dmap"' + (!P.gpx && img ? ' style="height:220px"' : '') + '></div>' + profil(P.gpx);
+  if (P.gpx && img) h += '<details style="margin:8px 0"><summary class="mute" style="cursor:pointer">🗺️ Voir aussi la carte de la fiche Visorando</summary>' + img + '</details>';
+  const dep = s.gps ? s.gps.join(',') : (P.points || [])[0] ? P.points[0].lat + ',' + P.points[0].lon : P.gpx ? P.gpx[0][0] + ',' + P.gpx[0][1] : [s.rdv, s.commune].filter(Boolean).join(', ');
+  h += '<div class="row"><div class="l">📍 <b>Départ</b><br>' + E(s.rdv || s.lieu || s.commune || '—') + '</div>' + (dep ? '<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dep) + '">🧭 Y aller</a>' : '') + '</div>';
+  if (P.desc) h += '<h3>🥾 Le parcours</h3><p class="mute" style="white-space:pre-line;color:var(--ink)">' + E(P.desc) + '</p>';
+  if ((P.points || []).length) h += '<h3>📌 Points de passage</h3>' + P.points.map(q => '<div class="row"><div class="l"><b>' + E(q.nom) + '</b><br><span class="mute">' + (q.alt != null ? q.alt + ' m' : '') + (q.km != null ? ' · km ' + nf.format(q.km) : '') + '</span></div></div>').join('');
+  if (P.infos) h += '<h3>ℹ️ À savoir</h3><p class="mute" style="white-space:pre-line;color:var(--ink)">' + E(P.infos) + '</p>';
+  h += '<div class="card ann" style="box-shadow:none;margin-top:12px"><b>🗓️ Nous l’avons fait ' + (s.fois > 1 ? s.fois + ' fois' : '') + '</b><div class="mute">' + s.dates.map(d => E(fds(d))).join(' · ') + (s.kg ? ' — ' + kg(s.kg) + ' de déchets ramassés' : '') + '</div></div>';
+  h += '<div class="mute" style="margin-top:10px">⛑️ Vous partez sans encadrant : prévenez un proche de votre itinéraire, prenez de l’eau, une veste et un téléphone chargé. Pinces et sacs ? Demandez-en au bureau.</div>';
+  h += '<div class="btns">' + (P.url ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(P.url) + '">🗺️ Visorando</a>' : '') + (P.gpx ? '<button class="btn s" onclick="RN.gpx(\'' + s.id + '\')">⬇️ GPX</button>' : '') + '<button class="btn s" onclick="RN.go(\'signal\')">📍 Signaler un dépôt sauvage</button></div>';
+  feuille(h); if (P.gpx || (P.points || []).length || s.gps) setTimeout(() => drawMap(s), 80);
+  if (P.carteF && !P.carte && !CARTES[s.id]) chargeCarte(s).then(src => { const i = document.getElementById('dcarte'); if (src && i) i.src = src; });
+};
 
 /* ====================== LE COIN (questions, infos…) & NOTIFICATIONS ====================== */
 const CATS = { question: '❓ Question', info: 'ℹ️ Info / bon plan', idee: '💡 Idée', covoit: '🚗 Covoiturage', objet: '🔎 Perdu / trouvé' };
@@ -2750,7 +2793,7 @@ PAGES.coin = () => {
     '<label>Votre message</label><textarea id="co-t" maxlength="1500" placeholder="Ex. Quelqu’un monte depuis Remiremont samedi ?"></textarea><div class="btns"><button class="btn p" id="co-go" onclick="RN.coinGo()">✈️ Publier</button></div></div>';
   if (P.some(p => p.a === 'coin')) h += P.filter(p => p.a === 'coin').map(p => '<div class="card" style="opacity:.75"><div class="mute">⏳ En cours d’envoi · ' + E((CATS[p.d.cat] || '')) + '</div>' + E(p.d.t) + '</div>').join('');
   const cats = ['tous'].concat(Object.keys(CATS).filter(k => C.coin.some(p => p.cat === k)));
-  if (cats.length > 2) h += '<div class="btns" style="margin:0 0 8px">' + cats.map(k => '<button class="btn s ' + (COINCAT === k ? 'p' : '') + '" onclick="COINCAT=\'' + k + '\';RN.go(\'coin\',true)">' + (k === 'tous' ? 'Tout' : CATS[k]) + '</button>').join('') + '</div>';
+  if (cats.length > 2) h += '<div class="btns" style="margin:0 0 8px">' + cats.map(k => '<button class="btn s ' + (COINCAT === k ? 'p' : '') + '" onclick="RN.coinCat(\'' + k + '\')">' + (k === 'tous' ? 'Tout' : CATS[k]) + '</button>').join('') + '</div>';
   const vu = localStorage.getItem('rn_es_coin_prev_' + ID) || '';
   const L = C.coin.filter(p => COINCAT === 'tous' || p.cat === COINCAT);
   h += L.length ? L.map(p => {
@@ -2762,6 +2805,7 @@ PAGES.coin = () => {
   }).join('') : '<div class="card"><div class="mute">Rien pour l’instant : lancez la discussion !</div></div>';
   return h;
 };
+RN.coinCat = k => { COINCAT = k; RN.go('coin', true); };
 RN.coinGo = async () => {
   const c = $('#co-c').value, t = $('#co-t').value.trim(); if (!t) return toast('Écrivez votre message');
   $('#co-go').disabled = true;
@@ -2771,7 +2815,7 @@ RN.coinGo = async () => {
 };
 RN.coinRep = id => {
   const p = C.coin.find(x => x.id === id); if (!p) return;
-  feuille('<div class="top"><h2>↩️ Répondre</h2><button class="x" onclick="ferme()">×</button></div><div class="mute" style="white-space:pre-line;background:var(--bg);padding:8px 10px;border-radius:10px">' + E(p.de || '') + ' : ' + E(p.t) + '</div><label>Votre réponse</label><textarea id="cr-t" maxlength="1000"></textarea><div class="btns"><button class="btn p" id="cr-go">✈️ Envoyer</button></div>');
+  feuille('<div class="top"><h2>↩️ Répondre</h2><button class="x" onclick="RN.ferme()">×</button></div><div class="mute" style="white-space:pre-line;background:var(--bg);padding:8px 10px;border-radius:10px">' + E(p.de || '') + ' : ' + E(p.t) + '</div><label>Votre réponse</label><textarea id="cr-t" maxlength="1000"></textarea><div class="btns"><button class="btn p" id="cr-go">✈️ Envoyer</button></div>');
   $('#cr-go').onclick = async () => { const t = $('#cr-t').value.trim(); if (!t) return toast('Écrivez votre réponse'); $('#cr-go').disabled = true; const r = await send('coin_rep', '-', { pid: id, t }, 'Réponse dans le coin — ' + M.prenom + ' ' + M.nom, t); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Réponse envoyée'); RN.go('coin', true); } else $('#cr-go').disabled = false; };
 };
 // Actualisation toute seule toutes les 3 minutes (et au retour sur l'appli) : nouvelles réponses → notification
@@ -2797,7 +2841,7 @@ PAGES.accueil = () => {
   if (an.y) { const ref = prev ? prev.kg : 0, pc = ref ? Math.round(an.kg / ref * 100) : 100; h += '<div class="card"><h2>🎯 L’association en ' + an.y + '</h2><div class="row"><div class="l">' + kg(an.kg) + ' ramassés en ' + an.sorties + ' sortie' + (an.sorties > 1 ? 's' : '') + '</div><div class="r">' + (ref ? pc + ' % de ' + (an.y - 1) : '') + '</div></div>' + (ref ? '<div class="bar o"><i style="width:0" data-w="' + Math.min(100, pc) + '%"></i></div>' : '') + '<div class="mute" style="margin-top:6px">Votre part cette année : ' + kg(M.sy.kg) + (an.kg ? ' soit ' + nf.format(M.sy.kg / an.kg * 100) + ' % du total 💪' : '') + '</div></div>'; }
   if (M.bureau) { const r = M.bureau.reunions[0], nt = M.bureau.taches.length; h += '<div class="card ann"><h2>🗂️ ' + E(M.bureau.fonction || 'Membre du bureau') + '</h2><div class="mute">' + (r ? '📅 Prochaine réunion : <b>' + E(r.type) + '</b> le ' + E(fds(r.date)) + (r.heure ? ' à ' + E(r.heure) : '') + (r.rep ? ' · ' + E(r.rep) : ' · <b>réponse à donner</b>') : 'Pas de réunion programmée.') + '<br>✅ ' + (nt ? nt + ' tâche(s) à faire' : 'Aucune tâche en cours') + '</div><div class="btns"><button class="btn p s" onclick="RN.go(\'bureau\')">Mon espace bureau</button>' + (M.bureau.appli ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(M.bureau.appli) + '">🖥️ Appli de gestion</a>' : '') + '</div></div>'; }
   const nIns = fut().filter(s => isIns(s.id)).length;
-  h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
+  h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, C.parcours.length ? ['parcours', '🧭', 'Parcours à refaire', C.parcours.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
     grp('Mon adhésion', '🪪', '#d0743c', [['carte', '🪪', 'Ma carte QR'], ['cotis', '💶', 'Cotisation & RIB'], co.ok && !co.gratuit && co.montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['boutique', '👕', 'Goodies', M.cmd.filter(c => c.statut !== 'Remis').length]]) +
     grp('La vie de l’asso', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin : questions & infos', coinNew()], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale', M.ag && M.ag.droit && !M.ag.rep ? 1 : 0] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['materiel', '🧤', 'Matériel']]) +
     grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>';
@@ -2805,7 +2849,7 @@ PAGES.accueil = () => {
   return h;
 };
 PAGES.plus = () => (C.ag ? '<div class="card ann" style="cursor:pointer" onclick="RN.go(\'ag\')"><b>🏛️ ' + E(C.ag.type) + ' — ' + E(fdl(C.ag.date)) + '</b></div>' : '') + '<div class="grps">' + grp('Mon adhésion', '🪪', '#d0743c', [['cotis', '💶', 'Cotisation & RIB'], (M.cotis || {}).ok && !(M.cotis || {}).gratuit && (M.cotis || {}).montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['carte', '🪪', 'Ma carte QR'], ['boutique', '👕', 'Goodies']]) +
-  grp('Sorties', '🥾', '#56702c', [['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['mes', '✅', 'Mes inscriptions'], ['materiel', '🧤', 'Matériel'], ['securite', '⛑️', 'Sécurité']]) +
+  grp('Sorties', '🥾', '#56702c', [['parcours', '🧭', 'Parcours à refaire'], ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['mes', '✅', 'Mes inscriptions'], ['materiel', '🧤', 'Matériel'], ['securite', '⛑️', 'Sécurité']]) +
   grp('L’association', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin', coinNew()], ['notifs', '🔔', 'Notifications'], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale'] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['signal', '📍', 'Signaler un dépôt']]) +
   grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>' +
   '<div class="card small mute">📱 <b>Astuce</b> : ajoutez cette page à l’écran d’accueil (Safari : Partager → « Sur l’écran d’accueil » ; Chrome : menu ⋮ → « Ajouter à l’écran d’accueil »). <button class="btn s" style="margin-left:6px" onclick="RN.sombre()">🌙 Mode sombre</button></div>';
