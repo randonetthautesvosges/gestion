@@ -17,7 +17,12 @@
 <title>Mon espace — Rando'Nett Hautes Vosges</title>
 <link rel="icon" href="espace-192.png">
 <link rel="apple-touch-icon" href="espace-192.png">
-<link rel="manifest" href="espace.webmanifest">
+<link rel="manifest" href="espace.webmanifest" id="es-manifest">
+<script>
+/* iPhone / iPad : sans manifeste, « Sur l'écran d'accueil » garde l'adresse complète (avec la clé personnelle après le #) */
+(function () { try { var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && /[#&]k=/.test(location.hash)) { var m = document.getElementById('es-manifest'); if (m) m.parentNode.removeChild(m); } } catch (e) { } })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -2558,7 +2563,7 @@ async function fetchData() {
   throw new Error('net');
 }
 async function load() {
-  if (!K || !G) return fatal('Ce lien est incomplet.', 'Demandez votre lien personnel au bureau de l\'association.');
+  if (!K || !G) return lienAColler();
   if (!window.crypto || !crypto.subtle) return fatal('Ce navigateur est trop ancien.', 'Ouvrez le lien avec Chrome, Safari ou Firefox à jour.');
   let D, live;
   try { const r = await fetchData(); D = JSON.parse(r.txt); live = r.live; } catch (x) { return fatal('Impossible de charger votre espace.', 'Vérifiez la connexion internet puis réessayez.', true); }
@@ -2596,6 +2601,16 @@ function banMaj() {
   const a = document.getElementById('app'); if (a && a.firstChild !== b) a.insertBefore(b, a.firstChild);
 }
 
+function lienAColler() {
+  $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">Ouvrez votre espace</h2><p>Collez ici le <b>lien personnel</b> reçu par e-mail (appui long → Coller) :</p>' +
+    '<textarea id="lien-c" rows="3" placeholder="https://…/adherent.html#g=…&k=…" style="width:100%;margin:8px 0"></textarea><div class="btns" style="justify-content:center"><button class="btn p" id="lien-ok">Ouvrir mon espace</button></div>' +
+    '<p class="mute" style="margin-top:12px">Sur iPhone, après l’avoir ajouté à l’écran d’accueil, l’application a besoin de ce lien une seule fois. Pas de lien ? Demandez-le au bureau de l’association.</p></div>';
+  const go = () => { const v = String($('#lien-c').value || '').trim(), h = v.includes('#') ? v.slice(v.indexOf('#') + 1) : v.replace(/^[^?]*\?/, ''); const q = new URLSearchParams(h);
+    if (!q.get('k') || !q.get('g')) return toast('Ce n’est pas le bon lien : copiez tout le lien de l’e-mail');
+    try { localStorage.setItem('rn_espace_lien', h); } catch (x) { } location.hash = h; location.reload(); };
+  $('#lien-ok').onclick = go;
+  if (navigator.clipboard && navigator.clipboard.readText) $('#lien-c').addEventListener('focus', async () => { try { const v = await navigator.clipboard.readText(); if (/[#&]k=/.test(v) && !$('#lien-c').value) $('#lien-c').value = v; } catch (x) { } }, { once: true });
+}
 function fatal(t, s, retry) { $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">' + E(t) + '</h2><p>' + E(s) + '</p>' + (retry ? '<button class="btn p" onclick="location.reload()">Réessayer</button>' : '') + '</div>'; }
 
 /* ====================== ENVOI DES DEMANDES ====================== */
