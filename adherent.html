@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 3.4 de l'appli de gestion.
+  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 3.5 de l'appli de gestion.
   À déposer dans le dépôt GitHub « gestion », à côté de index.html.
   Chaque adhérent l'ouvre avec SON lien : adherent.html#g=<gist>&o=<compte>&k=<clé personnelle>.
   La clé reste sur le téléphone (après le #) : elle sert à déchiffrer ses données (AES-256-GCM). Rien n'est lisible sans elle.
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.4">
+<meta name="app-version" content="3.5">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2512,7 +2512,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.4';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.5';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3076,6 +3076,16 @@ RN.detail = id => {
 async function chargeCarte(s) {
   const P = s.pc || {}; if (P.carte) return P.carte; if (CARTES[s.id]) return CARTES[s.id]; if (!P.carteF || !C.cartes || !C.cartes.g || !CK) return '';
   try { const r = await fetch('https://gist.githubusercontent.com/' + encodeURIComponent(C.cartes.o || O) + '/' + C.cartes.g + '/raw/' + P.carteF + '?t=' + encodeURIComponent(at), { cache: 'no-store' }); if (!r.ok) return ''; const o = await dec(CK, (await r.text()).trim()); return (CARTES[s.id] = o.carte || ''); } catch (x) { console.warn(x); return ''; }
+}
+// Parcours complet chargé à la demande (fichier chiffré à côté des cartes)
+async function chargePc(s) {
+  const P = s.pc; if (!P || !P.leger || !P.pcF) return; P.leger = 0;
+  if (!C.cartes || !C.cartes.g || !CK) return;
+  try { const r = await fetch('https://gist.githubusercontent.com/' + encodeURIComponent(C.cartes.o || O) + '/' + C.cartes.g + '/raw/' + P.pcF + '?t=' + encodeURIComponent(at), { cache: 'no-store' }); if (!r.ok) return; const o = await dec(CK, (await r.text()).trim()); if (o && o.pc) s.pc = Object.assign({}, o.pc, { carteMini: o.pc.carteMini || P.carteMini || '', traceImg: o.pc.traceImg || P.traceImg || '' }); } catch (x) { console.warn(x); }
+}
+{
+  const avecPc = f => async (id, ...a) => { const s = sortie(id); if (s && s.pc && s.pc.leger) { feuille('<div class="top"><h2>' + E(s.titre) + '</h2><button class="x" onclick="RN.ferme()">×</button></div><div class="mute" style="padding:30px 0;text-align:center">🧭 Chargement du parcours…</div>'); await chargePc(s); } return f(id, ...a); };
+  setTimeout(() => { RN.detail = avecPc(RN.detail); RN.parcours = avecPc(RN.parcours); }, 0);
 }
 RN.zoom = async id => { const s = sortie(id); if (!s || !s.pc) return; const c = s.pc.carte || CARTES[id] || await chargeCarte(s) || s.pc.carteMini; if (!c) return; feuille('<div class="top"><h2>' + E(s.titre) + '</h2><button class="x" onclick="RN.detail(\'' + id + '\')">×</button></div><div style="overflow:auto;border-radius:12px;background:#fff"><img src="' + c + '" alt="Carte du parcours" style="display:block;width:200%;max-width:none;touch-action:pinch-zoom"></div><div class="mute" style="margin-top:6px">Faites glisser pour vous déplacer, pincez pour zoomer. Carte © IGN / Visorando.</div><div class="btns"><a class="btn s" download="carte-' + E(s.date) + '.jpg" href="' + c + '">⬇️ Enregistrer l’image</a><button class="btn s" onclick="RN.detail(\'' + id + '\')">‹ Retour à la sortie</button></div>'); };
 RN.inscrire = (id, modif) => {
