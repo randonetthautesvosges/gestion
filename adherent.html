@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 2.8 de l'appli de gestion.
+  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 3.1 de l'appli de gestion.
   À déposer dans le dépôt GitHub « gestion », à côté de index.html.
   Chaque adhérent l'ouvre avec SON lien : adherent.html#g=<gist>&o=<compte>&k=<clé personnelle>.
   La clé reste sur le téléphone (après le #) : elle sert à déchiffrer ses données (AES-256-GCM). Rien n'est lisible sans elle.
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="2.8">
+<meta name="app-version" content="3.1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2512,7 +2512,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '2.8';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.1';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2575,14 +2575,14 @@ async function load() {
     const ck = await crypto.subtle.importKey('raw', b64d(M.kc), 'AES-GCM', false, ['decrypt']); CK = ck;
     C = await dec(ck, D.c); at = D.at;
   } catch (x) { console.error(x); return fatal('Ce lien n\'ouvre pas les données.', 'Demandez un nouveau lien au bureau de l\'association.'); }
-  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets', 'coin', 'parcours'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
-  ['faites', 'ins', 'cmd', 'badges', 'fil', 'interets', 'coinMoi', 'absents'].forEach(k => { if (!Array.isArray(M[k])) M[k] = []; }); M.insd = M.insd || {}; M.att = M.att || {}; M.annul = M.annul || {};
+  ['sorties', 'passees', 'goodies', 'docs', 'tarifs', 'agenda', 'depots', 'materiel', 'categories', 'annees', 'bureau', 'projets', 'coin', 'parcours', 'ramas', 'wasteTypes'].forEach(k => { if (!Array.isArray(C[k])) C[k] = []; });
+  ['faites', 'ins', 'cmd', 'badges', 'fil', 'interets', 'coinMoi', 'absents', 'ramasMoi', 'bravosMoi', 'ridsMoi'].forEach(k => { if (!Array.isArray(M[k])) M[k] = []; }); M.insd = M.insd || {}; M.att = M.att || {}; M.annul = M.annul || {};
   { const der = {}; pend().forEach(p => { if (p.a === 'inscription' || p.a === 'desinscription') der[p.s] = p; });   // pour une sortie, seule la dernière demande (inscription OU annulation) compte
     setPend(pend().filter(p => (p.a !== 'inscription' && p.a !== 'desinscription') || (der[p.s] && der[p.s].t === p.t && der[p.s].a === p.a))); }
   setPend(pend().filter(p => p.a === 'inscription' ? !isInsSrv(p.s) && !((M.att || {})[p.s]) || (p.d && p.d.modif) && Date.now() - p.t < 3600000 : p.a === 'desinscription' ? isInsSrv(p.s) : p.a === 'commande' ? M.cmd.length <= (p.n || 0) && Date.now() - p.t < 86400000 : p.a === 'reunion' ? !!(M.bureau && M.bureau.reunions.some(r => r.id === p.s && (r.rep || '') !== (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)'))) : p.a === 'tache' ? !!(M.bureau && M.bureau.taches.some(x => x.id === p.s && x.statut !== (p.d && p.d.statut))) : p.a === 'depot' ? Date.now() - p.t < 86400000 : p.a === 'ag' ? !!(M.ag && M.ag.rep !== (p.d && p.d.rep)) && Date.now() - p.t < 86400000 : p.a === 'vote' ? !!(M.ag && M.ag.vote == null) && Date.now() - p.t < 86400000 : p.a === 'message' ? false : p.a === 'interet' ? (M.interets.includes(p.s) !== !!(p.d && p.d.on)) && Date.now() - p.t < 86400000 : p.a === 'coin' ? !C.coin.some(x => deMoi(x.id) && x.t === (p.d && p.d.t)) && Date.now() - p.t < 86400000 : p.a === 'coin_rep' ? !C.coin.some(x => (x.rep || []).some(r => deMoi(r.id) && r.t === (p.d && p.d.t))) && Date.now() - p.t < 86400000 : false));
   document.title = 'Mon espace — ' + C.nom; $('#h-asso').textContent = C.nom;
   $('#h-act').hidden = false; $('#nav').hidden = false; $('#h-moi').textContent = ((M.prenom || '?')[0] + (M.nom || '?')[0]).toUpperCase();
-  $('#foot').innerHTML = E(C.nom) + ' · association loi 1901 · randonnées & ramassage de déchets<br>Mis à jour le ' + E(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a> · 🔒 lien personnel, ne le partagez pas';
+  $('#foot').innerHTML = E(C.nom) + ' · association loi 1901 · randonnées & ramassage de déchets<br>Version ' + PAGE_V + ' · mis à jour le ' + E(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a> · 🔒 lien personnel, ne le partagez pas';
   if (!live) toast('Hors connexion : dernières données enregistrées', 4000);
   entete(); RN.go(TAB, true); checkMaj(); notifSys(); fileQEnvoyer();
 }
@@ -2601,14 +2601,34 @@ function banMaj() {
   const a = document.getElementById('app'); if (a && a.firstChild !== b) a.insertBefore(b, a.firstChild);
 }
 
+const codeNet = c => String(c || '').toUpperCase().replace(/^RN-?/, '').replace(/[^A-Z0-9]/g, '');
 function lienAColler() {
-  $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">Ouvrez votre espace</h2><p>Collez ici le <b>lien personnel</b> reçu par e-mail (appui long → Coller) :</p>' +
+  $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">Ouvrez votre espace</h2><p>Tapez votre <b>code d’accès</b> (dans l’e-mail de bienvenue, ex. RN-AB3K-…) :</p>' +
+    '<input id="code-c" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RN-XXXX-XXXX-XXXX" style="width:100%;font:700 20px ui-monospace,monospace;letter-spacing:1px;text-align:center;margin:6px 0"><div class="btns" style="justify-content:center"><button class="btn p" id="code-ok">Ouvrir mon espace</button></div>' +
+    '<p class="mute" style="margin:14px 0 4px">ou collez le <b>lien personnel</b> reçu par e-mail (appui long → Coller) :</p>' +
     '<textarea id="lien-c" rows="3" placeholder="https://…/adherent.html#g=…&k=…" style="width:100%;margin:8px 0"></textarea><div class="btns" style="justify-content:center"><button class="btn p" id="lien-ok">Ouvrir mon espace</button></div>' +
     '<p class="mute" style="margin-top:12px">Sur iPhone, après l’avoir ajouté à l’écran d’accueil, l’application a besoin de ce lien une seule fois. Pas de lien ? Demandez-le au bureau de l’association.</p></div>';
   const go = () => { const v = String($('#lien-c').value || '').trim(), h = v.includes('#') ? v.slice(v.indexOf('#') + 1) : v.replace(/^[^?]*\?/, ''); const q = new URLSearchParams(h);
     if (!q.get('k') || !q.get('g')) return toast('Ce n’est pas le bon lien : copiez tout le lien de l’e-mail');
     try { localStorage.setItem('rn_espace_lien', h); } catch (x) { } location.hash = h; location.reload(); };
   $('#lien-ok').onclick = go;
+  const goCode = async () => {
+    const v = codeNet($('#code-c').value); if (v.length !== 12) return toast('Le code a 12 lettres et chiffres (RN-XXXX-XXXX-XXXX)');
+    $('#code-ok').disabled = true; $('#code-ok').textContent = 'Vérification…';
+    try {
+      const cf = await (await fetch('espace-config.json?v=' + Date.now(), { cache: 'no-store' })).json();
+      const g = await (await fetch('https://api.github.com/gists/' + cf.codes, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })).json();
+      const f = g.files['randonett-codes.json']; const txt = f.truncated ? await (await fetch(f.raw_url)).text() : f.content;
+      const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rn-code-id|' + v)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+      const blob = JSON.parse(txt).c[id]; if (!blob) throw new Error('code');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('rn-code|' + v), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: new TextEncoder().encode('randonett-espace'), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const u = b64d(blob), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12))));
+      const h = 'g=' + o.g + (o.o ? '&o=' + encodeURIComponent(o.o) : '') + '&k=' + o.k;
+      try { localStorage.setItem('rn_espace_lien', h); } catch (x) { } location.hash = h; location.reload();
+    } catch (x) { console.warn(x); toast(x.message === 'code' ? 'Code inconnu : vérifiez-le ou demandez-le au bureau' : 'Vérification impossible : connexion internet ?'); $('#code-ok').disabled = false; $('#code-ok').textContent = 'Ouvrir mon espace'; }
+  };
+  $('#code-ok').onclick = goCode; $('#code-c').addEventListener('keydown', e => { if (e.key === 'Enter') goCode(); });
   if (navigator.clipboard && navigator.clipboard.readText) $('#lien-c').addEventListener('focus', async () => { try { const v = await navigator.clipboard.readText(); if (/[#&]k=/.test(v) && !$('#lien-c').value) $('#lien-c').value = v; } catch (x) { } }, { once: true });
 }
 function fatal(t, s, retry) { $('#app').innerHTML = '<div class="card wait"><div style="font-size:42px">🌲</div><h2 style="justify-content:center">' + E(t) + '</h2><p>' + E(s) + '</p>' + (retry ? '<button class="btn p" onclick="location.reload()">Réessayer</button>' : '') + '</div>'; }
@@ -2678,11 +2698,11 @@ function entete() {
     filNew() ? '<span class="hc" onclick="RN.go(\'messages\')">💬 ' + filNew() + ' message' + (filNew() > 1 ? 's' : '') + ' du bureau</span>' : '',
     M.bureau ? '<span class="hc" onclick="RN.go(\'bureau\')">🗂️ Espace bureau</span>' : ''
   ].join('');
-  const n = actus().filter(a => a.d > (localStorage.getItem('rn_es_vu_' + ID) || '')).length + filNew() + coinNew();
+  const n = actus().filter(a => a.d > (localStorage.getItem('rn_es_vu_' + ID) || '')).length + filNew() + coinNew() + ramasNew();
   $('#h-n').hidden = !n; $('#h-n').textContent = n;
 }
 const NAVS = () => [['accueil', '🏠', 'Accueil'], ['sorties', '🥾', 'Sorties'], ['carte', '🪪', 'Ma carte'], ['bilan', '♻️', 'Mon bilan'], M.bureau ? ['bureau', '🗂️', 'Bureau'] : null, ['plus', '☰', 'Plus']].filter(Boolean);
-const PLUS = ['plus', 'parcours', 'coin', 'notifs', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
+const PLUS = ['plus', 'ramas', 'parcours', 'coin', 'notifs', 'cotis', 'docs', 'actus', 'messages', 'fiche', 'carto', 'materiel', 'securite', 'boutique', 'calendrier', 'depots', 'ag', 'installer'];
 function nav() { $('#nav').innerHTML = NAVS().map(x => '<button class="' + (x[0] === TAB || (x[0] === 'plus' && PLUS.includes(TAB)) ? 'on' : '') + '" onclick="RN.go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + x[2] + '</button>').join(''); }
 window.RN = {};
 RN.gform = id => {
@@ -2700,6 +2720,7 @@ RN.go = (t, noScroll) => {
   ferme(true);
   if (t === 'carte') { const c = $('.carte'); if (c) c.classList.add('flip'); }
   if (t === 'carto') setTimeout(cartoMap, 60);
+  if (t === 'ramas') { try { localStorage.setItem('rn_es_ramas_' + ID, new Date().toISOString()); } catch (x) { } entete(); }
   if (t === 'coin') { try { if (!noScroll || !localStorage.getItem('rn_es_coin_prev_' + ID)) localStorage.setItem('rn_es_coin_prev_' + ID, localStorage.getItem('rn_es_coin_' + ID) || ''); localStorage.setItem('rn_es_coin_' + ID, new Date().toISOString()); } catch (x) { } entete(); }
   if (t === 'notifs') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } }
   if (t === 'actus') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } entete(); }
@@ -2722,6 +2743,82 @@ function cd(s) { const n = Math.max(0, jours(s.date)), P = s.pc || {}; return '<
 /* ====================== PAGES ====================== */
 const PAGES = {};
 
+
+
+/* ====================== RAMASSAGES PERSO (photos + 👏 bravo) ====================== */
+const ramasNew = () => { const v = localStorage.getItem('rn_es_ramas_' + ID); if (!v) return 0; return C.ramas.filter(r => r.at > v && !M.ramasMoi.includes(r.id)).length + C.ramas.filter(r => M.ramasMoi.includes(r.id)).reduce((n, r) => n + (r.bravos || []).filter(b => b.at > v).length, 0); };
+const photoUrl = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 600);
+const bravoLocal = () => { try { return JSON.parse(localStorage.getItem('rn_es_bravo_' + ID) || '{}'); } catch (x) { return {}; } };
+const aBravo = id => { const L = bravoLocal(); return id in L ? L[id] : M.bravosMoi.includes(id); };
+const nbBravo = r => { const base = (r.bravos || []).length, moiSrv = M.bravosMoi.includes(r.id), moi = aBravo(r.id); return base + (moi && !moiSrv ? 1 : !moi && moiSrv ? -1 : 0); };
+async function sendRaw(action, s, obj) {           // envoi sans trace locale (morceaux de photos, bravos)
+  const D = C.demandes; if (!D || !D.url) throw new Error('form');
+  const d = JSON.stringify(obj), sig = (await sha('rn-espace-sig|' + K + '|' + action + '|' + s + '|' + d)).slice(0, 24);
+  const f = new URLSearchParams(); f.append('entry.' + D.e.code, ID + '.' + sig); f.append('entry.' + D.e.action, action); f.append('entry.' + D.e.sortie, s); f.append('entry.' + D.e.detail, d); f.append('entry.' + D.e.nom, (M.prenom + ' ' + M.nom).trim());
+  await fetch(D.url, { method: 'POST', mode: 'no-cors', body: f });
+}
+function imgReduire(file, max, q) {
+  return new Promise((ok, ko) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { let w = i.naturalWidth, h = i.naturalHeight; const r = Math.min(1, max / Math.max(w, h)); w = Math.round(w * r); h = Math.round(h * r); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 0, 0, w, h); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', q)); }; i.onerror = () => { URL.revokeObjectURL(u); ko(new Error('photo')); }; i.src = u; });
+}
+let RAMPH = [];
+const ramasPv = () => { $('#ra-pv').innerHTML = RAMPH.map((d, i) => '<div style="position:relative"><img src="' + d + '" style="width:84px;height:84px;object-fit:cover;border-radius:10px"><button onclick="RN.ramasPhDel(' + i + ')" style="position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:24px;height:24px;background:#b3261e;color:#fff">×</button></div>').join(''); };
+PAGES.ramas = () => {
+  const P = pend().filter(p => p.a === 'ramas' && !M.ridsMoi.includes((p.d || {}).rid) && Date.now() - p.t < 864e5);
+  const mes = C.ramas.filter(r => M.ramasMoi.includes(r.id)), kgMoi = mes.reduce((s, r) => s + (+r.kg || 0), 0);
+  let h = '<div class="card"><h2>♻️ Mes ramassages perso</h2><div class="mute">Vous avez ramassé des déchets en balade, au bord de la route, près de chez vous ? Déclarez-le : vos kilos comptent dans votre bilan et dans celui de l’association, et vos photos encouragent toute la communauté ! 💪</div>' +
+    (mes.length ? '<div class="st2" style="margin-top:10px"><div><b>' + mes.length + '</b><span>ramassage' + (mes.length > 1 ? 's' : '') + '</span></div><div><b>' + kg(kgMoi) + '</b><span>ramassés</span></div><div><b>' + mes.reduce((s, r) => s + (r.bravos || []).length, 0) + '</b><span>👏 reçus</span></div></div>' : '') +
+    '<div class="btns"><button class="btn p" onclick="RN.ramasForm()">➕ J’ai fait un ramassage</button></div></div>';
+  h += P.map(p => '<div class="card ann" style="opacity:.8"><b>⏳ Votre ramassage est envoyé</b><div class="mute">' + E(fds(p.d.date)) + (p.d.commune ? ' · ' + E(p.d.commune) : '') + (p.d.kg ? ' · ' + E(p.d.kg) + ' kg' : '') + ' — il apparaîtra ici dans quelques minutes.</div></div>').join('');
+  const L = C.ramas.slice().sort((a, b) => (b.pin - a.pin) || (b.date + b.at).localeCompare(a.date + a.at));
+  h += '<h3 style="margin:16px 4px 8px">🌍 Les ramassages de la communauté</h3>';
+  h += L.length ? L.map(r => { const moi = M.ramasMoi.includes(r.id), b = aBravo(r.id), n = nbBravo(r);
+    return '<div class="card"' + (r.pin ? ' style="border-left:4px solid var(--brand)"' : '') + '><div class="row" style="border:0;padding:0"><div class="l"><b>' + E(r.de) + (moi ? ' (vous)' : '') + '</b><br><span class="mute">' + E(fds(r.date)) + (r.commune ? ' · 📍 ' + E(r.commune) : '') + (r.lieu ? ' · ' + E(r.lieu) : '') + '</span></div><div style="text-align:right">' + (r.kg ? '<b style="font-size:20px">' + E(kg(r.kg)) + '</b>' : '') + (r.sacs ? '<br><span class="mute">' + r.sacs + ' sac' + (r.sacs > 1 ? 's' : '') + '</span>' : '') + '</div></div>' +
+      (r.t ? '<div style="white-space:pre-line;margin:8px 0">' + E(r.t) + '</div>' : '') +
+      (r.photos.length ? '<div style="display:grid;grid-template-columns:repeat(' + Math.min(r.photos.length, 2) + ',1fr);gap:6px;margin:8px 0">' + r.photos.map(id => '<img src="' + photoUrl(id, 600) + '" alt="Photo du ramassage" loading="lazy" onclick="RN.photo(\'' + id + '\')" style="width:100%;aspect-ratio:' + (r.photos.length > 1 ? '1' : '4/3') + ';object-fit:cover;border-radius:12px;cursor:zoom-in;background:var(--bg)">').join('') + '</div>' : '') +
+      (r.attente ? '<div class="mute">⏳ ' + r.attente + ' photo' + (r.attente > 1 ? 's' : '') + ' en cours d’arrivée</div>' : '') +
+      '<div class="row" style="border:0;padding:6px 0 0;align-items:center">' + (moi ? '<span class="mute">👏 ' + n + ' bravo' + (n > 1 ? 's' : '') + ((r.bravos || []).length ? ' : ' + E(r.bravos.map(x => x.n).join(', ')) : '') + '</span>' :
+        '<button class="btn s ' + (b ? 'p' : '') + '" onclick="RN.bravo(\'' + r.id + '\')">👏 ' + (b ? 'Bravo envoyé' : 'Bravo !') + '</button><span class="mute">' + (n ? n + ' bravo' + (n > 1 ? 's' : '') : 'Soyez le premier à féliciter') + '</span>') + '</div></div>'; }).join('')
+    : '<div class="card"><div class="mute">Aucun ramassage partagé pour l’instant : lancez-vous ! 🧤</div></div>';
+  return h;
+};
+RN.photo = id => feuille('<div class="top"><h2>📷 Photo</h2><button class="x" onclick="RN.ferme()">×</button></div><img src="' + photoUrl(id, 1600) + '" alt="" style="width:100%;border-radius:12px">');
+RN.bravo = async id => {
+  const on = !aBravo(id), L = bravoLocal(); L[id] = on; try { localStorage.setItem('rn_es_bravo_' + ID, JSON.stringify(L)); } catch (x) { }
+  RN.go('ramas', true); if (on) toast('👏 Bravo envoyé !');
+  try { await sendRaw('bravo', '-', { id, on }); } catch (x) { if (x.message === 'form') toast('Le bureau n’a pas encore activé l’envoi depuis l’espace'); }
+};
+RN.ramasPhDel = i => { RAMPH.splice(i, 1); ramasPv(); };
+RN.ramasForm = () => {
+  RAMPH = [];
+  const types = C.wasteTypes || [];
+  feuille('<div class="top"><h2>♻️ J’ai fait un ramassage</h2><button class="x" onclick="RN.ferme()">×</button></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Date</label><input type="date" id="ra-d" value="' + today() + '" max="' + today() + '"></div><div><label>Commune</label><input id="ra-c" maxlength="60" placeholder="Ex. Remiremont"></div></div>' +
+    '<label>Où exactement ? (facultatif)</label><input id="ra-l" maxlength="120" placeholder="Ex. bord de la Moselle, parking du lac…">' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div><label>Poids (kg)</label><input id="ra-k" inputmode="decimal" placeholder="≈ 3"></div><div><label>Sacs</label><input id="ra-s" inputmode="numeric" placeholder="1"></div><div><label>Durée (min)</label><input id="ra-m" inputmode="numeric" placeholder="45"></div></div>' +
+    (types.length ? '<label>Surtout…</label><select id="ra-ty">' + types.map(x => '<option>' + E(x) + '</option>').join('') + '</select>' : '') +
+    '<label>Avec d’autres personnes ?</label><select id="ra-a">' + [0, 1, 2, 3, 4, 5, 6, 8, 10].map(n => '<option value="' + n + '">' + (n ? '+ ' + n : 'Seul(e)') + '</option>').join('') + '</select>' +
+    '<label>Un mot pour la communauté</label><textarea id="ra-t" maxlength="600" placeholder="Ex. Des canettes et des mégots, ça fait du bien de voir propre !"></textarea>' +
+    '<label>📷 Photos (jusqu’à 3)</label><input type="file" id="ra-p" accept="image/*" multiple><div id="ra-pv" style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"></div>' +
+    '<div class="mute" style="margin-top:6px">Les photos sont visibles par les adhérents (évitez les visages et les plaques d’immatriculation). Pensez aux gants !</div>' +
+    '<div class="btns"><button class="btn p" id="ra-go">✈️ Partager mon ramassage</button></div>');
+  $('#ra-p').onchange = async e => {
+    const F = [...e.target.files].slice(0, 3 - RAMPH.length);
+    for (const f of F) { try { RAMPH.push(await imgReduire(f, 900, 0.6)); } catch (x) { toast('Photo illisible'); } }
+    ramasPv(); e.target.value = '';
+  };
+  $('#ra-go').onclick = async () => {
+    if (!C.demandes || !C.demandes.url) return toast('Le bureau n’a pas encore activé l’envoi depuis l’espace');
+    const o = { rid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), date: $('#ra-d').value || today(), commune: $('#ra-c').value.trim(), lieu: $('#ra-l').value.trim(), kg: $('#ra-k').value.trim().replace(',', '.'), sacs: +$('#ra-s').value || 0, duree: +$('#ra-m').value || 0, type: $('#ra-ty') ? $('#ra-ty').value : '', acc: +$('#ra-a').value || 0, t: $('#ra-t').value.trim(), n: RAMPH.length };
+    if (!o.commune && !o.lieu) return toast('Indiquez au moins la commune');
+    const b = $('#ra-go'); b.disabled = true;
+    try {
+      const r = await send('ramas', '-', o, '', ''); if (!r) throw new Error('net');
+      const CH = 7000; let k = 0; const tot = RAMPH.reduce((s, d) => s + Math.ceil(d.length / CH), 0);
+      for (let n = 0; n < RAMPH.length; n++) { const d = RAMPH[n], m = Math.ceil(d.length / CH); for (let i = 0; i < m; i++) { b.textContent = '📷 Envoi des photos… ' + Math.round(++k * 100 / tot) + ' %'; await sendRaw('ramas_photo', '-', { rid: o.rid, n, i, tot: m, d: d.slice(i * CH, (i + 1) * CH) }); } }
+      RN.ferme(); toast('♻️ Merci ! Votre ramassage sera visible par tous dans quelques minutes.', 4500); RN.go('ramas', true);
+    } catch (x) { toast('Envoi impossible : vérifiez la connexion internet'); b.disabled = false; b.textContent = '✈️ Partager mon ramassage'; }
+  };
+};
 
 /* ====================== PARCOURS À REFAIRE (anciennes randos) ====================== */
 let PCF = { q: '', d: '', tri: 'recent' };
@@ -2774,12 +2871,14 @@ const coinNew = () => { const v = localStorage.getItem('rn_es_coin_' + ID); if (
 function nouveautes() {
   const L = [];
   (M.fil || []).filter(m => m.de === 'bureau').forEach(m => L.push({ at: m.at, ic: '💬', t: m.sujet || 'Message du bureau', x: m.t, go: "RN.go('messages')" }));
+  C.ramas.filter(r => M.ramasMoi.includes(r.id)).forEach(r => (r.bravos || []).forEach(b => L.push({ at: b.at, ic: '👏', t: b.n + ' vous félicite', x: 'Pour votre ramassage' + (r.commune ? ' à ' + r.commune : '') + ' du ' + fds(r.date), go: "RN.go('ramas')" })));
+  C.ramas.filter(r => !M.ramasMoi.includes(r.id)).forEach(r => L.push({ at: r.at, ic: '♻️', t: r.de + ' a fait un ramassage', x: (r.kg ? kg(r.kg) : '') + (r.commune ? ' à ' + r.commune : ''), go: "RN.go('ramas')" }));
   coinItems().forEach(x => { const moi = x.r && deMoi(x.p.id); L.push({ at: x.at, ic: x.r ? (x.r.bureau ? '🗂️' : '↩️') : '🗨️', t: x.r ? (moi ? 'Réponse à votre message' : 'Réponse dans le coin') + ' — ' + (x.r.de || '') : (CATS[x.p.cat] || 'Le coin') + ' — ' + (x.p.de || ''), x: x.r ? x.r.t : x.p.t, go: "RN.go('coin')", moi }); });
   return L.filter(n => n.at).sort((a, b) => b.at.localeCompare(a.at));
 }
 async function notifSys() {
   const k = 'rn_es_notif_' + ID, vu = localStorage.getItem(k);
-  try { if (!localStorage.getItem('rn_es_coin_' + ID)) localStorage.setItem('rn_es_coin_' + ID, new Date().toISOString()); } catch (x) { }
+  try { if (!localStorage.getItem('rn_es_coin_' + ID)) localStorage.setItem('rn_es_coin_' + ID, new Date().toISOString()); if (!localStorage.getItem('rn_es_ramas_' + ID)) localStorage.setItem('rn_es_ramas_' + ID, new Date().toISOString()); } catch (x) { }
   const L = nouveautes(); try { localStorage.setItem(k, L.length ? L[0].at : new Date().toISOString()); } catch (x) { }
   if (!vu) return;                                                 // première ouverture : on ne ressort pas l'historique
   const neuves = L.filter(n => n.at > vu).slice(0, 4);
@@ -2856,7 +2955,7 @@ PAGES.accueil = () => {
   if (an.y) { const ref = prev ? prev.kg : 0, pc = ref ? Math.round(an.kg / ref * 100) : 100; h += '<div class="card"><h2>🎯 L’association en ' + an.y + '</h2><div class="row"><div class="l">' + kg(an.kg) + ' ramassés en ' + an.sorties + ' sortie' + (an.sorties > 1 ? 's' : '') + '</div><div class="r">' + (ref ? pc + ' % de ' + (an.y - 1) : '') + '</div></div>' + (ref ? '<div class="bar o"><i style="width:0" data-w="' + Math.min(100, pc) + '%"></i></div>' : '') + '<div class="mute" style="margin-top:6px">Votre part cette année : ' + kg(M.sy.kg) + (an.kg ? ' soit ' + nf.format(M.sy.kg / an.kg * 100) + ' % du total 💪' : '') + '</div></div>'; }
   if (M.bureau) { const r = M.bureau.reunions[0], nt = M.bureau.taches.length; h += '<div class="card ann"><h2>🗂️ ' + E(M.bureau.fonction || 'Membre du bureau') + '</h2><div class="mute">' + (r ? '📅 Prochaine réunion : <b>' + E(r.type) + '</b> le ' + E(fds(r.date)) + (r.heure ? ' à ' + E(r.heure) : '') + (r.rep ? ' · ' + E(r.rep) : ' · <b>réponse à donner</b>') : 'Pas de réunion programmée.') + '<br>✅ ' + (nt ? nt + ' tâche(s) à faire' : 'Aucune tâche en cours') + '</div><div class="btns"><button class="btn p s" onclick="RN.go(\'bureau\')">Mon espace bureau</button>' + (M.bureau.appli ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(M.bureau.appli) + '">🖥️ Appli de gestion</a>' : '') + '</div></div>'; }
   const nIns = fut().filter(s => isIns(s.id)).length;
-  h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, C.parcours.length ? ['parcours', '🧭', 'Parcours à refaire', C.parcours.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
+  h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['ramas', '♻️', 'Mes ramassages perso', ramasNew()], ['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, C.parcours.length ? ['parcours', '🧭', 'Parcours à refaire', C.parcours.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
     grp('Mon adhésion', '🪪', '#d0743c', [['carte', '🪪', 'Ma carte QR'], ['cotis', '💶', 'Cotisation & RIB'], co.ok && !co.gratuit && co.montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['boutique', '👕', 'Goodies', M.cmd.filter(c => c.statut !== 'Remis').length]]) +
     grp('La vie de l’asso', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin : questions & infos', coinNew()], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale', M.ag && M.ag.droit && !M.ag.rep ? 1 : 0] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['materiel', '🧤', 'Matériel']]) +
     grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>';
@@ -3235,7 +3334,7 @@ PAGES.messages = () => ((M.fil || []).length || pend().some(p => p.a === 'messag
   (C.bureau.length ? '<div class="card"><h2>🤝 Le bureau</h2>' + C.bureau.map(b => '<div class="row"><div class="l"><b>' + E(b.nom) + '</b><br><span class="mute">' + E(b.fonction) + (b.role ? ' · ' + E(b.role) : '') + '</span></div></div>').join('') + '</div>' : '');
 RN.msgGo = async () => { const t = $('#m-t').value.trim(), sj = $('#m-s').value; if (!t) return toast('Écrivez votre message'); const r = await send('message', '-', { sujet: sj, t }, sj + ' — ' + M.prenom + ' ' + M.nom, t); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Message envoyé, merci !'); RN.go('messages', true); } };
 RN.msg = sujet => { RN.go('messages'); setTimeout(() => { const s = $('#m-s'); if (s) { [...s.options].forEach(o => { if (o.text === sujet) s.value = o.text; }); $('#m-t').focus(); } }, 80); };
-PAGES.fiche = () => '<div class="card"><h2>👤 Ma fiche</h2><div class="grid2">' + [['Prénom', M.prenom], ['Nom', (M.nom || '').toUpperCase()], ['N° d’adhérent', M.numero], ['Formule', M.tarif || M.type], ['Téléphone', M.tel], ['E-mail', M.email], ['Adresse', [M.adresse, ((M.cp || '') + ' ' + (M.commune || '')).trim()].filter(Boolean).join(', ')], ['Adhérent(e) depuis', fd(M.depuis)]].map(x => '<div><label>' + x[0] + '</label><input value="' + E(x[1] || '') + '" readonly></div>').join('') + '</div><div class="btns"><button class="btn p" onclick="RN.msg(\'Changement de coordonnées\')">✏️ Signaler un changement</button></div></div>' +
+PAGES.fiche = () => (M.code ? '<div class="card ann"><b>🔑 Mon code d’accès</b><div style="font:700 20px/1.5 ui-monospace,monospace;letter-spacing:1px;margin:4px 0">' + E(M.code) + '</div><div class="mute">Si l’application vous demande votre lien (par exemple sur iPhone), tapez simplement ce code. Gardez-le pour vous.</div></div>' : '') + '<div class="card"><h2>👤 Ma fiche</h2><div class="grid2">' + [['Prénom', M.prenom], ['Nom', (M.nom || '').toUpperCase()], ['N° d’adhérent', M.numero], ['Formule', M.tarif || M.type], ['Téléphone', M.tel], ['E-mail', M.email], ['Adresse', [M.adresse, ((M.cp || '') + ' ' + (M.commune || '')).trim()].filter(Boolean).join(', ')], ['Adhérent(e) depuis', fd(M.depuis)]].map(x => '<div><label>' + x[0] + '</label><input value="' + E(x[1] || '') + '" readonly></div>').join('') + '</div><div class="btns"><button class="btn p" onclick="RN.msg(\'Changement de coordonnées\')">✏️ Signaler un changement</button></div></div>' +
   '<div class="card"><h2>⚙️ Mes choix</h2><div class="row"><div class="l">📸 Droit à l’image<br><span class="mute">' + (M.photo ? 'J’accepte d’apparaître sur les photos publiées par l’association' : 'Pas de photo de moi publiée') + '</span></div></div><div class="row"><div class="l">✉️ Infos par e-mail<br><span class="mute">' + (M.newsletter ? 'Oui' : 'Non') + '</span></div></div><div class="row"><div class="l">🌙 Mode sombre</div><button class="btn s" onclick="RN.sombre()">Changer</button></div><div class="mute">Pour changer un choix, écrivez au bureau.</div></div>' +
   '<div class="card"><h2>🔒 Mes données</h2><div class="mute">Vos données servent uniquement à la gestion de l’association et ne sont jamais transmises. Elles sont chiffrées : seul votre lien personnel les ouvre. Vous pouvez demander leur modification ou leur suppression à tout moment.</div><div class="btns"><button class="btn s" onclick="RN.export()">📦 Télécharger mes données</button></div></div>';
 RN.export = () => { const a = document.createElement('a'); const o = Object.assign({}, M); delete o.kc; a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' })); a.download = 'mes-donnees-randonett.json'; document.body.appendChild(a); a.click(); a.remove(); };
