@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 3.1 de l'appli de gestion.
+  Rando'Nett Hautes Vosges — Espace adhérent (adherent.html) — livré avec la version 3.2 de l'appli de gestion.
   À déposer dans le dépôt GitHub « gestion », à côté de index.html.
   Chaque adhérent l'ouvre avec SON lien : adherent.html#g=<gist>&o=<compte>&k=<clé personnelle>.
   La clé reste sur le téléphone (après le #) : elle sert à déchiffrer ses données (AES-256-GCM). Rien n'est lisible sans elle.
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.1">
+<meta name="app-version" content="3.2">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2512,7 +2512,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.1';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.2';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2840,6 +2840,29 @@ PAGES.parcours = () => {
   return h;
 };
 RN.pcf = (k, v) => { PCF[k] = v; if (k === 'q') { clearTimeout(RN.__pcq); RN.__pcq = setTimeout(() => { RN.go('parcours', true); const i = document.getElementById('pc-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 350); } else RN.go('parcours', true); };
+function pcSection(s, opts) {
+  const P = s.pc || {}; opts = opts || {};
+  const box = (v, l) => v || v === 0 ? '<div><b>' + v + '</b><span>' + l + '</span></div>' : '';
+  let h = '<div class="st2">' + box(P.distance ? nf.format(P.distance) + ' km' : '', 'distance') + box(dur(P.dureeMin), 'de marche') + box(P.dplus ? '↗ ' + P.dplus + ' m' : '', 'dénivelé +') + box(P.dmoins ? '↘ ' + P.dmoins + ' m' : '', 'dénivelé −') + box(P.altMax ? P.altMax + ' m' : '', 'point haut') + box(P.altMin ? P.altMin + ' m' : '', 'point bas') + box(P.difficulte, 'difficulté') + box(P.retour ? (/boucle|oui/i.test(P.retour) ? 'Oui' : P.retour) : '', 'retour au départ') + '</div>';
+  const csrc = P.carte || CARTES[s.id] || P.carteMini || '';
+  const img = (csrc || P.carteF) ? '<img id="dcarte" src="' + csrc + '" alt="Carte du parcours" onclick="RN.zoom(\'' + s.id + '\')" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line);margin:8px 0;cursor:zoom-in">' : '';
+  if (!P.gpx && img) h += img;
+  if (P.gpx || (P.points || []).length || s.gps) h += '<div class="map" id="dmap"' + (!P.gpx && img ? ' style="height:220px"' : '') + '></div>' + profil(P.gpx);
+  if (P.gpx && img) h += '<details style="margin:8px 0"><summary class="mute" style="cursor:pointer">🗺️ Voir aussi la carte de la fiche Visorando</summary>' + img + '</details>';
+  const dep = s.gps ? s.gps.join(',') : (P.points || [])[0] && P.points[0].lat ? P.points[0].lat + ',' + P.points[0].lon : P.gpx ? P.gpx[0][0] + ',' + P.gpx[0][1] : [s.rdv, s.commune].filter(Boolean).join(', ');
+  h += '<div class="row"><div class="l">📍 <b>Départ</b><br>' + E(s.rdv || s.lieu || s.commune || '—') + '</div>' + (dep ? '<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dep) + '">🧭 Y aller</a>' : '') + '</div>';
+  if (P.desc) h += '<h3>🥾 Le parcours</h3><p class="mute" style="white-space:pre-line;color:var(--ink)">' + E(P.desc) + '</p>';
+  if ((P.points || []).length) h += '<h3>📌 Points de passage</h3>' + P.points.map(q => '<div class="row"><div class="l"><b>' + E(q.nom) + '</b><br><span class="mute">' + (q.alt != null ? q.alt + ' m' : '') + (q.km != null ? ' · km ' + nf.format(q.km) : '') + '</span></div></div>').join('');
+  if (P.infos) h += '<h3>ℹ️ À savoir</h3><p class="mute" style="white-space:pre-line;color:var(--ink)">' + E(P.infos) + '</p>';
+  if (opts.refaire) h += '<div class="mute" style="margin-top:10px">⛑️ Pour le refaire sans encadrant : prévenez un proche de votre itinéraire, prenez de l’eau, une veste et un téléphone chargé. Et un sac pour les déchets ! 🧤</div>';
+  h += '<div class="btns">' + (P.url ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(P.url) + '">🗺️ Visorando</a>' : '') + (P.gpx ? '<button class="btn s" onclick="RN.gpx(\'' + s.id + '\')">⬇️ GPX</button>' : '') + (opts.ramas ? '<button class="btn s" onclick="RN.ramasForm()">♻️ Je l’ai refait et j’ai ramassé</button>' : '') + '</div>';
+  return h;
+}
+function pcApres(s) {
+  const P = s.pc || {};
+  if (document.getElementById('dmap')) setTimeout(() => drawMap(s), 80);
+  if (P.carteF && !P.carte && !CARTES[s.id]) chargeCarte(s).then(src => { const i = document.getElementById('dcarte'); if (src && i) i.src = src; });
+}
 RN.parcours = id => {
   const s = (C.parcours || []).find(x => x.id === id); if (!s) return; const P = s.pc || {};
   const box = (v, l) => v || v === 0 ? '<div><b>' + v + '</b><span>' + l + '</span></div>' : '';
@@ -3040,9 +3063,10 @@ RN.detail = id => {
     if (s.resume) h += '<p style="white-space:pre-line">' + E(s.resume) + '</p>';
     if (Object.keys(s.pes || {}).length) h += '<h3>♻️ Ce qui a été ramassé</h3>' + donut(s.pes, 120);
     if (s.img) h += '<img src="' + E(s.img) + '" alt="" style="width:100%;border-radius:14px;margin-top:10px" onerror="this.remove()" referrerpolicy="no-referrer">';
+    if (s.pc) h += '<h3 style="margin-top:18px">🧭 Le parcours — pour le revoir ou le refaire</h3>' + pcSection(s, { refaire: 1, ramas: 1 });
     h += '<div class="btns">' + (s.fb ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(s.fb) + '">📸 Photos Facebook</a>' : '') + (s.album ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(s.album) + '">🖼️ Album</a>' : '') + (s.photos ? '<a class="btn o s" target="_blank" rel="noopener" href="' + E(s.photos) + '">📸 Déposer mes photos</a>' : '') + (j ? '<button class="btn s" onclick="RN.attest(\'' + id + '\')">🧾 Attestation de participation</button>' : '') + '</div>';
   }
-  feuille(h); if (isF && (s.pc || s.gps)) setTimeout(() => drawMap(s), 80);
+  feuille(h); if (isF && (s.pc || s.gps)) setTimeout(() => drawMap(s), 80); else if (!isF && s.pc) pcApres(s);
   if (isF && P.carteF && !P.carte && !CARTES[id]) chargeCarte(s).then(src => { const i = document.getElementById('dcarte'); if (src && i) i.src = src; });
 };
 async function chargeCarte(s) {
