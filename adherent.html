@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.5">
+<meta name="app-version" content="3.7">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2512,7 +2512,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.5';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.7';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2726,6 +2726,7 @@ RN.go = (t, noScroll) => {
   if (t === 'actus') { try { localStorage.setItem('rn_es_vu_' + ID, today() + 'z'); } catch (x) { } entete(); }
   if (t === 'messages') { try { localStorage.setItem('rn_es_lu_' + ID, new Date().toISOString()); } catch (x) { } entete(); setTimeout(() => { const f = document.getElementById('fil'); if (f) f.scrollTop = f.scrollHeight; }, 50); }
   setTimeout(() => document.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w), 60);
+  setTimeout(() => { try { chargeMinis(); } catch (x) { } }, 80);
   banMaj();
 };
 RN.sombre = () => { document.documentElement.classList.toggle('dark'); try { localStorage.setItem('rn_dark', document.documentElement.classList.contains('dark') ? '1' : ''); } catch (x) { } };
@@ -3003,7 +3004,7 @@ PAGES.sorties = () => {
   const ANS = [...new Set(C.passees.map(s => String(s.date).slice(0, 4)))].sort().reverse();
   if (!ANS.includes(PASSY)) PASSY = ANS[0] || '';
   const PL = C.passees.filter(s => String(s.date).slice(0, 4) === PASSY);
-  h += '<div class="card"><h2>📜 Sorties passées</h2>' + (ANS.length ? '<div class="btns" style="margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">' + ANS.map(y => '<button class="btn s ' + (y === PASSY ? 'p' : '') + '" style="flex:0 0 auto" onclick="RN.annee(\'' + y + '\')">' + y + '</button>').join('') + '</div><div class="mute" style="margin-bottom:6px">' + PL.length + ' sortie' + (PL.length > 1 ? 's' : '') + ' en ' + PASSY + ' · ' + kg(PL.reduce((a, s) => a + (+s.kg || 0), 0)) + ' ramassés · ' + PL.reduce((a, s) => a + (+s.part || 0), 0) + ' participations</div>' : '') + PL.slice(0, PASSN).map(s => { const j = faite(s.id); return '<div class="so" onclick="RN.detail(\'' + s.id + '\')"><div class="agd r">' + dd(s.date).getDate() + '<small>' + MO[dd(s.date).getMonth()] + ' ' + String(s.date).slice(2, 4) + '</small></div><div class="t"><b>' + E(s.titre) + '</b><div class="m"><span>📍 ' + E(s.commune) + '</span><span>👥 ' + s.part + '</span><span>♻️ ' + kg(s.kg) + '</span></div></div>' + (j ? '<span class="tag ok">J’y étais</span>' : '') + '</div>'; }).join('') + (PL.length > PASSN ? '<div class="btns"><button class="btn s" onclick="RN.plusPass()">Voir plus (' + (PL.length - PASSN) + ')</button></div>' : '') + '</div>';
+  h += '<div class="card"><h2>📜 Sorties passées</h2>' + (ANS.length ? '<div class="btns" style="margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">' + ANS.map(y => '<button class="btn s ' + (y === PASSY ? 'p' : '') + '" style="flex:0 0 auto" onclick="RN.annee(\'' + y + '\')">' + y + '</button>').join('') + '</div><div class="mute" style="margin-bottom:6px">' + PL.length + ' sortie' + (PL.length > 1 ? 's' : '') + ' en ' + PASSY + ' · ' + kg(PL.reduce((a, s) => a + (+s.kg || 0), 0)) + ' ramassés · ' + PL.reduce((a, s) => a + (+s.part || 0), 0) + ' participations</div>' : '') + PL.slice(0, PASSN).map(ligneSortiePassee).join('') + (PL.length > PASSN ? '<div class="btns"><button class="btn s" onclick="RN.plusPass()">Voir plus (' + (PL.length - PASSN) + ')</button></div>' : '') + '</div>';
   return h;
 };
 const interesse = id => { const p = pend().filter(x => x.a === 'interet' && x.s === id).pop(); return p ? !!(p.d && p.d.on) : M.interets.includes(id); };
@@ -3015,6 +3016,25 @@ function projetLigne(s) {
 }
 RN.interet = async (id, on) => { const s = C.projets.find(x => x.id === id); if (!s) return; const r = await send('interet', id, { on }, 'Intérêt pour la sortie : ' + s.titre, on ? 'Cette sortie m’intéresse : « ' + s.titre + ' » (' + s.periode + '). Prévenez-moi quand la date sera fixée !' : 'Finalement, la sortie « ' + s.titre + ' » ne m’intéresse plus.'); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : on ? '👍 Noté ! Vous serez prévenu(e) de la date.' : 'C’est noté.'); RN.go(TAB, true); } };
 let PASSN = 40, PASSY = '';
+/* v3.7 : sortie passée affichée comme une sortie à venir (infos parcours + vignette chargée à part) */
+const MINIS = {};
+function vigHtml(m) { return m && m.carteMini ? '<img src="' + m.carteMini + '" alt="Carte du parcours" loading="lazy" style="display:block;width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">' : m && m.traceImg ? '<img src="' + m.traceImg + '" alt="Tracé" loading="lazy" style="display:block;width:100%;height:110px;object-fit:contain;border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:6px">' : ''; }
+function ligneSortiePassee(s) {
+  const j = faite(s.id), P = s.pc || {}, l = s.pc ? pcLine(s) : '', m = MINIS[s.id] || (P.carteMini || P.traceImg ? P : null);
+  return '<div class="so" onclick="RN.detail(\'' + s.id + '\')"><div class="agd r">' + dd(s.date).getDate() + '<small>' + MO[dd(s.date).getMonth()] + ' ' + String(s.date).slice(2, 4) + '</small></div><div class="t"><b>' + E(s.titre) + '</b><div class="m"><span>📍 ' + E(s.commune) + '</span><span>👥 ' + s.part + '</span><span>♻️ ' + kg(s.kg) + '</span>' + (l ? '<span>🥾 ' + E(l) + '</span>' : '') + '</div>' +
+    (s.pc ? '<div class="pmini" data-id="' + s.id + '" style="margin-top:8px">' + vigHtml(m) + '</div>' : '') +
+    (s.pc ? '<div class="btns" style="margin-top:8px"><button class="btn s" onclick="event.stopPropagation();RN.detail(\'' + s.id + '\')">🧭 Voir le parcours</button>' + (P.url ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(P.url) + '" onclick="event.stopPropagation()">🗺️ Visorando</a>' : '') + '</div>' : '') +
+    '</div>' + (j ? '<span class="tag ok">J’y étais</span>' : '') + '</div>';
+}
+async function chargeMinis() {
+  if (!C.cartes || !C.cartes.g || !CK) return;
+  const els = [...document.querySelectorAll('.pmini[data-id]')].filter(e => !e.firstChild);
+  for (const el of els) {
+    const id = el.dataset.id, s = sortie(id); if (!s || !s.pc || !s.pc.mF) continue;
+    if (!(id in MINIS)) { MINIS[id] = null; try { const r = await fetch('https://gist.githubusercontent.com/' + encodeURIComponent(C.cartes.o || O) + '/' + C.cartes.g + '/raw/' + s.pc.mF + '?t=' + encodeURIComponent(at), { cache: 'force-cache' }); if (r.ok) MINIS[id] = await dec(CK, (await r.text()).trim()); } catch (x) { console.warn(x); } }
+    document.querySelectorAll('.pmini[data-id="' + id + '"]').forEach(e => { if (!e.firstChild) e.innerHTML = vigHtml(MINIS[id]); });
+  }
+}
 RN.annee = y => { PASSY = y; PASSN = 40; RN.go('sorties', true); };
 RN.plusPass = () => { PASSN += 40; RN.go('sorties', true); };
 RN.filtre = f => { FILTRE = f; RN.go('sorties', true); };
@@ -3081,7 +3101,7 @@ async function chargeCarte(s) {
 async function chargePc(s) {
   const P = s.pc; if (!P || !P.leger || !P.pcF) return; P.leger = 0;
   if (!C.cartes || !C.cartes.g || !CK) return;
-  try { const r = await fetch('https://gist.githubusercontent.com/' + encodeURIComponent(C.cartes.o || O) + '/' + C.cartes.g + '/raw/' + P.pcF + '?t=' + encodeURIComponent(at), { cache: 'no-store' }); if (!r.ok) return; const o = await dec(CK, (await r.text()).trim()); if (o && o.pc) s.pc = Object.assign({}, o.pc, { carteMini: o.pc.carteMini || P.carteMini || '', traceImg: o.pc.traceImg || P.traceImg || '' }); } catch (x) { console.warn(x); }
+  try { const r = await fetch('https://gist.githubusercontent.com/' + encodeURIComponent(C.cartes.o || O) + '/' + C.cartes.g + '/raw/' + P.pcF + '?t=' + encodeURIComponent(at), { cache: 'no-store' }); if (!r.ok) return; const o = await dec(CK, (await r.text()).trim()); if (o && o.pc) s.pc = Object.assign({}, o.pc, { carteMini: o.pc.carteMini || P.carteMini || (MINIS[s.id] || {}).carteMini || '', traceImg: o.pc.traceImg || P.traceImg || '' }); } catch (x) { console.warn(x); }
 }
 {
   const avecPc = f => async (id, ...a) => { const s = sortie(id); if (s && s.pc && s.pc.leger) { feuille('<div class="top"><h2>' + E(s.titre) + '</h2><button class="x" onclick="RN.ferme()">×</button></div><div class="mute" style="padding:30px 0;text-align:center">🧭 Chargement du parcours…</div>'); await chargePc(s); } return f(id, ...a); };
