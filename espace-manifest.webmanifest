@@ -1,0 +1,82 @@
+{
+  "id": "espace-salarie",
+  "name": "Mon espace CSE",
+  "short_name": "Mon CSE",
+  "description": "Votre espace personnel du CSE : achats, chèques vacances, sorties, matériel, idées.",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e40af",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-espace-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-espace-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "scope": "espace-salarie.html",
+  "start_url": "espace-salarie.html",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://csedssmithvelin.github.io/billetterie/espace-manifest.webmanifest"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Billetterie",
+      "short_name": "Billets",
+      "url": "espace-salarie.html#go=billets",
+      "icons": [
+        {
+          "src": "icon-espace-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ma carte CSE",
+      "short_name": "Ma carte",
+      "url": "espace-salarie.html#go=carte-cse",
+      "icons": [
+        {
+          "src": "icon-espace-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mes demandes",
+      "short_name": "Demandes",
+      "url": "espace-salarie.html#go=demandes",
+      "icons": [
+        {
+          "src": "icon-espace-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Écrire au CSE",
+      "short_name": "Messages",
+      "url": "espace-salarie.html#go=messages",
+      "icons": [
+        {
+          "src": "icon-espace-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
