@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.9">
+<meta name="app-version" content="4.1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2517,7 +2517,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.9';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '4.1';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2595,9 +2595,11 @@ async function load() {
 const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 let majV = '';
 async function checkMaj() {
-  let v = C && C.pageV && vcmp(C.pageV, PAGE_V) > 0 ? C.pageV : '';
-  try { const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = (await r.text()).slice(0, 4000).match(/name="app-version" content="([\d.]+)"/); if (m && vcmp(m[1], PAGE_V) > 0 && vcmp(m[1], v) > 0) v = m[1]; } } catch (x) { }
+  let v = C && C.pageV && vcmp(C.pageV, PAGE_V) > 0 ? C.pageV : '', srv = '';
+  try { const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = (await r.text()).slice(0, 4000).match(/name="app-version" content="([\d.]+)"/); if (m) srv = m[1]; } } catch (x) { }
+  if (srv) v = vcmp(srv, PAGE_V) > 0 ? srv : '';            // le fichier en ligne fait foi : pas de bandeau tant que la nouvelle version n'est pas déposée
   majV = v; banMaj();
+  try { const k = 'rn_maj_essai', e = sessionStorage.getItem(k); if (e && v && e === v) { sessionStorage.removeItem(k); feuille('<div class="top"><h2>🔄 Mise à jour bloquée</h2><button class="x" onclick="RN.ferme()">×</button></div><p>Le téléphone garde encore l’ancienne version (' + E(PAGE_V) + ' au lieu de ' + E(v) + ').</p><ol style="padding-left:20px;line-height:1.6"><li>Fermez complètement l’appli (bouton carré du téléphone, puis glissez-la vers le haut), et rouvrez-la.</li><li>Toujours pas ? Ouvrez <b>Chrome</b> → menu ⋮ → <b>Paramètres</b> → <b>Paramètres des sites</b> → <b>Toutes les données</b> → <b>randonetthautesvosges.github.io</b> → <b>Effacer et réinitialiser</b>. Rouvrez ensuite votre lien (mail de bienvenue) ou tapez votre code.</li><li>Si vous ouvrez l’espace depuis l’appli Gmail, touchez ⋮ → « Ouvrir dans Chrome ».</li></ol><div class="btns"><button class="btn p" onclick="RN.maj(true)">Réessayer</button></div>'); } else if (!v) sessionStorage.removeItem(k); } catch (x) { }
 }
 function banMaj() {
   let b = document.getElementById('maj'); if (!majV) { if (b) b.remove(); return; }
@@ -2715,7 +2717,13 @@ RN.gform = id => {
   if (s.gf) { const v = gfVals({}), q = new URLSearchParams({ usp: 'pp_url' }); Object.keys(s.gf.e).forEach(k => { if (v[k]) q.append('entry.' + s.gf.e[k], v[k]); }); window.open(s.gf.voir + '?' + q.toString(), '_blank', 'noopener'); }
   else if (s.gfv) window.open(s.gfv, '_blank', 'noopener');
 };
-RN.maj = async () => { try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.update().catch(() => { }))); } } catch (x) { } location.replace(location.pathname + '?v=' + Date.now() + location.hash); };
+RN.maj = async () => {
+  try { sessionStorage.setItem('rn_maj_essai', majV || ''); } catch (x) { }
+  try { feuille('<div style="text-align:center;padding:24px">🔄 Mise à jour en cours…</div>'); } catch (x) { }
+  try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister().catch(() => { }))); } } catch (x) { }   // on repart de zéro : plus d'ancienne copie
+  try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (x) { }
+  location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+};
 RN.go = (t, noScroll) => {
   if (t === 'bureau' && !M.bureau) t = 'accueil';
   TAB = t; nav(); const f = PAGES[t] || PAGES.accueil, a = $('#app');
@@ -3227,7 +3235,8 @@ function icsEv(s) {
 function dlIcs(evs, nom) { const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', "PRODID:-//RandoNett//Espace//FR"].concat(evs).concat(['END:VCALENDAR']).join('\r\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/calendar' })); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); toast('📅 Ouvrez le fichier pour l’ajouter à votre agenda'); }
 RN.ics = id => { const s = sortie(id); if (s) dlIcs([icsEv(s)], 'sortie-randonett.ics'); };
 RN.icsTout = () => dlIcs(fut().filter(s => isIns(s.id)).map(icsEv), 'mes-sorties-randonett.ics');
-RN.icsAll = () => dlIcs(fut().map(icsEv).concat(C.agenda.map(a => icsEv({ date: a.date, heure: a.heure, titre: a.titre, lieu: a.lieu, id: 'ag' + a.date }))), 'calendrier-randonett.ics');
+const AGF = () => C.agenda.filter(a => a.date >= today());
+RN.icsAll = () => dlIcs(fut().map(icsEv).concat(AGF().concat(M.bureau && M.bureau.calR ? M.bureau.calR.filter(r => r.date >= today()).map(r => ({ date: r.date, heure: r.heure, titre: r.type, lieu: r.lieu })) : []).map(a => icsEv({ date: a.date, heure: a.heure, titre: a.titre, lieu: a.lieu, id: 'ag' + a.date }))), 'calendrier-randonett.ics');
 RN.gpx = id => {
   const s = sortie(id), P = s && s.pc; if (!P || !P.gpx) return;
   const x = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Rando\'Nett Hautes Vosges" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>' + E(s.titre) + '</name><trkseg>' + P.gpx.map(p => '<trkpt lat="' + p[0] + '" lon="' + p[1] + '">' + (p[2] != null ? '<ele>' + p[2] + '</ele>' : '') + '</trkpt>').join('') + '</trkseg></trk></gpx>';
@@ -3265,7 +3274,7 @@ function calItems() {
   if (C.ag) it.push({ d: C.ag.date, t: C.ag.type, c: 'ev-a', h: C.ag.heure, on: 'RN.go(\'ag\')' });
   C.passees.forEach(s => it.push({ d: s.date, t: s.titre, c: 'ev-p', on: 'RN.detail(\'' + s.id + '\')' }));
   C.agenda.filter(a => !(C.ag && /Assemblée/.test(a.type) && a.date === C.ag.date)).forEach(a => it.push({ d: a.date, t: a.titre + (a.lieu ? ' — ' + a.lieu : ''), c: /Assemblée/.test(a.type) ? 'ev-a' : 'ev-e', h: a.heure }));
-  if (M.bureau) M.bureau.reunions.forEach(r => it.push({ d: r.date, t: r.type, c: 'ev-r', h: r.heure, on: 'RN.go(\'bureau\')' }));
+  if (M.bureau) (M.bureau.calR || M.bureau.reunions).forEach(r => it.push({ d: r.date, t: r.type + (r.lieu ? ' — ' + r.lieu : ''), c: 'ev-r', h: r.heure, on: 'RN.go(\'bureau\')' }));
   return it;
 }
 PAGES.calendrier = () => {
@@ -3278,7 +3287,7 @@ PAGES.calendrier = () => {
     '<div class="chips" style="margin-top:10px;font-size:12px"><span><i class="tag" style="background:#56702c;color:#fff">Sortie à venir</i></span><span><i class="tag" style="background:#b0a57e;color:#fff">Sortie passée</i></span><span><i class="tag" style="background:#1f6fa8;color:#fff">Événement</i></span><span><i class="tag" style="background:#d0743c;color:#fff">AG</i></span>' + (M.bureau ? '<span><i class="tag" style="background:#7a4aa8;color:#fff">Réunion de bureau</i></span>' : '') + '</div></div>' +
     '<div class="card"><h2>' + (CALSEL ? '📌 ' + E(fdl(CALSEL)) : '📋 Ce mois-ci') + '</h2>' + (sel.length ? sel.map(x => '<div class="row"' + (x.on ? ' style="cursor:pointer" onclick="' + x.on + '"' : '') + '><div class="l"><span class="tag ' + x.c + '" style="color:#fff">' + fd(x.d).slice(0, 5) + '</span> ' + (x.ins ? '✅ ' : '') + E(x.t) + (x.h ? ' <span class="mute">· ' + E(x.h) + '</span>' : '') + '</div>' + (x.on ? '<div class="r">›</div>' : '') + '</div>').join('') : '<div class="mute">Rien de prévu.</div>') +
     '<div class="btns"><button class="btn s" onclick="RN.icsAll()">📅 Tout ajouter à mon agenda</button></div></div>' +
-    (C.agenda.length ? '<div class="card"><h2>🎉 Événements à venir</h2>' + C.agenda.map(a => '<div class="row"><div class="l"><b>' + E(a.titre) + '</b><br><span class="mute">' + E(fdl(a.date)) + (a.heure ? ' · ' + E(a.heure) : '') + (a.lieu ? ' · ' + E(a.lieu) : '') + '</span>' + (a.odj && a.odj.length ? '<ol class="mute" style="margin:4px 0;padding-left:18px">' + a.odj.map(o => '<li>' + E(o) + '</li>').join('') + '</ol>' : '') + '</div></div>').join('') + '</div>' : '');
+    (AGF().length ? '<div class="card"><h2>🎉 Événements à venir</h2>' + AGF().map(a => '<div class="row"><div class="l"><b>' + E(a.titre) + '</b><br><span class="mute">' + E(fdl(a.date)) + (a.heure ? ' · ' + E(a.heure) : '') + (a.lieu ? ' · ' + E(a.lieu) : '') + '</span>' + (a.odj && a.odj.length ? '<ol class="mute" style="margin:4px 0;padding-left:18px">' + a.odj.map(o => '<li>' + E(o) + '</li>').join('') + '</ol>' : '') + '</div></div>').join('') + '</div>' : '');
 };
 RN.calMv = n => { CAL.m += n; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } if (CAL.m > 11) { CAL.m = 0; CAL.y++; } CALSEL = ''; RN.go('calendrier', true); };
 RN.calSel = iso => { CALSEL = CALSEL === iso ? '' : iso; RN.go('calendrier', true); };
@@ -3456,7 +3465,7 @@ function actus() {
   const l = [], t = today();
   C.passees.slice(0, 6).forEach(s => { if (s.kg) l.push({ d: s.date, t: '🏆 ' + kg(s.kg) + ' ramassés : ' + s.titre, x: s.part + ' participant(s) à ' + s.commune + '. Merci à tous !' + (s.resume ? ' ' + s.resume : ''), on: 'RN.detail(\'' + s.id + '\')' }); });
   fut().slice(0, 4).forEach(s => l.push({ d: s.date > t ? t : s.date, t: '📅 ' + s.titre + ' — ' + fds(s.date), x: (pcLine(s) ? pcLine(s) + ' · ' : '') + (s.max ? Math.max(0, s.max - s.n) + ' place(s) restante(s)' : s.n + ' inscrit(s)'), on: 'RN.detail(\'' + s.id + '\')', imp: jours(s.date) <= 7, futur: true }));
-  C.agenda.slice(0, 3).forEach(a => l.push({ d: t, t: (/Assemblée/.test(a.type) ? '📣 ' : '🎉 ') + a.titre + ' — ' + fds(a.date), x: (a.lieu ? a.lieu + '. ' : '') + (a.odj && a.odj.length ? 'Ordre du jour : ' + a.odj.join(', ') : ''), imp: /Assemblée/.test(a.type), futur: true }));
+  AGF().slice(0, 3).forEach(a => l.push({ d: t, t: (/Assemblée/.test(a.type) ? '📣 ' : '🎉 ') + a.titre + ' — ' + fds(a.date), x: (a.lieu ? a.lieu + '. ' : '') + (a.odj && a.odj.length ? 'Ordre du jour : ' + a.odj.join(', ') : ''), imp: /Assemblée/.test(a.type), futur: true }));
   C.depots.filter(d => d.statut === 'Nettoyé' && d.nettoye).slice(0, 2).forEach(d => l.push({ d: d.nettoye, t: '🧹 Dépôt nettoyé à ' + d.commune, x: d.lieu }));
   futAll().filter(s => s.annule).forEach(s => l.push({ d: today(), t: '❌ Annulée : ' + s.titre + ' — ' + fds(s.date), x: s.motif || '', imp: true, futur: true }));
   (M.fil || []).filter(m => m.de === 'bureau').slice(-3).forEach(m => l.push({ d: String(m.at).slice(0, 10), t: '💬 Message du bureau' + (m.sujet ? ' : ' + m.sujet : ''), x: m.t, on: 'RN.go(\'messages\')' }));
