@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.8">
+<meta name="app-version" content="3.9">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2517,7 +2517,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.8';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.9';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3062,7 +3062,7 @@ const TOUR = () => [
   { ch: 'Plus', go: 'securite', selF: () => Tx('#app button, #app a', /Consignes/), t: '⛑️ Sécurité et matériel', d: 'Plus → Sécurité : les consignes du ramasseur, la charte du bénévole et le numéro d’urgence 112. Plus → Matériel : ce que l’association prête pendant les sorties (pinces, sacs, gants, gilets).' },
   { ch: 'Plus', go: 'plus', selF: () => Tile('partage'), t: '💡 Partager', d: 'Proposez une idée de sortie, invitez un ami (lien à envoyer par SMS ou WhatsApp), retrouvez votre attestation et « Mon année ».' },
   { ch: 'Plus', go: 'installer', selF: () => Tx('#app h2', /Installer/), t: '📲 Installer l’appli', d: 'Plus → Installer l’appli : ajoutez votre espace à l’écran d’accueil du téléphone (Android ou iPhone) pour l’ouvrir comme une application, avec les notifications. Sur iPhone, l’appli peut vous demander votre code d’accès RN-XXXX-XXXX-XXXX : il est dans votre mail de bienvenue.' },
-  { ch: 'Fin', go: 'accueil', t: '🎉 Vous savez tout !', d: 'Pour revoir cette visite : Plus → 🎓 Visite guidée. Une question ? Plus → Messages pour écrire au bureau, ou Le coin pour demander aux autres adhérents. Bonne rando… et merci pour la planète 🌲' }
+  { ch: 'Fin', go: 'accueil', t: '🎉 Vous savez tout !', d: 'Pour revoir cette visite : Plus → 🎓 Visite guidée. Le guide complet en PDF est dans Plus → 📄 Documents. Une question ? Plus → Messages pour écrire au bureau, ou Le coin pour demander aux autres adhérents. Bonne rando… et merci pour la planète 🌲' }
 ];
 let TI = 0, TL = [];
 function tourEl(st) { try { return st.selF ? st.selF() : st.sel ? document.querySelector(st.sel) : null; } catch (x) { return null; } }
@@ -3464,7 +3464,7 @@ function actus() {
   return l.sort((a, b) => (b.futur ? 1 : 0) - (a.futur ? 1 : 0) || b.d.localeCompare(a.d));
 }
 PAGES.actus = () => '<div class="card"><h2>📣 Les nouvelles de l’asso</h2><div class="mute">Les prochaines sorties, les derniers bilans et les rendez-vous.</div></div>' + actus().map(a => '<div class="card ann ' + (a.imp ? 'imp' : '') + '"' + (a.on ? ' style="cursor:pointer" onclick="' + a.on + '"' : '') + '><div class="mute">' + (a.futur ? 'À venir' : fds(a.d, true)) + '</div><b style="font-size:15.5px">' + E(a.t) + '</b>' + (a.x ? '<div style="margin-top:4px">' + E(a.x) + '</div>' : '') + '</div>').join('');
-PAGES.docs = () => '<div class="card"><h2>📄 Documents</h2>' + (C.docs.length ? C.docs.map((d, i) => '<div class="row" style="cursor:pointer" onclick="RN.doc(' + i + ')"><div class="l">' + ({ bulletin: '📝', consignes: '⛑️', charte: '🤝', ri: '📘', parentale: '👨‍👧', image: '🖼️' }[d.k] || '📄') + ' ' + E(d.t) + '</div><div class="r">›</div></div>').join('') : '<div class="mute">Aucun document pour l’instant.</div>') + '</div>' +
+PAGES.docs = () => '<div class="card"><h2>📄 Documents</h2><a class="row" style="text-decoration:none;color:inherit" href="Guide-espace-adherent-RandoNett.pdf" target="_blank" rel="noopener"><div class="l">📗 Guide de l’espace adhérent (PDF)</div><div class="r">›</div></a><div class="row" style="cursor:pointer" onclick="RN.visite()"><div class="l">🎓 Visite guidée de l’espace</div><div class="r">›</div></div>' + (C.docs.length ? C.docs.map((d, i) => '<div class="row" style="cursor:pointer" onclick="RN.doc(' + i + ')"><div class="l">' + ({ bulletin: '📝', consignes: '⛑️', charte: '🤝', ri: '📘', parentale: '👨‍👧', image: '🖼️' }[d.k] || '📄') + ' ' + E(d.t) + '</div><div class="r">›</div></div>').join('') : '<div class="mute">Aucun document pour l’instant.</div>') + '</div>' +
   '<details class="card fi"><summary>❓ Questions fréquentes</summary><div class="c"><b>Puis-je venir avec un ami non adhérent ?</b><br>Oui pour découvrir ; ensuite l’adhésion est demandée pour l’assurance.<br><br><b>Les frais de route sont-ils remboursés ?</b><br>Non, l’association ne rembourse pas de frais kilométriques : le covoiturage s’organise entre adhérents.<br><br><b>Que deviennent les déchets ?</b><br>Ils sont triés, pesés puis déposés en déchetterie ou récupérés par la commune.<br><br><b>Mon lien ne marche plus ?</b><br>Demandez-en un nouveau au bureau : l’ancien est alors désactivé.</div></details>';
 RN.doc = i => { const d = C.docs[i]; if (!d) return; feuille('<div class="top"><h2>' + E(d.t) + '</h2><button class="x" onclick="RN.ferme()">×</button></div><div class="doc">' + d.h + '</div><div class="btns"><button class="btn" onclick="RN.printDoc(' + i + ')">🖨️ Imprimer / PDF</button></div>'); };
 RN.docK = k => { const i = C.docs.findIndex(d => d.k === k); if (i >= 0) RN.doc(i); };
