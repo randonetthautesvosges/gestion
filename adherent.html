@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="3.7">
+<meta name="app-version" content="3.8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -190,6 +190,11 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:22px 0}
 #print{display:none}
 @media print{body.printing>*:not(#print){display:none!important}body.printing #print{display:block!important;color:#000;background:#fff;font:13px system-ui}#print h1{font-size:20px;margin:0 0 4px}#print table{width:100%;border-collapse:collapse}#print td,#print th{border-bottom:1px solid #ccc;padding:5px 6px;text-align:left}#print svg{width:100%;height:auto}#print .doc{padding:0}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+#tour{position:fixed;inset:0;z-index:9999}
+#tour .tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(15,25,15,.62);transition:all .3s ease;pointer-events:none;outline:3px solid #f0c24b}
+#tour .tbul{position:fixed;width:min(380px,calc(100vw - 20px));box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#222);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:top .3s,left .3s}
+#tour .tbul h3{margin:2px 0 6px;font-size:17px}#tour .tbul p{margin:0 0 10px;line-height:1.45;font-size:14.5px}
+#tour .tpr{font-size:12px;opacity:.7}#tour .tbar{height:4px;background:var(--line);border-radius:3px;margin:5px 0 4px;overflow:hidden}#tour .tbar i{display:block;height:100%;background:var(--brand)}#tour .tbt{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -2512,7 +2517,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '3.7';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '3.8';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2584,7 +2589,7 @@ async function load() {
   $('#h-act').hidden = false; $('#nav').hidden = false; $('#h-moi').textContent = ((M.prenom || '?')[0] + (M.nom || '?')[0]).toUpperCase();
   $('#foot').innerHTML = E(C.nom) + ' · association loi 1901 · randonnées & ramassage de déchets<br>Version ' + PAGE_V + ' · mis à jour le ' + E(new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + ' · <a href="#" onclick="RN.reload();return false">actualiser</a> · 🔒 lien personnel, ne le partagez pas';
   if (!live) toast('Hors connexion : dernières données enregistrées', 4000);
-  entete(); RN.go(TAB, true); checkMaj(); notifSys(); fileQEnvoyer();
+  entete(); RN.go(TAB, true); checkMaj(); notifSys(); fileQEnvoyer(); setTimeout(() => { try { tourPropose(); } catch (x) { } }, 1800);
 }
 /* Nouvelle version de la page disponible ? (numéro envoyé par l'appli, ou fichier plus récent sur le site) */
 const vcmp = (a, b) => { const x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
@@ -2738,7 +2743,7 @@ $('#overlay').onclick = ev => { if (ev.target.id === 'overlay') ferme(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { ferme(); const s = $('#story'); if (s) s.remove(); } });
 function kpi(l, v, e, c, t) { return '<div class="kpi" style="--c:' + c + '" onclick="RN.go(\'' + t + '\')"><em>' + e + '</em><span>' + l + '</span><b>' + v + '</b></div>'; }
 function grp(t, ic, c, tiles) { return '<div class="card grp" style="--gc:' + c + '"><div class="gh"><span class="gi">' + ic + '</span><b>' + E(t) + '</b></div><div class="gt">' + tiles.filter(Boolean).map(x => '<button class="tile" onclick="RN.tuile(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + E(x[2]) + (x[3] ? '<span class="n">' + x[3] + '</span>' : '') + '</button>').join('') + '</div></div>'; }
-RN.tuile = k => { if (k === 'story') return story(); if (k === 'recu') return recu(); if (k === 'partage') return partage(); if (k === 'idees') return RN.msg('Idée de sortie'); if (k === 'attest') return attest(); if (k === 'mes') { FILTRE = 'ins'; return RN.go('sorties'); } if (k === 'signal') return RN.signal(); RN.go(k); };
+RN.tuile = k => { if (k === 'visite') return RN.visite(); if (k === 'story') return story(); if (k === 'recu') return recu(); if (k === 'partage') return partage(); if (k === 'idees') return RN.msg('Idée de sortie'); if (k === 'attest') return attest(); if (k === 'mes') { FILTRE = 'ins'; return RN.go('sorties'); } if (k === 'signal') return RN.signal(); RN.go(k); };
 function cd(s) { const n = Math.max(0, jours(s.date)), P = s.pc || {}; return '<div class="cd"><div><b>' + n + '</b><small>jour' + (n > 1 ? 's' : '') + '</small></div>' + (s.heure ? '<div><b>' + E(s.heure) + '</b><small>départ</small></div>' : '') + ((P.distance || s.distance) ? '<div><b>' + nf.format(P.distance || s.distance) + ' km</b><small>distance</small></div>' : '') + (P.dplus ? '<div><b>↗ ' + P.dplus + ' m</b><small>dénivelé</small></div>' : '') + '</div>'; }
 
 /* ====================== PAGES ====================== */
@@ -2982,14 +2987,14 @@ PAGES.accueil = () => {
   h += '<div class="grps">' + grp('Randos & ramassages', '🥾', '#56702c', [['ramas', '♻️', 'Mes ramassages perso', ramasNew()], ['sorties', '📅', 'Sorties à venir', f.length], ['mes', '✅', 'Mes inscriptions', nIns], C.projets.length ? ['sorties', '🗓️', 'En préparation', C.projets.length] : null, C.parcours.length ? ['parcours', '🧭', 'Parcours à refaire', C.parcours.length] : null, ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['signal', '📍', 'Signaler un dépôt'], ['securite', '⛑️', 'Sécurité']]) +
     grp('Mon adhésion', '🪪', '#d0743c', [['carte', '🪪', 'Ma carte QR'], ['cotis', '💶', 'Cotisation & RIB'], co.ok && !co.gratuit && co.montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['boutique', '👕', 'Goodies', M.cmd.filter(c => c.statut !== 'Remis').length]]) +
     grp('La vie de l’asso', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin : questions & infos', coinNew()], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale', M.ag && M.ag.droit && !M.ag.rep ? 1 : 0] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['materiel', '🧤', 'Matériel']]) +
-    grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>';
+    grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['visite', '🎓', 'Visite guidée'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>';
   if (!standalone() && !localStorage.getItem('rn_es_inst_vu')) h += '<div class="card ann"><b>📲 Installez votre espace sur le téléphone</b><div class="mute">Une icône sur l’écran d’accueil, et votre espace s’ouvre directement, comme une appli.</div><div class="btns"><button class="btn p s" onclick="RN.go(\'installer\')">Installer</button><button class="btn s" onclick="localStorage.setItem(\'rn_es_inst_vu\',1);RN.go(\'accueil\',true)">Plus tard</button></div></div>';
   return h;
 };
 PAGES.plus = () => (C.ag ? '<div class="card ann" style="cursor:pointer" onclick="RN.go(\'ag\')"><b>🏛️ ' + E(C.ag.type) + ' — ' + E(fdl(C.ag.date)) + '</b></div>' : '') + '<div class="grps">' + grp('Mon adhésion', '🪪', '#d0743c', [['cotis', '💶', 'Cotisation & RIB'], (M.cotis || {}).ok && !(M.cotis || {}).gratuit && (M.cotis || {}).montant ? ['recu', '🧾', 'Mon reçu'] : null, ['fiche', '👤', 'Ma fiche'], ['carte', '🪪', 'Ma carte QR'], ['boutique', '👕', 'Goodies']]) +
   grp('Sorties', '🥾', '#56702c', [['parcours', '🧭', 'Parcours à refaire'], ['calendrier', '🗓️', 'Calendrier'], ['carto', '🗺️', 'Carte des sorties'], ['mes', '✅', 'Mes inscriptions'], ['materiel', '🧤', 'Matériel'], ['securite', '⛑️', 'Sécurité']]) +
   grp('L’association', '🌲', '#1f6fa8', [['coin', '🗨️', 'Le coin', coinNew()], ['notifs', '🔔', 'Notifications'], ['actus', '📣', 'Nouvelles'], C.ag ? ['ag', '🏛️', 'Assemblée générale'] : null, ['docs', '📄', 'Documents'], ['messages', '💬', 'Messages', filNew()], ['depots', '🧹', 'Dépôts sauvages'], ['signal', '📍', 'Signaler un dépôt']]) +
-  grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>' +
+  grp('Partager', '💡', '#7a4aa8', [['idees', '💡', 'Idée de sortie'], ['story', '✨', 'Mon année'], ['attest', '📜', 'Attestation'], ['partage', '📲', 'Inviter un ami'], ['visite', '🎓', 'Visite guidée'], ['installer', '📲', 'Installer l’appli'], M.bureau ? ['bureau', '🗂️', 'Espace bureau'] : null]) + '</div>' +
   '<div class="card small mute">📱 <b>Astuce</b> : ajoutez cette page à l’écran d’accueil (Safari : Partager → « Sur l’écran d’accueil » ; Chrome : menu ⋮ → « Ajouter à l’écran d’accueil »). <button class="btn s" style="margin-left:6px" onclick="RN.sombre()">🌙 Mode sombre</button></div>';
 
 /* ---------- Sorties ---------- */
@@ -3015,6 +3020,83 @@ function projetLigne(s) {
     '<div class="btns"><button class="btn s ' + (on ? 'p' : '') + '" onclick="RN.interet(\'' + s.id + '\',' + (on ? 'false' : 'true') + ')">' + (on ? '✅ Ça m’intéresse' : '👍 Ça m’intéresse') + '</button>' + (s.url ? '<a class="btn s" target="_blank" rel="noopener" href="' + E(s.url) + '">🗺️ Visorando</a>' : '') + '</div></div></div>';
 }
 RN.interet = async (id, on) => { const s = C.projets.find(x => x.id === id); if (!s) return; const r = await send('interet', id, { on }, 'Intérêt pour la sortie : ' + s.titre, on ? 'Cette sortie m’intéresse : « ' + s.titre + ' » (' + s.periode + '). Prévenez-moi quand la date sera fixée !' : 'Finalement, la sortie « ' + s.titre + ' » ne m’intéresse plus.'); if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : on ? '👍 Noté ! Vous serez prévenu(e) de la date.' : 'C’est noté.'); RN.go(TAB, true); } };
+
+/* ====================== v3.8 : VISITE GUIDÉE ====================== */
+const Tx = (sel, re) => [...document.querySelectorAll(sel)].find(e => re.test(e.textContent));
+const Tile = k => document.querySelector('.tile[onclick*="\'' + k + '\'"]');
+const Nav = k => document.querySelector('#nav button[onclick*="\'' + k + '\'"]');
+const TOUR = () => [
+  { ch: 'Bienvenue', go: 'accueil', t: '👋 Bienvenue dans votre espace adhérent', d: 'Cette visite vous montre, écran par écran, tout ce que vous pouvez faire : vous inscrire aux sorties, présenter votre carte, suivre vos ramassages, échanger avec les autres adhérents… Touchez « Suivant ›» pour avancer, « ‹ Retour » pour revenir, « Passer » pour quitter. Vous pourrez la relancer à tout moment depuis Plus → 🎓 Visite guidée.' },
+  { ch: 'En-tête', go: 'accueil', sel: '#h-chips', t: 'Votre situation en un coup d’œil', d: 'Ces pastilles résument votre adhésion (à jour, à régler ou offerte) et les kilos de déchets que vous avez ramassés. Touchez une pastille pour ouvrir le détail : la cotisation ou votre bilan.' },
+  { ch: 'En-tête', go: 'accueil', sel: '#h-act', t: 'Les boutons du haut', d: '🌙 passe l’espace en mode sombre (pratique le soir). 🔔 ouvre vos notifications : le petit chiffre rouge indique les nouveautés (sortie ajoutée, réponse à votre question, message du bureau). Le rond avec vos initiales ouvre votre fiche.' },
+  { ch: 'Accueil', go: 'accueil', selF: () => Nav('accueil'), t: '🏠 Le menu du bas', d: 'Ce menu reste toujours visible. Il donne accès aux 5 écrans principaux : Accueil, Sorties, Ma carte, Mon bilan et Plus (où se trouve tout le reste).' },
+  { ch: 'Accueil', go: 'accueil', sel: '#app .une', t: 'La prochaine sortie', d: 'Le grand bandeau montre la prochaine sortie : date, heure, lieu et compte à rebours (jours restants, heure de départ, distance, dénivelé). Touchez-le pour ouvrir la sortie et vous inscrire.' },
+  { ch: 'Accueil', go: 'accueil', selF: () => Tile('ramas'), t: '♻️ Mes ramassages perso', d: 'Vous avez ramassé des déchets en dehors des sorties (balade, quartier…) ? Touchez ici puis « ➕ J’ai fait un ramassage » : indiquez le lieu, les kilos, ajoutez des photos. Votre ramassage apparaît dans la communauté et les autres adhérents peuvent vous féliciter avec 👏 Bravo.' },
+  { ch: 'Accueil', go: 'accueil', selF: () => Tx('#app .card h2', /L’association en/), t: '🎯 L’association cette année', d: 'Les chiffres de l’année : kilos ramassés, sorties, participants, et la comparaison avec l’année précédente.' },
+  { ch: 'Sorties', go: 'sorties', selF: () => Nav('sorties'), t: '🥾 L’écran Sorties', d: 'Toutes les sorties à venir, de la plus proche à la plus lointaine.' },
+  { ch: 'Sorties', go: 'sorties', sel: '#app .chips', t: 'Les filtres', d: '« Toutes » affiche tout, « ✅ Mes inscriptions » seulement les sorties où vous êtes inscrit(e), et les autres boutons filtrent par type (collective, ramassage, événement…).' },
+  { ch: 'Sorties', go: 'sorties', sel: '#app .so', t: 'Une sortie de la liste', d: 'Chaque ligne indique la date, l’heure, la commune, la distance, le dénivelé, la durée, la difficulté et le nombre d’inscrits (avec les places restantes s’il y a une limite). Le badge « ✅ Inscrit » apparaît quand vous êtes inscrit(e). Touchez la sortie pour l’ouvrir…' },
+  { ch: 'Sorties', go: 'sorties', act: () => { const e = document.querySelector('#app .so'); if (e) e.click(); }, selF: () => document.querySelector('#sheet #dcarte') || document.querySelector('#sheet #dmap'), t: 'La fiche de la sortie : la carte', d: 'La fiche s’ouvre par-dessus. Vous y trouvez la carte du parcours (touchez-la pour l’agrandir et zoomer), le tracé sur fond de carte, le profil du dénivelé et les points de passage avec leur altitude.' },
+  { ch: 'Sorties', keep: 1, selF: () => Tx('#sheet button', /Je m.inscris|inscrit/), t: '✋ S’inscrire', d: 'Touchez « Je m’inscris ». Vous pouvez ajouter des accompagnants (adultes et enfants) et un petit mot. Le bureau est prévenu tout de suite et vous recevez une confirmation. Si la sortie est complète, vous passez en liste d’attente et êtes prévenu(e) dès qu’une place se libère.' },
+  { ch: 'Sorties', keep: 1, selF: () => Tx('#sheet button', /Je m.inscris|inscrit/), t: '❌ Annuler ou se réinscrire', d: 'Un empêchement ? Rouvrez la sortie et touchez « Annuler mon inscription » : choisissez la raison (maladie, travail, météo…), le bureau est averti. Si finalement vous pouvez venir, réinscrivez-vous simplement avec le même bouton.' },
+  { ch: 'Sorties', keep: 1, selF: () => Tx('#sheet button, #sheet a', /Agenda/), t: '📅 Les outils pratiques', d: '« Agenda » ajoute la sortie à l’agenda de votre téléphone, « Itinéraire » vous guide jusqu’au rendez-vous, « Météo » donne la prévision sur place, « Visorando » ouvre la fiche détaillée, et la partie Covoiturage permet de proposer ou chercher une place.' },
+  { ch: 'Sorties', go: 'sorties', selF: () => Tx('#app .card h2', /En préparation/), t: '📌 Sorties en préparation', d: 'Les sorties dont la date n’est pas encore fixée (« vers mars 2027 »). Touchez « 👍 Ça m’intéresse » : le bureau voit qui est partant, et la sortie passe dans la liste dès que la date est fixée.' },
+  { ch: 'Sorties', go: 'sorties', selF: () => Tx('#app button', /Calendrier/), t: '🗓️ Le calendrier', d: 'Toutes les sorties et événements du mois sur un calendrier, avec un bouton pour tout ajouter d’un coup à l’agenda du téléphone.' },
+  { ch: 'Sorties', go: 'sorties', selF: () => Tx('#app .card h2', /Sorties passées/), t: '📜 Les sorties passées', d: 'Rangées par année : touchez 2026, 2025, 2024… pour changer d’année. En haut, le total de l’année (sorties, kilos ramassés, participations). Le badge « J’y étais » marque celles où vous étiez présent(e).' },
+  { ch: 'Sorties', go: 'sorties', selF: () => Tx('#app button', /Voir le parcours/), t: '🧭 Refaire une sortie passée', d: 'Chaque sortie passée garde sa carte et son parcours complet. « Voir le parcours » ouvre tous les détails (tracé, profil, points de passage, fichier GPX pour votre application de rando), et « Visorando » la fiche en ligne : parfait pour la refaire seul(e) ou en famille.' },
+  { ch: 'Ma carte', go: 'carte', selF: () => Nav('carte'), t: '🪪 Ma carte d’adhérent', d: 'Votre carte avec votre nom, votre numéro et un QR code. Au départ d’une sortie, montrez-la : un membre du bureau la scanne et vous êtes pointé(e) présent(e) en une seconde. Votre participation et vos kilos sont alors comptés dans votre bilan.' },
+  { ch: 'Ma carte', go: 'carte', selF: () => Tx('#app button', /Imprimer/), t: '🖨️ Imprimer la carte', d: 'Pas de téléphone pendant la rando ? Imprimez votre carte et glissez-la dans votre sac : le QR code fonctionne aussi sur papier.' },
+  { ch: 'Mon bilan', go: 'bilan', selF: () => Nav('bilan'), t: '♻️ Mon bilan', d: 'Vos kilos ramassés mois par mois, ce que vous avez ramassé (plastique, verre, mégots…), vos badges à débloquer et la liste de toutes vos participations.' },
+  { ch: 'Mon bilan', go: 'bilan', selF: () => Tx('#app button', /Attestation/), t: '🧾 Attestation et souvenirs', d: '« Attestation de bénévolat » crée un document officiel de vos heures (utile pour un CV, un dossier, Parcoursup…). « Mon année en images » fait un joli résumé de votre année à partager.' },
+  { ch: 'Bureau', go: 'bureau', if: () => M.bureau, selF: () => Nav('bureau'), t: '🗂️ L’espace bureau', d: 'Réservé aux membres du bureau : les prochaines réunions (répondez « Je serai présent(e) » ou « Excusé(e) »), vos tâches à cocher et l’équipe du bureau.' },
+  { ch: 'Plus', go: 'plus', selF: () => Nav('plus'), t: '☰ Le menu Plus', d: 'Toutes les autres fonctions, rangées en 4 familles : Mon adhésion, Sorties, L’association et Partager.' },
+  { ch: 'Plus', go: 'cotis', selF: () => Tx('#app h2, #app h3', /RIB/), t: '💶 Cotisation & RIB', d: 'Plus → Cotisation & RIB : l’état de votre adhésion, les tarifs, le RIB de l’association (bouton 📋 pour copier l’IBAN dans votre appli bancaire) et les autres moyens de paiement. Une fois réglée, votre reçu est disponible dans Plus → 🧾 Mon reçu.' },
+  { ch: 'Plus', go: 'fiche', selF: () => Tx('#app h2', /Ma fiche/), t: '👤 Ma fiche', d: 'Plus → Ma fiche : vos coordonnées telles que l’association les connaît. Une erreur ou un déménagement ? « ✏️ Signaler un changement ». Dans « Mes choix », réglez les photos et les notifications. « 📦 Télécharger mes données » vous donne tout ce que l’association sait de vous (RGPD).' },
+  { ch: 'Plus', go: 'parcours', selF: () => Tx('#app h2', /Parcours à refaire/), t: '🧭 Parcours à refaire', d: 'Plus → Parcours à refaire : la bibliothèque de toutes nos randos. Triez par date, longueur ou ordre alphabétique, ouvrez un parcours pour voir la carte et le tracé, puis « Aller au départ » pour lancer le GPS.' },
+  { ch: 'Plus', go: 'carto', selF: () => Tx('#app h2', /Où sommes-nous/), t: '🗺️ La carte des sorties', d: 'Plus → Carte des sorties : tous les endroits où l’association est passée, sur une carte. Pratique pour trouver une rando près de chez vous.' },
+  { ch: 'Plus', go: 'coin', selF: () => Tx('#app h2', /Le coin/), t: '🗨️ Le coin des adhérents', d: 'Plus → Le coin : un espace d’échange entre adhérents. Posez une question (matériel, covoiturage…), partagez une info ou une bonne adresse, puis « ✈️ Publier ». Tout le monde peut répondre et vous êtes notifié(e) des réponses.' },
+  { ch: 'Plus', go: 'notifs', selF: () => Tx('#app h2', /notifications/i), t: '🔔 Notifications et nouvelles', d: 'Plus → Notifications : l’historique de tout ce qui vous concerne (inscription confirmée, place libérée, réponse, message), et les nouvelles publiées par l’association.' },
+  { ch: 'Plus', go: 'messages', selF: () => Tx('#app h2', /Écrire au bureau/), t: '💬 Écrire au bureau', d: 'Plus → Messages : envoyez un message au bureau, il répond directement ici (le fil de discussion garde tout). Vous trouvez aussi les contacts directs et la liste des membres du bureau.' },
+  { ch: 'Plus', go: 'depots', selF: () => Tx('#app h2', /Signaler un dépôt/), t: '📍 Signaler un dépôt sauvage', d: 'Vous voyez des déchets abandonnés ? Plus → Signaler un dépôt : prenez une photo, la position est ajoutée automatiquement. L’association peut prévoir un ramassage et vous suivez les dépôts signalés.' },
+  { ch: 'Plus', go: 'boutique', selF: () => Tx('#app h2', /goodies/i), t: '👕 Les goodies', d: 'Plus → Goodies : t-shirts (logo simple ou personnalisé), casquettes… Choisissez la taille et touchez « Commander ». Vous êtes prévenu(e) quand c’est prêt, à récupérer à la prochaine Rando’Nett.' },
+  { ch: 'Plus', go: 'securite', selF: () => Tx('#app button, #app a', /Consignes/), t: '⛑️ Sécurité et matériel', d: 'Plus → Sécurité : les consignes du ramasseur, la charte du bénévole et le numéro d’urgence 112. Plus → Matériel : ce que l’association prête pendant les sorties (pinces, sacs, gants, gilets).' },
+  { ch: 'Plus', go: 'plus', selF: () => Tile('partage'), t: '💡 Partager', d: 'Proposez une idée de sortie, invitez un ami (lien à envoyer par SMS ou WhatsApp), retrouvez votre attestation et « Mon année ».' },
+  { ch: 'Plus', go: 'installer', selF: () => Tx('#app h2', /Installer/), t: '📲 Installer l’appli', d: 'Plus → Installer l’appli : ajoutez votre espace à l’écran d’accueil du téléphone (Android ou iPhone) pour l’ouvrir comme une application, avec les notifications. Sur iPhone, l’appli peut vous demander votre code d’accès RN-XXXX-XXXX-XXXX : il est dans votre mail de bienvenue.' },
+  { ch: 'Fin', go: 'accueil', t: '🎉 Vous savez tout !', d: 'Pour revoir cette visite : Plus → 🎓 Visite guidée. Une question ? Plus → Messages pour écrire au bureau, ou Le coin pour demander aux autres adhérents. Bonne rando… et merci pour la planète 🌲' }
+];
+let TI = 0, TL = [];
+function tourEl(st) { try { return st.selF ? st.selF() : st.sel ? document.querySelector(st.sel) : null; } catch (x) { return null; } }
+function tourFin() { const o = document.getElementById('tour'); if (o) o.remove(); try { localStorage.setItem('rn_es_tour_' + ID, '1'); } catch (x) { } RN.go('accueil'); }
+async function tourMontre(dir) {
+  const st = TL[TI]; if (!st) return tourFin();
+  if (!st.keep && st.go) RN.go(st.go, true);
+  if (st.act) { try { await st.act(); } catch (x) { } await new Promise(r => setTimeout(r, 700)); }
+  let o = document.getElementById('tour');
+  if (!o) { o = document.createElement('div'); o.id = 'tour'; o.innerHTML = '<div class="tspot"></div><div class="tbul"></div>'; document.body.appendChild(o); }
+  const el = tourEl(st), sp = o.querySelector('.tspot'), bu = o.querySelector('.tbul');
+  if (!el && (st.sel || st.selF)) { if (st.keep && dir < 0) { TI = Math.max(0, TI - 1); return tourMontre(-1); } TL.splice(TI, 1); return tourMontre(dir); }
+  bu.innerHTML = '<div class="tpr"><b>' + E(st.ch || '') + '</b> · ' + (TI + 1) + ' / ' + TL.length + '</div><div class="tbar"><i style="width:' + Math.round((TI + 1) / TL.length * 100) + '%"></i></div><h3>' + E(st.t) + '</h3><p>' + E(st.d) + '</p><div class="tbt"><button class="btn s" onclick="RN.tourFin()">Passer</button><span style="flex:1"></span>' + (TI ? '<button class="btn s" onclick="RN.tourPas(-1)">‹ Retour</button>' : '') + '<button class="btn p" onclick="RN.tourPas(1)">' + (TI === TL.length - 1 ? 'Terminer' : 'Suivant ›') + '</button></div>';
+  const place = () => {
+    const vh = window.innerHeight, vw = window.innerWidth, bw = Math.min(380, vw - 20);
+    if (!el) { sp.style.cssText = 'left:50%;top:45%;width:0;height:0'; bu.style.cssText = 'left:' + (vw - bw) / 2 + 'px;top:' + Math.max(10, vh / 2 - (bu.offsetHeight || 200) / 2) + 'px'; return; }
+    const r = el.getBoundingClientRect(), m = 6, hh = Math.min(r.height, vh * .42);
+    sp.style.cssText = 'left:' + (r.left - m) + 'px;top:' + (r.top - m) + 'px;width:' + (r.width + 2 * m) + 'px;height:' + (hh + 2 * m) + 'px';
+    const bh = bu.offsetHeight || 200, haut = r.top > vh - (r.top + hh);
+    let top = haut ? r.top - bh - 16 : r.top + hh + 16; top = Math.max(10, Math.min(top, vh - bh - 10));
+    bu.style.cssText = 'left:' + Math.max(10, Math.min(vw - bw - 10, r.left + r.width / 2 - bw / 2)) + 'px;top:' + top + 'px';
+  };
+  if (el) { const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > window.innerHeight * .55) el.scrollIntoView({ block: el.offsetHeight > window.innerHeight * .4 ? 'start' : 'center' }); }
+  place(); setTimeout(place, 350); setTimeout(place, 800);
+}
+RN.visite = () => { TL = TOUR().filter(st => !st.if || st.if()); TI = 0; ferme(true); tourMontre(1); };
+RN.tourPas = d => { TI = Math.max(0, TI + d); tourMontre(d); };
+RN.tourFin = tourFin;
+window.addEventListener('resize', () => { if (document.getElementById('tour')) tourMontre(); });
+function tourPropose() {
+  try { if (localStorage.getItem('rn_es_tour_' + ID) || document.getElementById('tour') || $('#overlay').classList.contains('on')) return; } catch (x) { return; }
+  feuille('<div class="top"><h2>👋 Première visite ?</h2><button class="x" onclick="RN.tourNon()">×</button></div><p>Une visite guidée de quelques minutes vous montre, écran par écran, tout ce que vous pouvez faire dans votre espace : sorties, inscriptions, carte d’adhérent, parcours…</p><div class="btns"><button class="btn p" onclick="RN.visite()">🎓 Commencer la visite</button><button class="btn s" onclick="RN.tourNon()">Plus tard</button></div><div class="mute" style="font-size:13px">Vous la retrouverez dans Plus → 🎓 Visite guidée.</div>');
+}
+RN.tourNon = () => { try { localStorage.setItem('rn_es_tour_' + ID, '1'); } catch (x) { } ferme(); };
 let PASSN = 40, PASSY = '';
 /* v3.7 : sortie passée affichée comme une sortie à venir (infos parcours + vignette chargée à part) */
 const MINIS = {};
