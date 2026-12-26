@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8a4214">
-<meta name="app-version" content="4.1">
+<meta name="app-version" content="4.2">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2517,7 +2517,7 @@ var qrcode = function() {
 <script>
 (function () {
 'use strict';
-const PAGE_V = '4.1';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
+const PAGE_V = '4.2';   // à augmenter à chaque nouvelle version de ce fichier (comme <meta name="app-version">)
 /* ====================== OUTILS ====================== */
 const $ = s => document.querySelector(s);
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3463,6 +3463,7 @@ PAGES.securite = () => {
 /* ---------- Nouvelles, documents, messages, fiche ---------- */
 function actus() {
   const l = [], t = today();
+  (C.infos || []).forEach(x => l.push({ d: x.pin ? t : String(x.at).slice(0, 10), t: (x.pin ? '📌 ' : 'ℹ️ ') + x.titre, x: (x.t && x.t !== x.titre ? x.t : '') + (x.de ? ' — ' + x.de : ''), imp: !!x.pin }));
   C.passees.slice(0, 6).forEach(s => { if (s.kg) l.push({ d: s.date, t: '🏆 ' + kg(s.kg) + ' ramassés : ' + s.titre, x: s.part + ' participant(s) à ' + s.commune + '. Merci à tous !' + (s.resume ? ' ' + s.resume : ''), on: 'RN.detail(\'' + s.id + '\')' }); });
   fut().slice(0, 4).forEach(s => l.push({ d: s.date > t ? t : s.date, t: '📅 ' + s.titre + ' — ' + fds(s.date), x: (pcLine(s) ? pcLine(s) + ' · ' : '') + (s.max ? Math.max(0, s.max - s.n) + ' place(s) restante(s)' : s.n + ' inscrit(s)'), on: 'RN.detail(\'' + s.id + '\')', imp: jours(s.date) <= 7, futur: true }));
   AGF().slice(0, 3).forEach(a => l.push({ d: t, t: (/Assemblée/.test(a.type) ? '📣 ' : '🎉 ') + a.titre + ' — ' + fds(a.date), x: (a.lieu ? a.lieu + '. ' : '') + (a.odj && a.odj.length ? 'Ordre du jour : ' + a.odj.join(', ') : ''), imp: /Assemblée/.test(a.type), futur: true }));
@@ -3548,6 +3549,7 @@ PAGES.bureau = () => {
   const P = pend(), av = B.aValider || {};
   let h = '<div class="card ann"><h2>🗂️ ' + E(B.fonction) + (B.role ? ' · ' + E(B.role) : '') + '</h2><div class="mute">Mandat : ' + (B.debut ? 'depuis le ' + fd(B.debut) : 'début non noté') + (B.fin ? ' · jusqu’au ' + fd(B.fin) : '') + (B.signataire ? ' · signataire à la banque' : '') + '</div>' + (B.appli ? '<div class="btns"><a class="btn p s" href="' + E(B.appli) + '" target="_blank" rel="noopener">🖥️ Ouvrir l’appli de gestion</a></div>' : '') + '</div>';
   h += '<div class="kpis">' + kpi('Réunions à venir', B.reunions.length, '📅', '#7a4aa8', 'bureau') + kpi('Mes tâches', B.taches.length, '✅', '#56702c', 'bureau') + kpi('Bilans à saisir', av.sorties || 0, '⚖️', '#d0743c', 'bureau') + kpi('Commandes à passer', av.commandes || 0, '👕', '#1f6fa8', 'bureau') + (av.messages ? kpi('Messages adhérents', av.messages, '💬', '#b3261e', 'bureau') : '') + '</div>';
+  h += infosBureau(B);
   h += '<div class="card"><h2>📅 Prochaines réunions</h2>' + (B.reunions.length ? B.reunions.map(r => { const p = P.find(x => x.a === 'reunion' && x.s === r.id), rep = p ? (p.d && p.d.rep === 'excuse' ? 'Excusé(e)' : 'Présent(e)') + ' ⏳' : r.rep;
     return '<div class="row" style="display:block"><b>' + E(r.type) + '</b> — ' + E(fdl(r.date)) + (r.heure ? ' à ' + E(r.heure) : '') + (r.lieu ? '<br><span class="mute">📍 ' + E(r.lieu) + '</span>' : '') + (r.odj.length ? '<ol class="mute" style="margin:6px 0;padding-left:20px;color:var(--ink)">' + r.odj.map(o => '<li>' + E(o) + '</li>').join('') + '</ol>' : '') +
       '<div class="btns" style="margin-top:6px">' + (rep ? '<span class="tag ok">' + E(rep) + '</span>' : '<span class="tag warn">réponse à donner</span>') + '<button class="btn s p" onclick="RN.reu(\'' + r.id + '\',\'present\')">Je serai présent(e)</button><button class="btn s" onclick="RN.reu(\'' + r.id + '\',\'excuse\')">Excusé(e)</button></div>' + (r.reps.length ? '<div class="mute" style="margin-top:4px">' + r.reps.map(x => E(x.nom) + ' : ' + E(x.rep)).join(' · ') + '</div>' : '') + '</div>'; }).join('') : '<div class="mute">Aucune réunion programmée.</div>') +
@@ -3563,6 +3565,31 @@ RN.reu = (id, rep) => {
   feuille('<div class="top"><h2>' + (rep === 'excuse' ? 'Je suis excusé(e)' : 'Je serai présent(e)') + '</h2><button class="x" onclick="RN.ferme()">×</button></div><p><b>' + E(r.type) + '</b> — ' + E(fdl(r.date)) + (r.heure ? ' à ' + E(r.heure) : '') + '</p><label>Un mot (facultatif)</label><input id="r-t" maxlength="140" placeholder="' + (rep === 'excuse' ? 'Ex. je donne pouvoir à…' : 'Ex. j’apporte les comptes') + '"><div class="btns"><button class="btn p" id="r-ok">Envoyer ma réponse</button></div>');
   $('#r-ok').onclick = async () => { $('#r-ok').disabled = true; const o = { rep, t: $('#r-t').value.trim() }; const x = await send('reunion', id, o, r.type + ' du ' + fd(r.date) + ' : ' + (rep === 'excuse' ? 'excusé(e)' : 'présent(e)'), (rep === 'excuse' ? 'Je serai excusé(e)' : 'Je serai présent(e)') + ' à la ' + r.type.toLowerCase() + ' du ' + fdl(r.date) + '.' + (o.t ? '\n' + o.t : '')); if (x) { ferme(); toast(x === 'mail' ? 'Envoyez l’e-mail' : 'Réponse envoyée, merci !'); RN.go('bureau', true); } else $('#r-ok').disabled = false; };
 };
+/* v4.2 : infos du bureau (pour tous ou bureau seulement) */
+function infoLigne(x, gerer) {
+  return '<div class="row" style="display:block"><div style="display:flex;gap:8px;align-items:flex-start"><b style="flex:1">' + (x.pin ? '📌 ' : '') + E(x.titre) + '</b>' + (gerer ? '<span class="tag ' + (x.aud === 'tous' ? 'ok' : 'info') + '">' + (x.aud === 'tous' ? '👥 Tous' : '🔒 Bureau') + '</span>' : '') + '</div>' + (x.t && x.t !== x.titre ? '<div style="white-space:pre-line;margin-top:4px">' + E(x.t) + '</div>' : '') + '<div class="mute" style="font-size:12px;margin-top:4px">' + E(x.de || 'Le bureau') + ' · ' + E(fd(String(x.at).slice(0, 10))) + '</div>' + (gerer ? '<div class="btns" style="margin-top:6px"><button class="btn s" onclick="RN.infoSuppr(\'' + x.id + '\')">🗑️ Retirer</button></div>' : '') + '</div>';
+}
+function infosBureau(B) {
+  const L = B.infos || [], P = pend().filter(p => p.a === 'info' && Date.now() - p.t < 6 * 3600000 && !L.some(x => p.d && (x.titre === p.d.titre || (!p.d.titre && x.t === p.d.t))));
+  return '<div class="card"><h2>📌 Infos du bureau</h2><div class="mute" style="margin-bottom:8px">Partagez une info avec tous les adhérents (elle apparaît dans les Nouvelles, avec une notification) ou seulement entre membres du bureau.</div>' +
+    '<button class="btn p" onclick="RN.infoNouv()">➕ Ajouter une info</button>' +
+    P.map(p => '<div class="row"><div class="l">⏳ ' + E((p.d && (p.d.titre || p.d.t)) || 'Info') + ' <span class="mute">— envoyée, visible après actualisation par le bureau</span></div></div>').join('') +
+    (L.filter(x => x.aud === 'bureau').length ? '<h3>🔒 Entre membres du bureau</h3>' + L.filter(x => x.aud === 'bureau').map(x => infoLigne(x, true)).join('') : '') +
+    (L.filter(x => x.aud === 'tous').length ? '<h3>👥 Partagées avec les adhérents</h3>' + L.filter(x => x.aud === 'tous').map(x => infoLigne(x, true)).join('') : '') + '</div>';
+}
+RN.infoNouv = () => {
+  feuille('<div class="top"><h2>📌 Nouvelle info</h2><button class="x" onclick="RN.ferme()">×</button></div><label for="in-ti">Titre</label><input id="in-ti" maxlength="120" placeholder="Ex. Clés du local, rappel sortie…"><label for="in-t">Message</label><textarea id="in-t" maxlength="3000" rows="5"></textarea>' +
+    '<div style="margin:10px 0 4px;font-weight:600">Qui peut la voir ?</div><div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">' + [['bureau', '🔒 Le bureau seulement', 1], ['tous', '👥 Tous les adhérents', 0]].map(o => '<label style="display:flex;gap:10px;align-items:center;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer"><input type="radio" name="in-a" value="' + o[0] + '"' + (o[2] ? ' checked' : '') + ' style="width:20px;height:20px;margin:0;flex:none">' + o[1] + '</label>').join('') + '</div>' +
+    '<label style="display:flex;gap:10px;align-items:center;margin:0 0 6px;font-weight:600;cursor:pointer"><input type="checkbox" id="in-p" style="width:20px;height:20px;margin:0;flex:none">📌 Épingler en haut des nouvelles</label><div class="btns"><button class="btn p" id="in-go">✈️ Publier</button><button class="btn s" onclick="RN.ferme()">Annuler</button></div>');
+  $('#in-go').onclick = async () => {
+    const titre = $('#in-ti').value.trim(), tx = $('#in-t').value.trim(), aud = (document.querySelector('input[name="in-a"]:checked') || {}).value || 'bureau', pin = $('#in-p').checked;
+    if (!titre && !tx) return toast('Écrivez un titre ou un message');
+    $('#in-go').disabled = true;
+    const r = await send('info', '-', { titre, t: tx, aud, pin }, 'Info du bureau (' + (aud === 'tous' ? 'tous' : 'bureau') + ') — ' + M.prenom + ' ' + M.nom, (titre ? titre + '\n\n' : '') + tx);
+    if (r) { toast(r === 'mail' ? 'Envoyez l’e-mail' : '✈️ Info envoyée : elle apparaîtra dès que l’appli du bureau aura actualisé.', 4500); RN.go('bureau', true); } else $('#in-go').disabled = false;
+  };
+};
+RN.infoSuppr = async id => { if (!confirm('Retirer cette info pour tout le monde ?')) return; const r = await send('info_suppr', '-', { id }, 'Retirer une info du bureau', id); if (r) { toast('Demande envoyée : l’info disparaîtra à la prochaine actualisation'); RN.go('bureau', true); } };
 RN.tache = async (id, st) => {
   const x = M.bureau && M.bureau.taches.find(y => y.id === id); if (!x) return;
   const r = await send('tache', id, { statut: st }, 'Tâche : ' + x.titre + ' → ' + st, 'La tâche « ' + x.titre + ' » est maintenant : ' + st + '.');
